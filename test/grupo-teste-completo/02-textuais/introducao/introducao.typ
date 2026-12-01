@@ -1,4 +1,4 @@
-#import "../tcc.typ": nota
+#import "../../tcc.typ": nota
 
 = Introdução
 

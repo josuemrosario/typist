@@ -1,0 +1,35 @@
+﻿BACKUP DE CONTEUDO DE TESTE - Grupo-Teste-Completo
+====================================================
+
+Esta pasta guarda os arquivos de TEXTO e as IMAGENS do antigo grupo
+de teste "Grupo-Teste-Completo", que foi excluido do projeto em
+01/12/2026 para dar lugar a grupos criados pelo script oficial.
+
+TODO O CONTEUDO E FICTICIO (ver LEIA-ME-TESTE.txt).
+
+Como reaplicar em um grupo novo
+-------------------------------
+
+1. Crie o grupo com o script oficial:
+     administracao\criar-grupo.bat
+   Digite o nome do grupo (ex.: Grupo-Teste-Completo).
+2. Copie por cima do grupo novo, a partir desta pasta, os arquivos de
+   conteudo:
+     - 01-pre-textuais\*.typ
+     - 02-textuais\**\*.typ
+     - 03-pos-textuais\*.typ
+     - main.typ
+     - referencias.bib
+     - imagens\*.svg
+3. NAO copie "dados.typ": ele e especifico de cada grupo. Preencha os
+   dados do novo grupo em grupos\<nome>\dados.typ.
+4. NAO copie "tcc.typ" nem "template-usado.txt": eles sao gerados pelo
+   gerar-pdf.bat na primeira compilacao.
+5. Compile com gerar-pdf.bat e escolha a v007 (padrao).
+
+A estrutura de pastas desta pasta ja segue o modelo novo (com
+include.typ em cada pasta), portanto a copia por cima funciona
+diretamente.
+
+Origem: grupos\Grupo-Teste-Completo, commit 170848b (antes da
+exclusao). O conteudo tambem esta recuperavel no historico do Git.

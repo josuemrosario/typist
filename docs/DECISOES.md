@@ -363,6 +363,16 @@
 
 ---
 
+### D-32 — Nova estrutura da pasta-modelo com `include.typ` por pasta
+
+- **Data:** 01/12/2026
+- **Decisão:** a pasta-modelo passou a usar um arquivo `include.typ` em cada pasta, que lista os arquivos daquela pasta. O `main.typ` encadeia apenas os três `include.typ` de `01-pre-textuais`, `02-textuais` e `03-pos-textuais`. Os capítulos textuais foram reorganizados em subpastas: `02-textuais/introducao/` (introducao.typ), `02-textuais/desenvolvimento/` (referencial-teorico.typ, materiais-e-metodos.typ, resultados-e-discussao.typ) e `02-textuais/conclusao/` (consideracoes-finais.typ). Ativar ou desativar um arquivo (capítulo ou elemento opcional) passou a ser feito no `include.typ` da pasta, apagando ou acrescentando `//` no `#include`. Os nomes dos arquivos não usam acento nem espaço; espaço vira hífen.
+- **Base normativa:** Manual SENAI-SP 2025, 5.2 e 5.3 (ordem dos elementos); não altera formatação.
+- **Evidência:** teste T-19 (`docs/TESTES.md`); pasta-modelo compilada com a v007, sem avisos (12 páginas); grupo de teste migrado compilou com 29 páginas, igual ao original.
+- **Status:** Vigente.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -401,3 +411,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 26/11/2026 | Inclusão de D-27 (publicação da v005: sumário, contagem de palavras, recuo, citação e nota) e D-28 (sistema autor-data); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de D-29 (publicação da v006: fonte de figuras/tabelas na margem e mensagem do abstract); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de D-30 (publicação da v007: listas em ordem, folha de aprovação adaptável, tabela sem justificar, autor único) e D-31 (errata do modelo sem página em branco); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
+| 01/12/2026 | Inclusão de D-32 (nova estrutura da pasta-modelo com include.typ por pasta); atualização de AGENTS.md, modelo/LEIA-ME.txt e TESTES.md | Sessão de trabalho autorizada pelo professor |

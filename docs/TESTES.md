@@ -321,6 +321,20 @@
 
 ---
 
+### T-19 — Nova estrutura da pasta-modelo com `include.typ` por pasta (D-32)
+
+- **Data:** 01/12/2026.
+- **Objetivo:** validar a reorganização da pasta-modelo, com um `include.typ` em cada pasta e os capítulos textuais em subpastas, além da migração do grupo de teste.
+- **Ambiente:** Windows 11; typst 0.15.1; pasta-modelo em `%TEMP%\opencode\modelo9\` (cópia com `tcc-v007.typ` como `tcc.typ`) e grupo migrado em `%TEMP%\opencode\gtc-migr\`.
+- **Entradas:** pasta-modelo reorganizada e o grupo de teste migrado para a nova estrutura.
+- **Resultado esperado:** compilação sem avisos; número de páginas igual ao da estrutura anterior (modelo: 12; grupo: 29); sumário com as seções primárias na ordem introdução, referencial teórico, materiais e métodos, resultados e discussão, considerações finais.
+- **Resultado observado:** modelo compilou com 12 páginas e código 0; grupo migrado compilou com 29 páginas e código 0, igual ao original. A primeira tentativa do grupo deu 30 páginas por causa de um `#pagebreak()` extra antes da errata (a helper já quebra a página); corrigido, voltou a 29.
+- **Evidência:** `%TEMP%\opencode\modelo9\out.pdf`; `%TEMP%\opencode\gtc-migr\out.pdf`.
+- **Limitações:** validação em TCC real e em máquina de aluno pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -334,3 +348,4 @@
 | 26/11/2026 | Inclusão de T-13 a T-15 (sumário com 11 seções, contagem de palavras do resumo, citações e notas) e publicação da v005 | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de T-16 (listas de ilustrações e de tabelas com figura, tabela e quadro) e T-17 (fonte na margem e mensagem do abstract); publicação da v006 | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de T-18 (grupo de teste completo, folha de aprovação, listas, tabelas e autor único); publicação da v007 | Sessão de trabalho autorizada pelo professor |
+| 01/12/2026 | Inclusão de T-19 (nova estrutura da pasta-modelo com include.typ por pasta); migração do grupo de teste | Sessão de trabalho autorizada pelo professor |
