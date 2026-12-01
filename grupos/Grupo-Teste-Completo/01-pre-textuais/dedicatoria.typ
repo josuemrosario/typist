@@ -1,0 +1,13 @@
+#import "../tcc.typ": dedicatoria
+
+// DEDICATÓRIA — elemento sem título e sem indicativo numérico
+// (manual, 2.6 e 5.2.6). A apresentação é livre, mas usa a mesma fonte
+// e o mesmo espaçamento do trabalho. O texto fica na parte inferior da
+// página, do meio da mancha gráfica até a margem direita.
+// Para ativar, remova o "//" do #include correspondente em main.typ.
+
+#dedicatoria[
+  Dedico este trabalho aos nossos pais, pelo estímulo constante, e aos
+  professores do curso técnico, que transformaram as dúvidas do
+  laboratório em perguntas de pesquisa.
+]

@@ -225,6 +225,15 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Responsável:** equipe técnica, com autorização do professor.
 - **Status:** Concluída com ressalva.
 
+### P-21 — Referência de dissertação/tese diverge do manual no CSL ABNT
+
+- **Por que importa:** o template usa o estilo CSL `associacao-brasileira-de-normas-tecnicas` para gerar as referências do `.bib`. Para dissertação e tese, a saída não reproduz o formato do manual: falta o ano após o título, o travessão entre o tipo e o local sai sem os espaços (")—Bauru") e a ordem local/instituição está invertida.
+- **Exemplo observado (01/12/2026, grupo `Grupo-Teste-Completo`):** o CSL gera `LIMA, Mariana Alves. Aquisição automática de dados em ensaios de tração. Dissertação (Mestrado em Engenharia Mecânica)—Bauru: Universidade Estadual Paulista, 2021.` O manual (4.6) mostra `COELHO, Ana Cláudia. Fatores determinantes ...: uma análise multifatorial. 2009. Dissertação (Mestrado em Ciências Médicas) – Faculdade de Medicina, Universidade Federal do Rio Grande do Sul, Porto Alegre, 2009.`
+- **Contorno usado no teste:** a entrada do `.bib` passou a usar `type` (Dissertação (Mestrado em ...)) e `publisher` (a universidade); o ano, o travessão e a ordem continuam como o CSL produz.
+- **O que falta:** decidir entre (a) aceitar a saída do CSL como suficiente, (b) criar um CSL próprio do projeto ou (c) orientar o aluno a montar dissertação/tese com o helper manual, como já se faz com anais e patente (D-25). A decisão depende de comparação com os demais tipos de referência do manual (4.1 a 4.10).
+- **Responsável:** professor decide; equipe técnica implementa.
+- **Status:** Pendente.
+
 ---
 
 ## 6. Documentação e registro
@@ -269,3 +278,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 16/11/2026 | P-12 e P-14 concluídas; P-15 e P-17 atualizadas; inclusão de P-19 (segunda versão real do template) |
 | 23/11/2026 | P-02, P-09, P-13 e P-17 concluídas; inclusão de P-20 (funções do template para os elementos opcionais) |
 | 23/11/2026 | P-18 concluída por decisão do professor (não haverá registro escrito da licença das fontes por enquanto) |
+| 01/12/2026 | Inclusão de P-21 (referência de dissertação/tese diverge do manual no CSL ABNT), encontrada no teste do grupo `Grupo-Teste-Completo` |

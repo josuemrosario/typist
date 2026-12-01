@@ -3,6 +3,8 @@
 // Para mais de um autor, separe por vírgula, mantendo as aspas e
 // colocando os nomes em ordem alfabética (manual, 5.2.1):
 //   autores: ("ANA SILVA", "BRUNO SOUZA"),
+// Com um autor só, basta um nome entre aspas: autores: ("ANA SILVA").
+// O template aceita as duas formas.
 //
 // Unidades da capital: use o nome institucional indicado pelo manual
 // (CENTRO UNIVERSITÁRIO SENAI SÃO PAULO — UniSENAI — SP / Campus).

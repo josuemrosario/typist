@@ -13,8 +13,10 @@
 //
 // A formatação (título centralizado, tabela com travessão) vem do
 // template, via #errata.
+//
+// A folha de rosto ocupa a página inteira e o próprio #errata() já
+// quebra a página; por isso este arquivo NÃO repete o #pagebreak().
 
-#pagebreak()
 #errata(
   [SILVA, Antonia da. Administração da produção. São Paulo: Artller, 2010.],
   table(

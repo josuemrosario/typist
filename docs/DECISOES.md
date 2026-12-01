@@ -338,6 +338,31 @@
 
 ---
 
+### D-30 — Publicação do template v007 (listas, folha de aprovação, tabelas e autor único)
+
+- **Data:** 01/12/2026
+- **Decisão:** criada a versão `ferramentas/template/tcc-v007.typ`, sem editar a v006, com quatro correções, todas encontradas ao montar o grupo de teste `grupos/Grupo-Teste-Completo`:
+  1. `lista-de-ilustracoes()` e `lista-de-tabelas()` passaram a envolver cada entrada em `block` com `grid(columns: (auto, 1fr, auto))`. Na v006 o `show outline.entry` devolvia conteúdo inline e, quando a legenda ocupava duas linhas, a entrada seguinte era emendada na mesma linha ("... tração .18Figura 2 – ...").
+  2. `lista-de-ilustracoes()` passou a usar um único `outline` com `figure.where(kind: image).or(figure.where(kind: "quadro"))`. Com dois `outline` separados, as figuras saíam todas antes dos quadros, fora da ordem do texto.
+  3. `folha-de-aprovacao()` trocou os espaçamentos fixos (4,5 cm, 3 cm e o `v(1fr)` final) por dois `v(1fr)`, que absorvem a folga e encolhem quando o conteúdo cresce. Com 3 autores, subtítulo e coorientador — a composição da figura 6 do manual — a última linha da banca passava da margem inferior.
+  4. `tabela()` passou a aplicar `show table.cell: set par(justify: false)`. As células herdavam a justificação do texto e os cabeçalhos que quebravam em várias linhas saíam espalhados.
+  5. O template passou a aceitar `autores: ("NOME")` (um autor) e `autores: ("NOME", "OUTRO")`. Em Typst, parênteses sem vírgula final formam uma string, não uma lista, e a compilação falhava com `type string has no method map`.
+- **Base normativa:** Manual SENAI-SP 2025, 2.12 (p. 9), 5.2.5 (pp. 38-39), 5.2.11 e 5.2.12 (pp. 42-43); NBR 14724:2024 (lista de ilustrações na ordem do texto); NBR 6023 e NBR 10520 não afetadas.
+- **Evidência:** teste T-18 (`docs/TESTES.md`); compilação do grupo de teste e de duas variantes da pasta-modelo (1 autor e 2 examinadores; 2 autores e 3 examinadores) com a v007, sem avisos; folha de aprovação com última tinta em y = 1409 e 1414 de um limite de 1451 nas duas variantes; lista de ilustrações na ordem Quadro 1, Figura 1, Quadro 2, Figura 2.
+- **Status:** Vigente com ressalva (validação em TCC real pendente).
+
+---
+
+### D-31 — Errata do modelo sem `#pagebreak()` duplicado
+
+- **Data:** 01/12/2026
+- **Decisão:** removido o `#pagebreak()` inicial de `modelo/01-pre-textuais/errata.typ`. A folha de rosto já ocupa a página inteira e o próprio `#errata()` quebra a página; com a linha, ativar a errata gerava uma página em branco entre a folha de rosto e a errata. A formatação continua vindo do template.
+- **Base normativa:** Manual SENAI-SP 2025, 5.2.4 (p. 37) — a errata entra logo depois da folha de rosto.
+- **Evidência:** teste T-18; pasta-modelo compilada com a v007 e a errata ativada gerou 11 páginas, com a errata na página 3, sem página em branco.
+- **Status:** Vigente.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -375,3 +400,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 23/11/2026 | Inclusão de D-25 (helpers de referência manual na v003) e D-26 (helpers dos elementos opcionais na v004) | Sessão de trabalho autorizada pelo professor |
 | 26/11/2026 | Inclusão de D-27 (publicação da v005: sumário, contagem de palavras, recuo, citação e nota) e D-28 (sistema autor-data); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de D-29 (publicação da v006: fonte de figuras/tabelas na margem e mensagem do abstract); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
+| 01/12/2026 | Inclusão de D-30 (publicação da v007: listas em ordem, folha de aprovação adaptável, tabela sem justificar, autor único) e D-31 (errata do modelo sem página em branco); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |

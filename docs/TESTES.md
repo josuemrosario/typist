@@ -306,6 +306,21 @@
 
 ---
 
+### T-18 — Grupo de teste completo com todos os elementos e publicação da v007 (P-20)
+
+- **Data:** 01/12/2026.
+- **Objetivo:** montar um TCC de teste com todos os elementos do manual (5.2, 5.3 e 5.4), compilá-lo e verificar se o template resiste à composição completa; corrigir os defeitos encontrados em uma versão nova.
+- **Ambiente:** Windows 11; typst 0.15.1; grupo `grupos/Grupo-Teste-Completo` (criado por `administracao/criar-grupo.bat`), compilado em `%TEMP%\opencode\gtc7\` com `tcc-v007.typ` copiado como `tcc.typ`; pasta-modelo em `%TEMP%\opencode\modelo7\` (2 autores, 3 examinadores) e `%TEMP%\opencode\modelo7b\` (1 autor, 2 examinadores).
+- **Entradas:** pré-textuais (capa, folha de rosto, errata, folha de aprovação, dedicatória, agradecimentos, epígrafe, resumo, abstract, listas de ilustrações, de tabelas, de abreviaturas e de símbolos, sumário), textuais (introdução, desenvolvimento com seções até o nível 5, duas equações, citação longa, citação de citação, duas figuras, uma tabela e dois quadros, conclusão) e pós-textuais (referências, glossário, apêndice, anexo, índice). Todo o conteúdo é fictício.
+- **Resultado esperado:** compilar sem avisos; cada elemento na ordem do manual; folha de aprovação dentro da margem inferior; listas de ilustrações e de tabelas com uma entrada por linha e página na margem; tabelas sem células justificadas; errata do modelo sem página em branco.
+- **Resultado observado (v006, antes da correção):** compilou com 29 páginas. Defeitos: lista de ilustrações emendava a entrada seguinte quando a legenda ocupava duas linhas; as figuras saíam antes dos quadros, fora da ordem do texto; folha de aprovação com 3 autores, subtítulo e coorientador terminava em y = 1555 de 1556, cerca de 2 cm além da margem inferior (limite y = 1451); cabeçalhos de tabela justificados; `autores: ("NOME")` falhava com `type string has no method map`.
+- **Resultado observado (v007):** compilou com 29 páginas, sem avisos. Lista de ilustrações na ordem Quadro 1 (18), Figura 1 (19), Quadro 2 (19), Figura 2 (22), uma entrada por linha; folha de aprovação terminou em y = 1409 (grupo de teste) e y = 1414 (modelo com 2 autores e 3 examinadores), dentro do limite de 1451; tabelas com cabeçalhos em linhas naturais; 1 autor sem vírgula final compilou (10 páginas no modelo7b); pasta-modelo com a errata ativada gerou 11 páginas, com a errata na página 3, sem página em branco.
+- **Evidência:** `%TEMP%\opencode\gtc7\out2.pdf` e `png3\pag-28.png` (índice), `png4\pag-16.png` e `png4\pag-20.png` (numeração impressa), `png2\pag-10.png` (lista de ilustrações), `png\pag-11.png` (lista de tabelas) e `png\pag-22.png` (tabelas); `%TEMP%\opencode\modelo7\png\pag-03.png` e `pag-04.png`; `%TEMP%\opencode\modelo7b\png3\pag-01.png` e `pag-03.png`. Medição de tinta pelo script `linhas.ps1`/`crop.ps1` (mesmo método de T-10).
+- **Limitações:** conteúdo fictício; validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes. O grupo foi compilado à mão em `%TEMP%`, não pelo `gerar-pdf.bat`, para não criar PDFs em `saida/`.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -318,3 +333,4 @@
 | 23/11/2026 | Inclusão de T-07 a T-10 (dois grupos independentes, comparação visual com as figuras, referências por tipo, folha de aprovação e v002) | Sessão de trabalho autorizada pelo professor |
 | 26/11/2026 | Inclusão de T-13 a T-15 (sumário com 11 seções, contagem de palavras do resumo, citações e notas) e publicação da v005 | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de T-16 (listas de ilustrações e de tabelas com figura, tabela e quadro) e T-17 (fonte na margem e mensagem do abstract); publicação da v006 | Sessão de trabalho autorizada pelo professor |
+| 01/12/2026 | Inclusão de T-18 (grupo de teste completo, folha de aprovação, listas, tabelas e autor único); publicação da v007 | Sessão de trabalho autorizada pelo professor |
