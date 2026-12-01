@@ -1,0 +1,415 @@
+================================================================
+PASTA-MODELO DO TCC — Manual de Normalização SENAI-SP 2025
+================================================================
+
+Esta pasta é o ponto de partida de cada grupo. Ela contém os
+arquivos que os alunos vão preencher.
+
+Não edite esta pasta diretamente e não a copie "na mão": use o
+script "administracao\criar-grupo.bat", que cria a cópia já com o
+nome correto.
+
+----------------------------------------------------------------
+1. CRIAR A PASTA DO GRUPO
+----------------------------------------------------------------
+
+1. Abra a pasta "administracao" e dê duplo clique em
+   "criar-grupo.bat".
+2. Digite o nome do grupo, sem espaços e sem acentos. Exemplos:
+
+   Grupo-01
+   grupo_mecanica
+   ianes-3b
+
+3. O script cria "grupos\<nome>" com uma cópia desta pasta.
+
+O nome digitado vira o nome da pasta e o prefixo dos PDFs:
+
+   grupos\Grupo-01\saida\TCC-Grupo-01-v001.pdf
+
+Não há nada para editar no "gerar-pdf.bat": ele lê o nome do grupo
+do nome da própria pasta. Se precisar trocar o nome do grupo,
+crie outro grupo com o nome novo.
+
+----------------------------------------------------------------
+2. PREENCHER OS DADOS DO TRABALHO
+----------------------------------------------------------------
+
+Abra "dados.typ" e substitua os textos entre aspas:
+
+  - instituicao, unidade e curso;
+  - autores (em ordem alfabética, se houver mais de um);
+  - titulo e subtitulo;
+  - natureza do trabalho;
+  - orientador e, se houver, coorientador;
+  - cidade e ano;
+  - data de aprovação e banca examinadora.
+
+Para mais de um autor, separe os nomes por vírgula, mantendo as
+aspas. Exemplo:
+
+  autores: ("ANA SILVA", "BRUNO SOUZA"),
+
+----------------------------------------------------------------
+3. ESCREVER O CONTEÚDO
+----------------------------------------------------------------
+
+Os arquivos estão separados por parte do trabalho:
+
+  01-pre-textuais\include.typ   (lista os arquivos da pasta)
+  01-pre-textuais\capa.typ
+  01-pre-textuais\folha-de-rosto.typ
+  01-pre-textuais\folha-de-aprovacao.typ
+  01-pre-textuais\resumo.typ
+  01-pre-textuais\abstract.typ
+  01-pre-textuais\sumario.typ
+
+  02-textuais\include.typ               (encadeia os três capítulos)
+  02-textuais\introducao\include.typ
+  02-textuais\introducao\introducao.typ
+  02-textuais\desenvolvimento\include.typ
+  02-textuais\desenvolvimento\referencial-teorico.typ
+  02-textuais\desenvolvimento\materiais-e-metodos.typ
+  02-textuais\desenvolvimento\resultados-e-discussao.typ
+  02-textuais\conclusao\include.typ
+  02-textuais\conclusao\consideracoes-finais.typ
+
+  03-pos-textuais\include.typ   (lista os arquivos da pasta)
+  03-pos-textuais\referencias.typ
+
+Os elementos opcionais já têm arquivo pronto:
+
+  01-pre-textuais\errata.typ
+  01-pre-textuais\dedicatoria.typ
+  01-pre-textuais\agradecimentos.typ
+  01-pre-textuais\epigrafe.typ
+  01-pre-textuais\lista-de-ilustracoes.typ
+  01-pre-textuais\lista-de-tabelas.typ
+  01-pre-textuais\lista-de-abreviaturas-e-siglas.typ
+  01-pre-textuais\lista-de-simbolos.typ
+  03-pos-textuais\glossario.typ
+  03-pos-textuais\apendice.typ
+  03-pos-textuais\anexo.typ
+  03-pos-textuais\indice.typ
+
+Cada um desses arquivos traz, em comentário, o que escrever e a
+seção do manual que trata do elemento. Para usar um deles, abra o
+"include.typ" da pasta correspondente e apague o "//" do início da
+linha "#include" daquele arquivo. Cada elemento opcional já começa em
+página nova, e os pós-textuais entram sozinhos no sumário.
+
+A ordem em que os arquivos aparecem no PDF é definida pelos "#include"
+dos arquivos "include.typ" (e, no topo, pelo "main.typ"). Se criar um
+novo arquivo de conteúdo, coloque-o na pasta adequada e acrescente o
+"#include" correspondente no "include.typ" daquela pasta, na posição
+desejada.
+
+Use apenas texto e marcações simples:
+
+  = Título de seção primária
+  == Título de seção secundária
+  === Título de seção terciária
+
+Não coloque regras de formatação (#set, #show) nos arquivos de
+conteúdo. A formatação vem do template, explicada na seção 6.
+
+Antes de gerar o PDF, confira o resumo e o abstract: o manual exige
+de 150 a 500 palavras, em parágrafo único e sem recuo (seções 5.2.9
+e 5.2.10). O template conta as palavras e interrompe a compilação
+com uma mensagem quando o texto passa de 500. O mínimo de 150 não é
+verificado automaticamente; confira você mesmo.
+
+----------------------------------------------------------------
+4. IMAGENS
+----------------------------------------------------------------
+
+Coloque as imagens do trabalho na pasta "imagens" do próprio
+grupo. Para inserir uma figura com legenda e fonte, use:
+
+  #figura(
+    "imagens/nome-da-imagem.png",
+    [Legenda da figura],
+    fonte: [Elaborada pelos autores.],
+  )
+
+Use sempre barra normal (/) no caminho, nunca barra invertida (\).
+O caminho é contado a partir da pasta do grupo.
+
+A legenda fica acima da imagem e a fonte abaixo, ambas em fonte
+10, conforme o manual (seção 2.11).
+
+Para inserir uma tabela ou um quadro com legenda e fonte, use:
+
+  #tabela(
+    table(
+      columns: 2,
+      [Coluna 1], [Coluna 2],
+      [Dado 1], [Dado 2],
+    ),
+    [Legenda da tabela],
+    fonte: [Elaborada pelos autores.],
+  )
+
+Para um quadro, acrescente "tipo: [Quadro]" ao final. O manual
+trata figuras, tabelas e quadros em seções diferentes (2.11 e 2.12).
+
+Na tabela, não use traços verticais nas laterais esquerda e direita
+(manual, 2.12.1). O quadro, ao contrário, é fechado e pode ter todas
+as bordas.
+
+----------------------------------------------------------------
+5. CITAÇÕES E REFERÊNCIAS
+----------------------------------------------------------------
+
+As referências ficam em "referencias.bib". Para citar uma obra no
+texto, use a chave do arquivo .bib com "@". Exemplo:
+
+  Segundo @exemplo2025, ...
+
+A lista de referências é gerada automaticamente no fim do
+trabalho, em ordem alfabética, no padrão ABNT.
+
+Importante: só aparecem na lista as obras que forem citadas no
+texto. Uma entrada no .bib que não for citada não será impressa,
+e não gera aviso. Cite cada obra que quiser listar.
+
+Campos que funcionam bem (receitas verificadas):
+
+  Livro:
+    @book{chave,
+      author = {Sobrenome, Nome},
+      title = {Título do livro},
+      edition = {4},
+      address = {Petrópolis},
+      publisher = {Vozes},
+      year = {2025},
+    }
+
+  Parte de livro (capítulo):
+    @incollection{chave,
+      author = {Sobrenome, Nome},
+      title = {Título do capítulo},
+      booktitle = {Título da obra},
+      editor = {Sobrenome, Nome (org.)},
+      address = {São Paulo},
+      publisher = {Editora},
+      year = {2025},
+      pages = {10--20},
+    }
+
+  Artigo de periódico:
+    @article{chave,
+      author = {Sobrenome, Nome},
+      title = {Título do artigo},
+      journal = {Nome do periódico},
+      address = {São Paulo},
+      volume = {12},
+      number = {3},
+      pages = {10--20},
+      year = {2025},
+      month = {maio},
+    }
+
+  Trabalho acadêmico (TCC, dissertação, tese):
+    @thesis{chave,
+      author = {Sobrenome, Nome},
+      title = {Título},
+      type = {Dissertação (Mestrado em ...)},
+      publisher = {Instituição},    // use publisher, não institution
+      address = {Cidade},
+      year = {2025},
+      url = {https://...},          // opcional
+      urldate = {2025-01-01},       // opcional, AAAA-MM-DD
+    }
+
+  Documento online (site):
+    @misc{chave,
+      author = {Sobrenome, Nome},
+      title = {Título da página},
+      year = {2025},
+      url = {https://...},
+      urldate = {2025-01-01},       // obrigatório para online
+    }
+    Use sempre "url" e "urldate"; não use "howpublished" nem "note".
+
+Limitações conhecidas do gerador (não corrigíveis no template):
+  - Anais de evento e patente não saem no formato do manual pelo
+    gerador: use os helpers #anais e #patente da seção 5.1.
+  - A URL aparece entre < > (ex.: Disponível em: <https://...>).
+    O manual não usa os sinais; é uma limitação do estilo ABNT
+    embutido no Typst. Se a coordenação exigir sem os sinais,
+    a referência precisará ser escrita manualmente.
+  - A edição e a data de acesso de artigos podem precisar de
+    ajuste manual quando o manual exigir "ano" em vez de "v.".
+
+Para citações diretas com mais de três linhas, use "#citacao-longa";
+para as notas de rodapé, use "#nota" no lugar de "#footnote". As
+formas de citação estão na seção 5.2.
+
+5.1 Referências que o gerador não formata (anais e patente)
+
+O gerador automático (CSL ABNT do Typst) não formata anais de
+evento nem patente no padrão do manual. Para esses casos, use os
+helpers do template, chamados depois de #referencias(...). Coloque
+o sobrenome em negrito, como nas referências do .bib:
+
+  #anais(
+    [*CID, Rodrigo*],
+    [Deus: argumentos da impossibilidade e da incompatibilidade],
+    [*CARVALHO, Mário Augusto Queiroz* et al. Blog investigação filosófica],
+    [Rio de Janeiro],
+    [23 abr. 2011],
+    url: [http://...],
+    acesso: [23 ago. 2011],
+  )
+
+  #patente(
+    [*BERTAZZOLI, Rodnei* et al.],
+    [Eletrodos de difusão gasosa ...],
+    [Universidade Estadual de Campinas],
+    [BR n. PI0600460-1A],
+    [27 jan. 2006],
+    procurador: [Maria Cristina Valim Lourenço Gomes],
+    concessao: [25 mar. 2008],
+  )
+
+  #referencia-manual([*SILVA, João*. Um livro qualquer. São Paulo: Editora, 2025.])
+
+As entradas manuais aparecem depois da lista gerada. Você é
+responsável por mantê-las na ordem alfabética.
+
+5.2 Como citar no texto (sistema autor-data)
+
+O template usa o sistema autor-data, como o manual (seção 3.5.1).
+A citação é gerada a partir da chave do arquivo .bib:
+
+  @exemplo2025                          ->  (Sobrenome, 2025)
+  #cite(<exemplo2025>, form: "prose")   ->  Sobrenome (2025)
+
+Use a segunda forma quando o autor fizer parte da frase:
+
+  Segundo Luck (2010), a escola é uma organização complexa.
+
+Página: escreva o "p." dentro dos colchetes, porque o gerador
+imprime apenas o que você digitar:
+
+  @exemplo2025[p. 15]                   ->  (Sobrenome, 2025, p. 15)
+
+Autores: com dois ou três autores, os sobrenomes saem separados por
+ponto e vírgula; com quatro ou mais, sai o primeiro autor seguido
+de "et al." (manual, 3.5.1):
+
+  (Silva; Souza, 2025)
+  (Silva et al., 2025)
+
+Citação direta com mais de três linhas: use #citacao-longa, que
+aplica recuo de 4 cm, fonte 10, espaço simples e nenhuma aspa
+(manual, 3.2). Indique a autoria e a página antes ou depois do
+bloco:
+
+  Segundo Luck (2010, p. 15):
+
+  #citacao-longa[
+    Texto da citação...
+  ]
+
+Citação de citação: escreva o "apud" no próprio texto, na ordem do
+manual (3.4):
+
+  (Freire, 1994, p. 13 apud Streck; Redin; Zitkoski, 2017, p. 25)
+
+Supressão, acréscimo e ênfase: digite [...] para supressão, [texto]
+para acréscimo e use *negrito* ou _itálico_ para ênfase (manual,
+3.1).
+
+O sistema numérico (manual, 3.5.2) não é usado neste ambiente: o
+template adota autor-data em todo o trabalho, e o manual não
+permite misturar os dois sistemas.
+
+Notas de rodapé: use #nota[...]. A nota sai em fonte 10, espaço
+simples e com a segunda linha alinhada sob a primeira palavra
+(manual, 2.7). Se você usar "#footnote" diretamente, a nota também
+sai formatada, mas prefira "#nota", que é o recurso documentado.
+
+----------------------------------------------------------------
+6. VERSÃO DO TEMPLATE (tcc.typ)
+----------------------------------------------------------------
+
+A formatação do TCC (margens, fonte, títulos, sumário, citações,
+legendas e referências) fica em um arquivo chamado "tcc.typ". Ele
+não pertence ao grupo: as versões publicadas ficam em
+"ferramentas\template", fora daqui.
+
+Na primeira compilação, o "gerar-pdf.bat" pergunta qual versão do
+template usar e copia a escolhida para dentro do grupo, como
+"tcc.typ". Nas compilações seguintes:
+
+  - Enter mantém a versão usada antes;
+  - digitar o número da lista troca a versão.
+
+A escolha fica registrada em "template-usado.txt" e a versão
+também vai nos metadados do PDF, sem aparecer impressa na página.
+
+Não edite o "tcc.typ" do grupo: ele é sobrescrito a cada
+compilação. Se a formatação estiver errada, avise o professor,
+que corrige o template e publica uma versão nova. Corrigir aqui
+não resolve, porque a próxima compilação desfaz a alteração.
+
+----------------------------------------------------------------
+7. GERAR O PDF
+----------------------------------------------------------------
+
+Dê um duplo clique em "gerar-pdf.bat" dentro da pasta do grupo.
+O PDF será gravado em "saida" com um número de versão novo:
+
+  saida\TCC-Grupo-01-v001.pdf
+  saida\TCC-Grupo-01-v002.pdf
+  ...
+
+Cada compilação cria uma versão nova. Os PDFs anteriores não são
+apagados. Se a compilação falhar, nenhuma versão é criada.
+
+O arquivo "saida\historico.txt" registra data, hora, nome do PDF,
+versão do template e versão do Typst de cada compilação.
+
+----------------------------------------------------------------
+8. FONTE (ARIAL)
+----------------------------------------------------------------
+
+O template usa Arial, como exige o manual (seção 2.1). A fonte não
+precisa estar instalada no computador: os arquivos ficam na pasta
+"ferramentas\fontes" do projeto:
+
+  arial.ttf     Arial normal
+  arialbd.ttf   Arial negrito
+  ariali.ttf    Arial itálico
+  arialbi.ttf   Arial negrito e itálico
+
+O "gerar-pdf.bat" usa essa pasta e ignora as fontes do sistema.
+Assim, todos os grupos geram o PDF com a mesma fonte, em qualquer
+computador.
+
+Se a pasta ou algum arquivo faltar, o "gerar-pdf.bat" para com uma
+mensagem de erro. Antes, o Typst gerava o PDF com outra fonte e
+ainda assim informava sucesso.
+
+A licença de uso dos arquivos de fonte é responsabilidade da
+instituição.
+
+----------------------------------------------------------------
+9. OBSERVAÇÕES IMPORTANTES
+----------------------------------------------------------------
+
+- Não altere "tcc.typ": ele é gerado a cada compilação.
+- Não apague PDFs antigos de "saida": eles são o histórico do
+  grupo.
+- Não apague nem mova "ferramentas\fontes" nem
+  "ferramentas\template": sem elas o PDF não é gerado.
+- Se aparecer a mensagem de que o compilador não foi encontrado,
+  confira se a pasta do grupo está dentro de "grupos", ao lado
+  da pasta "ferramentas".
+- O arquivo ".gerar-pdf.lock" existe apenas durante a compilação.
+  Se a compilação for interrompida, verifique se não há outra
+  compilação em andamento antes de apagá-lo.
+
+================================================================

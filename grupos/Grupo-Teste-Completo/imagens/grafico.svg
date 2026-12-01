@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="400" viewBox="0 0 660 400">
+  <rect x="0" y="0" width="660" height="400" fill="#ffffff"/>
+
+  <!-- grade horizontal -->
+  <g stroke="#d5dbe4" stroke-width="1">
+    <line x1="90" y1="40" x2="610" y2="40"/>
+    <line x1="90" y1="86.7" x2="610" y2="86.7"/>
+    <line x1="90" y1="133.3" x2="610" y2="133.3"/>
+    <line x1="90" y1="180" x2="610" y2="180"/>
+    <line x1="90" y1="226.7" x2="610" y2="226.7"/>
+    <line x1="90" y1="273.3" x2="610" y2="273.3"/>
+  </g>
+
+  <!-- eixos -->
+  <line x1="90" y1="40" x2="90" y2="320" stroke="#31445f" stroke-width="2"/>
+  <line x1="90" y1="320" x2="610" y2="320" stroke="#31445f" stroke-width="2"/>
+
+  <!-- marcas do eixo y -->
+  <g font-family="Arial" font-size="12" fill="#40506a" text-anchor="end">
+    <text x="82" y="324">0</text>
+    <text x="82" y="277.3">2</text>
+    <text x="82" y="230.7">4</text>
+    <text x="82" y="184">6</text>
+    <text x="82" y="137.3">8</text>
+    <text x="82" y="90.7">10</text>
+    <text x="82" y="44">12</text>
+  </g>
+
+  <!-- barras: bancada / máquina universal -->
+  <g>
+    <rect x="105" y="112.3" width="34" height="207.7" fill="#2f5d8a"/>
+    <rect x="145" y="117" width="34" height="203" fill="#9fb4cc"/>
+
+    <rect x="209" y="107.7" width="34" height="212.3" fill="#2f5d8a"/>
+    <rect x="249" y="110" width="34" height="210" fill="#9fb4cc"/>
+
+    <rect x="313" y="114.7" width="34" height="205.3" fill="#2f5d8a"/>
+    <rect x="353" y="119.3" width="34" height="200.7" fill="#9fb4cc"/>
+
+    <rect x="417" y="110" width="34" height="210" fill="#2f5d8a"/>
+    <rect x="457" y="114.7" width="34" height="205.3" fill="#9fb4cc"/>
+
+    <rect x="521" y="116.7" width="34" height="203.3" fill="#2f5d8a"/>
+    <rect x="561" y="121.7" width="34" height="198.3" fill="#9fb4cc"/>
+  </g>
+
+  <!-- eixo x -->
+  <g font-family="Arial" font-size="12" fill="#40506a" text-anchor="middle">
+    <text x="142" y="338">1</text>
+    <text x="246" y="338">2</text>
+    <text x="350" y="338">3</text>
+    <text x="454" y="338">4</text>
+    <text x="558" y="338">5</text>
+  </g>
+  <text x="350" y="358" font-family="Arial" font-size="12" text-anchor="middle" fill="#40506a">Corpo de prova</text>
+
+  <!-- título do eixo y -->
+  <text x="24" y="180" font-family="Arial" font-size="12" text-anchor="middle" fill="#40506a" transform="rotate(-90 24 180)">Força máxima (kN)</text>
+
+  <!-- legenda -->
+  <rect x="360" y="8" width="14" height="14" fill="#2f5d8a"/>
+  <text x="380" y="20" font-family="Arial" font-size="12" fill="#40506a">Bancada didática</text>
+  <rect x="490" y="8" width="14" height="14" fill="#9fb4cc"/>
+  <text x="510" y="20" font-family="Arial" font-size="12" fill="#40506a">Máquina universal</text>
+</svg>
