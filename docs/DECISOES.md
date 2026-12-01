@@ -54,6 +54,7 @@
 | D-26 | 23/11/2026 | Helpers para os elementos opcionais na v004 (P-20) | Vigente com ressalva |
 | D-27 | 26/11/2026 | Publicação do template v005 (P-04, P-05 e P-07) | Vigente com ressalva |
 | D-28 | 26/11/2026 | Sistema de chamada autor-data no ambiente | Vigente |
+| D-29 | 01/12/2026 | Publicação do template v006 (fonte de figuras/tabelas e mensagem do abstract) | Vigente com ressalva |
 
 ---
 
@@ -325,6 +326,18 @@
 
 ---
 
+### D-29 — Publicação do template v006 (fonte de figuras/tabelas e mensagem do abstract)
+
+- **Data:** 01/12/2026
+- **Decisão:** criada a versão `ferramentas/template/tcc-v006.typ`, sem editar a v005, com duas correções:
+  1. A linha "Fonte:" de figuras, tabelas e quadros voltou a acompanhar a margem da ilustração. A v005 aplicou o recuo de 1,25 cm a todos os parágrafos (`first-line-indent: all: true`) e, com isso, a fonte passou a sair recuada; o manual (2.11, p. 8) exige que tipo, número, título, fonte, legenda e notas acompanhem as margens da ilustração. O recuo do primeiro parágrafo depois de título continua valendo (2.3).
+  2. A mensagem de limite de palavras do abstract passou a citar a seção 5.2.10; o resumo continua citando 5.2.9, item h.
+- **Base normativa:** Manual SENAI-SP 2025, 2.3 (p. 4), 2.11 (p. 8), 2.12 (p. 9), 5.2.9 e 5.2.10 (pp. 41-42).
+- **Evidência:** testes T-16 e T-17 (`docs/TESTES.md`); compilação do modelo e de todos os opcionais com a v006, sem avisos (código 0; 23 páginas com os opcionais); o sumário e a página de citações têm o mesmo hash SHA-256 da v005.
+- **Status:** Vigente com ressalva (validação em TCC real pendente).
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -361,3 +374,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 23/11/2026 | Inclusão de D-23 (P-01 concluído para figuras pré-textuais) e D-24 (publicação da v002); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 23/11/2026 | Inclusão de D-25 (helpers de referência manual na v003) e D-26 (helpers dos elementos opcionais na v004) | Sessão de trabalho autorizada pelo professor |
 | 26/11/2026 | Inclusão de D-27 (publicação da v005: sumário, contagem de palavras, recuo, citação e nota) e D-28 (sistema autor-data); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
+| 01/12/2026 | Inclusão de D-29 (publicação da v006: fonte de figuras/tabelas na margem e mensagem do abstract); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |

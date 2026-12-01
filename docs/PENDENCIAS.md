@@ -54,6 +54,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **O que já existe:** conferência de medidas no PDF v004 (A4, margens, entrelinha, posição do número, fontes) e leitura das figuras de capa, folha de rosto, folha de aprovação e sumário em sessões anteriores.
 - **O que foi feito (23/11/2026):** renderização das figuras 1, 3, 5 e 6 do manual (mancha gráfica) e comparação lado a lado com o PDF do modelo (v001), em `%TEMP%\opencode\cmp-modelo\png\`. Resultado: o template segue o texto normativo nos quatro casos; quatro divergências identificadas nas próprias figuras do manual (capa em itálico, ponto final em Orientador/Coorientador, ausência de "Aprovado em:", sumário com níveis secundários em maiúsculas sem negrito) — registradas em D-23. Uma divergência real do template (fonte centralizada, quando a seção 2.11 exige acompanhamento das margens da ilustração) foi corrigida na v002 (D-24).
 - **O que falta:** comparação das figuras 2 (diagrama estrutural do trabalho) e 4 (exemplo de lombada). A figura 4 está fora de escopo por D-19 (lombada não oferecida). A figura 2 é ilustrativa e não impõe layout.
+- **Complemento (01/12/2026):** ao testar as listas de ilustrações e de tabelas com figura, tabela e quadro (T-16), verificou-se que a v005 havia recuado a linha "Fonte:" em 1,25 cm, contrariando 2.11 (p. 8). A v006 corrigiu (D-29): a fonte voltou a acompanhar a margem da ilustração, e o recuo do primeiro parágrafo depois de título (2.3) continua aplicado. Evidência: T-16 e T-17.
 - **Responsável:** equipe técnica.
 - **Status:** Concluída com ressalva.
 
@@ -81,7 +82,8 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **O que já existe:** `bloco-resumo` no template, usado por `resumo.typ` e `abstract.typ`, com palavras-chave.
 - **O que foi feito (26/11/2026):** conferência do formato no PDF: parágrafo único, sem recuo de primeira linha, fonte 12, espaçamento 1,5 e "Palavras-chave:" em negrito, conforme 5.2.9. A v005 passou a contar as palavras do resumo e do abstract e a interromper a compilação, com mensagem clara, quando o texto passa de 500 palavras (manual, 5.2.9, item h; 5.2.10 manda aplicar as mesmas características). O mínimo de 150 palavras não é verificado automaticamente. A orientação ficou no `modelo/LEIA-ME.txt` (seção 3) e nos comentários de `resumo.typ` e `abstract.typ`.
 - **O que falta:** validar em TCC real; decidir se o mínimo de 150 palavras também deve ser verificado (hoje não é).
-- **Evidência:** teste T-14 (`docs/TESTES.md`): 499 e 500 palavras compilam; 501 falha com a mensagem do limite.
+- **Complemento (01/12/2026):** a v006 passou a citar a seção correta na mensagem de limite: 5.2.9, item h, no resumo e 5.2.10 no abstract (D-29).
+- **Evidência:** teste T-14 (`docs/TESTES.md`): 499 e 500 palavras compilam; 501 falha com a mensagem do limite. Teste T-17: o abstract de 501 palavras cita 5.2.10 e o resumo cita 5.2.9.
 - **Responsável:** equipe técnica.
 - **Status:** Concluída com ressalva.
 
@@ -125,6 +127,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
   - sistema numérico não é adotado (D-28).
   Três divergências foram encontradas e corrigidas na v005: (a) o primeiro parágrafo depois de um título não recebia o recuo de 1,25 cm (manual, 2.3); (b) o CSL inseria dois espaços antes da página na citação; (c) a segunda linha da nota não se alinhava sob a primeira palavra (manual, 2.7).
 - **O que falta:** validar em TCC real. A orientação de uso está no `modelo/LEIA-ME.txt` (seção 5.2).
+- **Complemento (01/12/2026):** a v006 corrigiu o recuo da fonte de figuras e tabelas, que a v005 havia introduzido ao aplicar o recuo de 1,25 cm a todos os parágrafos (D-29). O sumário e a página de citações permaneceram idênticos (mesmo hash SHA-256 da v005).
 - **Evidência:** teste T-15 (`docs/TESTES.md`); imagens em `%TEMP%\opencode\p07\png3\pag-01.png` e `%TEMP%\opencode\p07\png-nota5\pag-01.png`.
 - **Responsável:** equipe técnica.
 - **Status:** Concluída com ressalva.

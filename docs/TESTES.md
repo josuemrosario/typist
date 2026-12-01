@@ -43,6 +43,8 @@
 | T-13 | 26/11/2026 | Sumário com 11 seções primárias e indicativo de nível 5 (P-05) | Aprovado com ressalva |
 | T-14 | 26/11/2026 | Contagem de palavras do resumo e do abstract (P-04) | Aprovado |
 | T-15 | 26/11/2026 | Citações e notas conforme o manual (P-07) | Aprovado com ressalva |
+| T-16 | 01/12/2026 | Listas de ilustrações e de tabelas com figura, tabela e quadro (T-06) | Aprovado com ressalva |
+| T-17 | 01/12/2026 | Fonte de figuras/tabelas na margem e mensagem do abstract (P-01, P-04) | Aprovado |
 
 ---
 
@@ -276,10 +278,37 @@
 
 ---
 
+### T-16 — Listas de ilustrações e de tabelas com figura, tabela e quadro (T-06)
+
+- **Data:** 01/12/2026.
+- **Objetivo:** verificar o preenchimento automático da lista de ilustrações e da lista de tabelas quando o documento tem figura, tabela e quadro (limitação registrada em T-06).
+- **Ambiente:** Windows 11; typst 0.15.1; `%TEMP%\opencode\t16\`, com `tcc-v004.typ`, `tcc-v005.typ` e `tcc-v006.typ` copiados como `tcc.typ`.
+- **Entradas:** documento com capa, folha de rosto, lista de ilustrações, lista de tabelas, sumário, introdução com figura (SVG), desenvolvimento com uma tabela e um quadro, e conclusão.
+- **Resultado esperado:** lista de ilustrações com "Figura 1 – ..." e "Quadro 1 – ...", travessão e página; lista de tabelas só com "Tabela 1 – ..."; listas pré-textuais sem número de página; sumário coerente.
+- **Resultado observado:** listas preenchidas como esperado, com travessão e pontilhado; figura e quadro na lista de ilustrações (páginas 5 e 6), tabela na lista de tabelas (página 6); listas sem número de página; sumário com 1/5, 2/6 e 3/7. O teste revelou que a linha "Fonte:" estava recuada em 1,25 cm na v005; a v006 corrigiu (T-17).
+- **Evidência:** `%TEMP%\opencode\t16\out-v006.pdf`, `png-v006\pag-03.png`, `pag-04.png`, `pag-06.png` e `pag-07.png`; `out-v004.pdf` e `png-v004\` para comparação.
+- **Limitações:** documento sintético, com imagem SVG de teste; falta conferir em TCC real.
+- **Status:** Aprovado com ressalva.
+
+---
+
+### T-17 — Fonte de figuras/tabelas na margem e mensagem do abstract (P-01, P-04)
+
+- **Data:** 01/12/2026.
+- **Objetivo:** confirmar que a fonte de figuras, tabelas e quadros acompanha a margem da ilustração (manual, 2.11) e que a mensagem de limite de palavras cita a seção correta no resumo e no abstract.
+- **Ambiente:** Windows 11; typst 0.15.1; `%TEMP%\opencode\t16\` (figura, tabela e quadro) e `%TEMP%\opencode\p04\` (resumo e abstract), com as versões v004, v005 e v006.
+- **Entradas:** o documento do T-16 e dois documentos com `bloco-resumo` de 500 e 501 palavras, um com a seção padrão e outro com `secao: "5.2.10"`.
+- **Resultado esperado:** fonte alinhada à margem da ilustração nas três versões; na v005, recuo de 1,25 cm (regressão); 500 palavras compila; 501 do resumo cita 5.2.9 e 501 do abstract cita 5.2.10.
+- **Resultado observado:** na v004 a fonte estava na margem; na v005 saiu recuada em cerca de 1,25 cm; na v006 voltou à margem, e o recuo do primeiro parágrafo depois de título continuou aplicado. O abstract de 500 palavras compilou (código 0); o de 501 falhou com "(5.2.10)"; o resumo de 501 falhou com "(5.2.9, item h)". Modelo e opcionais compilaram com a v006 (código 0; 23 páginas com os opcionais). Sumário e página de citações com o mesmo hash SHA-256 da v005.
+- **Evidência:** `png-v004\pag-06.png`, `png\pag-06.png` (v005) e `png-v006\pag-06.png`; `abs500.pdf` e a saída de erro de `abs501.typ`; hashes `884BC98D6982D0F9124E3763B2A528103728B64DB4690A62AC270D78891BFA24` (sumário) e `FB4B1A0EE3365EEAB888EC4E79E4B45119F4026F43DA9A1BE8A2BB63F8859EE7` (citações), iguais nas v005 e v006.
+- **Limitações:** validação em TCC real pendente.
+- **Status:** Aprovado.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
-- Listas de ilustrações e de tabelas com figuras, tabelas e quadros no documento (ver limitação de T-06).
 
 ## 6. Histórico deste documento
 
@@ -288,3 +317,4 @@
 | 23/11/2026 | Criação, com T-01 a T-06 |
 | 23/11/2026 | Inclusão de T-07 a T-10 (dois grupos independentes, comparação visual com as figuras, referências por tipo, folha de aprovação e v002) | Sessão de trabalho autorizada pelo professor |
 | 26/11/2026 | Inclusão de T-13 a T-15 (sumário com 11 seções, contagem de palavras do resumo, citações e notas) e publicação da v005 | Sessão de trabalho autorizada pelo professor |
+| 01/12/2026 | Inclusão de T-16 (listas de ilustrações e de tabelas com figura, tabela e quadro) e T-17 (fonte na margem e mensagem do abstract); publicação da v006 | Sessão de trabalho autorizada pelo professor |
