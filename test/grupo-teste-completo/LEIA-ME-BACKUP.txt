@@ -33,7 +33,7 @@ Como reaplicar em um grupo novo
 5. Compile com gerar-pdf.bat e escolha a v007 (padrao).
 
 A estrutura de pastas desta pasta ja segue o modelo novo (com
-include.typ em cada pasta), portanto a copia por cima funciona
+_include.typ em cada pasta), portanto a copia por cima funciona
 diretamente.
 
 Origem: grupos\Grupo-Teste-Completo, commit 170848b (antes da

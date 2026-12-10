@@ -349,6 +349,21 @@
 
 ---
 
+### T-21 — Arquivos de include renomeados para `_include.typ` (D-33)
+
+- **Data:** 10/12/2026.
+- **Objetivo:** verificar que a renomeação de `include.typ` para `_include.typ`, na pasta-modelo, no `Grupo-Teste-Completo` e no backup `test/grupo-teste-completo/`, não quebra a compilação nem o guia de teste manual.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); pasta-modelo copiada para `%TEMP%\opencode\check-includes\` com `tcc-v007.typ` como `tcc.typ`; `grupos/Grupo-Teste-Completo` compilado com `--root` na própria pasta; guia extraído para `%TEMP%\opencode\teste-manual-check\`.
+- **Entradas:** pasta-modelo renomeada; grupo de teste renomeado; os 24 blocos de código do guia `test/TESTE-MANUAL-COMPLETO.md`.
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v007`.
+- **Resultado esperado:** compilação sem avisos; pasta-modelo com 12 páginas, como antes da renomeação; guia com 25 páginas e `template-v007` nos metadados; nenhuma referência a `include.typ` fora dos registros históricos.
+- **Resultado observado:** pasta-modelo compilou com 12 páginas e código 0; grupo compilou com código 0; guia compilou com 25 páginas, código 0, sem avisos, e `template-v007` presente. Busca por `include.typ` encontrou ocorrências apenas em `docs/DECISOES.md` (D-32, histórico) e `docs/TESTES.md` (T-19, histórico). A primeira compilação da pasta-modelo falhou com `error: unclosed delimiter`, porque a menção a `_include.typ` em texto corrido (`referencial-teorico.typ`) abria itálico; corrigida com `\_include.typ`, compilou na segunda tentativa.
+- **Evidência:** `%TEMP%\opencode\check-includes\modelo.pdf` (12 páginas) e `log-modelo.txt`; `%TEMP%\opencode\gtc-check.pdf` e `log-gtc.txt`; `%TEMP%\opencode\teste-manual-check\out.pdf` (25 páginas). Evidência em área temporária, fora do repositório.
+- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -364,3 +379,4 @@
 | 01/12/2026 | Inclusão de T-18 (grupo de teste completo, folha de aprovação, listas, tabelas e autor único); publicação da v007 | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de T-19 (nova estrutura da pasta-modelo com include.typ por pasta); migração do grupo de teste | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-20 (grupo de teste completo recriado pelo criar-grupo.bat e compilado pelo gerar-pdf.bat) | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de T-21 (arquivos de include renomeados para `_include.typ`, D-33) | Sessão de trabalho autorizada pelo professor |

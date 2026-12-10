@@ -2,12 +2,12 @@
 //
 // Este arquivo lista os capítulos do trabalho, na ordem em que devem
 // aparecer no PDF. Cada capítulo tem a sua própria pasta, com um
-// include.typ que lista os arquivos daquela pasta.
+// _include.typ que lista os arquivos daquela pasta.
 //
 // Para EXCLUIR um capítulo inteiro, coloque "//" no início da linha.
-// Para acrescentar um capítulo, crie a pasta com o include.typ e o
+// Para acrescentar um capítulo, crie a pasta com o _include.typ e o
 // arquivo de texto e inclua a pasta aqui, na posição desejada.
 
-#include "introducao/include.typ"
-#include "desenvolvimento/include.typ"
-#include "conclusao/include.typ"
+#include "introducao/_include.typ"
+#include "desenvolvimento/_include.typ"
+#include "conclusao/_include.typ"

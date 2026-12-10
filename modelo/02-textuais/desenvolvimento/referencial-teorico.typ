@@ -16,4 +16,4 @@ Use três sinais de igual para criar uma subseção.
 
 == Segundo tema
 
-Acrescente quantas seções secundárias o assunto exigir. Se o trabalho tiver mais de um capítulo de fundamentação, crie outro arquivo nesta pasta e inclua-o no include.typ.
+Acrescente quantas seções secundárias o assunto exigir. Se o trabalho tiver mais de um capítulo de fundamentação, crie outro arquivo nesta pasta e inclua-o no \_include.typ.

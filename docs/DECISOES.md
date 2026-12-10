@@ -373,6 +373,19 @@
 
 ---
 
+### D-33 — Arquivos de include renomeados para `_include.typ`
+
+- **Data:** 10/12/2026
+- **Decisão:** todos os arquivos que se chamavam `include.typ` passaram a se chamar `_include.typ`, na pasta-modelo, no `Grupo-Teste-Completo` e no backup `test/grupo-teste-completo/`. As referências em `main.typ`, nos próprios includes, no `LEIA-ME.txt` e no guia de teste manual foram atualizadas. A estrutura de pastas e a função de cada arquivo continuam as de D-32; muda apenas o nome.
+- **Motivo:** são arquivos que quase não mudam, e o sublinhado inicial os distingue à primeira vista dos arquivos de conteúdo (texto do aluno, `dados.typ`, `referencias.bib`).
+- **Efeito no conteúdo:** em texto corrido, `_include.typ` precisa ser escrito `\_include.typ`, porque o `_` abre itálico no Typst. Comentários e caminhos entre aspas não têm esse problema. Ajuste feito em `modelo/02-textuais/desenvolvimento/referencial-teorico.typ`.
+- **O que ficou fora, a pedido do professor:** as quebras de página e o `#counter(page).update(1)` continuam em `01-pre-textuais/_include.typ`; o professor vai decidir depois se e como tirá-los de lá.
+- **Base normativa:** nenhuma; não altera formatação nem ordem dos elementos.
+- **Evidência:** pasta-modelo compilada com a v007 em 10/12/2026 (12 páginas, sem avisos); `grupos/Grupo-Teste-Completo` compilado com a v007 sem avisos; guia `test/TESTE-MANUAL-COMPLETO.md` revalidado com a v007 (25 páginas).
+- **Status:** Vigente.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -413,3 +426,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 01/12/2026 | Inclusão de D-30 (publicação da v007: listas em ordem, folha de aprovação adaptável, tabela sem justificar, autor único) e D-31 (errata do modelo sem página em branco); atualização de PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de D-32 (nova estrutura da pasta-modelo com include.typ por pasta); atualização de AGENTS.md, modelo/LEIA-ME.txt e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Recriação do grupo `Grupo-Teste-Completo` pelo criar-grupo.bat, com o conteúdo de `test/grupo-teste-completo/`, compilado na v007 (T-20); atualização de AGENTS.md e TESTES.md, sem decisão nova | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de D-33 (arquivos de include renomeados para `_include.typ`); atualização de AGENTS.md, modelo/LEIA-ME.txt, guia de teste manual e backup do grupo | Sessão de trabalho autorizada pelo professor |

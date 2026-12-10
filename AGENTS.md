@@ -140,27 +140,27 @@ typist/
 ├── ferramentas/       typst.exe, fontes/ (Arial) e template/ (versões)
 │   └── template/      tcc-v001.typ, tcc-v002.typ, ... (versões imutáveis)
 ├── modelo/            pasta-modelo do TCC (não contém tcc.typ)
-│   ├── main.typ       ponto de entrada (encadeia os include.typ)
+│   ├── main.typ       ponto de entrada (encadeia os _include.typ)
 │   ├── dados.typ      identificação do grupo
 │   ├── gerar-pdf.bat  escolhe a versão, compila e versiona o PDF
 │   ├── referencias.bib
 │   ├── 01-pre-textuais/
-│   │   └── include.typ   lista os arquivos da pasta (capa, folha de rosto...)
+│   │   └── _include.typ   lista os arquivos da pasta (capa, folha de rosto...)
 │   ├── 02-textuais/
-│   │   ├── include.typ        encadeia introdução, desenvolvimento, conclusão
+│   │   ├── _include.typ        encadeia introdução, desenvolvimento, conclusão
 │   │   ├── introducao/
-│   │   │   ├── include.typ
+│   │   │   ├── _include.typ
 │   │   │   └── introducao.typ
 │   │   ├── desenvolvimento/
-│   │   │   ├── include.typ
+│   │   │   ├── _include.typ
 │   │   │   ├── referencial-teorico.typ
 │   │   │   ├── materiais-e-metodos.typ
 │   │   │   └── resultados-e-discussao.typ
 │   │   └── conclusao/
-│   │       ├── include.typ
+│   │       ├── _include.typ
 │   │       └── consideracoes-finais.typ
 │   ├── 03-pos-textuais/
-│   │   └── include.typ   lista os arquivos da pasta
+│   │   └── _include.typ   lista os arquivos da pasta
 │   ├── dados/
 │   ├── imagens/
 │   └── saida/
@@ -172,10 +172,10 @@ typist/
 ### 4.2 Regras de organização
 
 - Todo arquivo de entrada de um grupo fica **dentro da pasta daquele grupo**. Não criar dependências entre grupos.
-- O `main.typ` é o único ponto de entrada. Ele encadeia os `include.typ` de `01-pre-textuais`, `02-textuais` e `03-pos-textuais`.
-- Cada pasta tem um `include.typ` que lista os arquivos daquela pasta. A ordem das linhas define a ordem no PDF.
-- Para ativar ou desativar um arquivo (capítulo, elemento opcional), edite o `include.typ` da pasta: apague o `//` do `#include` para ativar, ou coloque `//` no início da linha para desativar.
-- Ao criar um novo arquivo de conteúdo, criá-lo na subpasta adequada e adicionar o `#include` correspondente no `include.typ` daquela pasta, na posição desejada.
+- O `main.typ` é o único ponto de entrada. Ele encadeia os `_include.typ` de `01-pre-textuais`, `02-textuais` e `03-pos-textuais`.
+- Cada pasta tem um `_include.typ` que lista os arquivos daquela pasta. A ordem das linhas define a ordem no PDF.
+- Para ativar ou desativar um arquivo (capítulo, elemento opcional), edite o `_include.typ` da pasta: apague o `//` do `#include` para ativar, ou coloque `//` no início da linha para desativar.
+- Ao criar um novo arquivo de conteúdo, criá-lo na subpasta adequada e adicionar o `#include` correspondente no `_include.typ` daquela pasta, na posição desejada.
 - O `main.typ` pode crescer conforme o grupo adiciona arquivos. Ele deve permanecer legível: um `#include` por linha, na ordem do trabalho.
 - Imagens do trabalho ficam em `imagens/` do próprio grupo; dados auxiliares em `dados/`; PDFs gerados em `saida/`.
 - Usar caminhos relativos. Não usar caminhos absolutos em `.typ`, `.bat` ou configurações.
@@ -198,7 +198,7 @@ typist/
 
 1. O professor executa `administracao\criar-grupo.bat` e digita o nome do grupo. O script cria `grupos/<nome-do-grupo>` com uma cópia de `modelo/`.
 2. O professor ajusta os dados de identificação do grupo em `dados.typ`.
-3. Os alunos preenchem os arquivos `.typ` de cada parte. Os elementos opcionais (dedicatória, agradecimentos, epígrafe, errata, listas, glossário, apêndice, anexo, índice) já existem na pasta do grupo: para usar um deles, o aluno apaga o `//` do `#include` correspondente no `include.typ` da pasta e preenche o arquivo.
+3. Os alunos preenchem os arquivos `.typ` de cada parte. Os elementos opcionais (dedicatória, agradecimentos, epígrafe, errata, listas, glossário, apêndice, anexo, índice) já existem na pasta do grupo: para usar um deles, o aluno apaga o `//` do `#include` correspondente no `_include.typ` da pasta e preenche o arquivo.
 4. Os alunos executam `gerar-pdf.bat` dentro da pasta do grupo.
 5. Na primeira compilação, o script pede a versão do template; nas seguintes, Enter mantém a versão usada antes e um número troca.
 6. O PDF é gravado em `saida/`, com número de versão sequencial, e a versão do template fica registrada em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
@@ -404,14 +404,14 @@ Não executar antes da confirmação.
 Levantamento de 10/12/2026, que substitui o de 01/12/2026. Conferir `docs/PENDENCIAS.md` antes de agir.
 
 - **Definições anteriores removidas:** documento mestre, plano de estudo, pasta `analises/` e o `AGENTS.md` anterior. Não recriar.
-- **Registros do projeto:** `docs/DECISOES.md` (D-01 a D-32), `docs/PENDENCIAS.md` (P-01 a P-22) e `docs/TESTES.md` (T-01 a T-20), atualizados em 10/12/2026.
+- **Registros do projeto:** `docs/DECISOES.md` (D-01 a D-33), `docs/PENDENCIAS.md` (P-01 a P-22) e `docs/TESTES.md` (T-01 a T-21), atualizados em 10/12/2026.
 - **Documentação disponível:** manual SENAI-SP 2025 e as onze normas ABNT em `docs/` — NBR 14724:2024, NBR 6022:2018, NBR 6023:2025, NBR 10520:2023, NBR 6024:2012, NBR 6027:2012, NBR 6028:2021, NBR 6034:2004, NBR 12225:2023, NBR 15287:2025 e as normas IBGE de apresentação tabular (`docs/IBGE Normas de apresentacao tabular.pdf`). Ausentes: nenhuma.
 - **Compilador:** `ferramentas/typst.exe`, versão 0.15.1, funcional e fora do `PATH`.
 - **Fontes:** `ferramentas/fontes/` com `arial.ttf`, `arialbd.ttf`, `ariali.ttf` e `arialbi.ttf` (3.494.124 bytes no total). O `gerar-pdf.bat` compila com `--font-path` e `--ignore-system-fonts` e aborta se a fonte faltar ou estiver inválida.
 - **Template versionado:** `ferramentas/template/tcc-v001.typ` (versão inicial), `tcc-v002.typ` (correções de P-01 e P-03), `tcc-v003.typ` (helpers `anais`, `patente`, `referencia-manual` para P-06), `tcc-v004.typ` (helpers `lista-de-ilustracoes`, `lista-de-tabelas`, `glossario`, `errata`, `dedicatoria`, `epigrafe` para P-20), `tcc-v005.typ` (coluna do sumário, contagem de palavras do resumo/abstract, recuo do primeiro parágrafo, espaço na citação e nota de rodapé para P-04, P-05 e P-07), `tcc-v006.typ` (fonte de figuras/tabelas na margem e mensagem do abstract para P-01 e P-04) e `tcc-v007.typ` (listas de ilustrações e de tabelas em ordem, folha de aprovação adaptável, tabelas sem justificar e autor único para P-20); `ferramentas/template/LEIA-ME.txt` (política de versões). `modelo/` não contém `tcc.typ`: ele é gerado na compilação, a partir da versão escolhida. A v007 é o padrão para quem ainda não escolheu versão.
 - **Pasta-modelo:** `modelo/` completa (pré-textuais, textuais, pós-textuais, `dados.typ`, `gerar-pdf.bat`, `LEIA-ME.txt`), compilando sem avisos.
-- **Elementos opcionais:** 12 arquivos prontos em `modelo/01-pre-textuais/` (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações, de tabelas, de abreviaturas e siglas, de símbolos) e em `modelo/03-pos-textuais/` (glossário, apêndice, anexo, índice), com o `#include` comentado no `include.typ` da pasta; ativar é apagar o `//` (D-18). A formatação (travessão nas listas, recuo do glossário, tabela da errata, posicionamento da dedicatória e da epígrafe) foi centralizada no template na v004 (D-26). Residual: abreviaturas, símbolos, apêndice, anexo e índice usam `titulo-sem-numero`/`heading`, que já funcionam.
-- **Grupos:** `grupos/Grupo-Teste-01`, criado por `administracao/criar-grupo.bat` em 16/11/2026, com PDFs v001 (template v001) e v002 (template v002); `template-usado.txt` registra v002, portanto as próximas compilações continuam na v002 até alguém escolher outra versão. `Grupo-01`, `Grupo-02` e `Grupo-Teste-Geral` foram removidos com autorização do professor; o conteúdo e os PDFs v001 a v004 continuam recuperáveis no commit `5e746e2`. `grupos/grupojosue/` é teste pessoal do professor, versionado a pedido dele: **não usar como evidência de teste, nem como grupo de referência do projeto** (ainda sem `tcc.typ` e sem PDF em `saida/`). Em 01/12/2026, o grupo `Grupo-Teste-Completo` (criado para exercitar todos os elementos do manual) foi excluído a pedido do professor; seu conteúdo (textos e imagens) foi preservado em `test/grupo-teste-completo/`. No mesmo dia o grupo foi recriado por `administracao/criar-grupo.bat` e preenchido com esse conteúdo: `template-usado.txt` registra v007, `saida/historico.txt` registra a compilação oficial de 01/12/2026 16:51 e `saida/` contém o PDF v001 com 29 páginas. A partir desta data, a pasta-modelo usa a estrutura com `include.typ` em cada pasta (D-32).
+- **Elementos opcionais:** 12 arquivos prontos em `modelo/01-pre-textuais/` (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações, de tabelas, de abreviaturas e siglas, de símbolos) e em `modelo/03-pos-textuais/` (glossário, apêndice, anexo, índice), com o `#include` comentado no `_include.typ` da pasta; ativar é apagar o `//` (D-18). A formatação (travessão nas listas, recuo do glossário, tabela da errata, posicionamento da dedicatória e da epígrafe) foi centralizada no template na v004 (D-26). Residual: abreviaturas, símbolos, apêndice, anexo e índice usam `titulo-sem-numero`/`heading`, que já funcionam.
+- **Grupos:** `grupos/Grupo-Teste-01`, criado por `administracao/criar-grupo.bat` em 16/11/2026, com PDFs v001 (template v001) e v002 (template v002); `template-usado.txt` registra v002, portanto as próximas compilações continuam na v002 até alguém escolher outra versão. `Grupo-01`, `Grupo-02` e `Grupo-Teste-Geral` foram removidos com autorização do professor; o conteúdo e os PDFs v001 a v004 continuam recuperáveis no commit `5e746e2`. `grupos/grupojosue/` é teste pessoal do professor, versionado a pedido dele: **não usar como evidência de teste, nem como grupo de referência do projeto** (ainda sem `tcc.typ` e sem PDF em `saida/`). Em 01/12/2026, o grupo `Grupo-Teste-Completo` (criado para exercitar todos os elementos do manual) foi excluído a pedido do professor; seu conteúdo (textos e imagens) foi preservado em `test/grupo-teste-completo/`. No mesmo dia o grupo foi recriado por `administracao/criar-grupo.bat` e preenchido com esse conteúdo: `template-usado.txt` registra v007, `saida/historico.txt` registra a compilação oficial de 01/12/2026 16:51 e `saida/` contém o PDF v001 com 29 páginas. A partir desta data, a pasta-modelo usa a estrutura com `_include.typ` em cada pasta (D-32; nome dos arquivos alterado por D-33).
 - **Criação de grupo:** `administracao/criar-grupo.bat` pede o nome, valida (sem espaço, acento, ponto ou hífen inicial; até 40 caracteres; nomes reservados do Windows), recusa pasta existente e copia `modelo/` com `robocopy`.
 - **Diagnóstico:** `administracao/verificar-ambiente.bat` verifica compilador, os quatro arquivos de Arial, `ferramentas/template`, `modelo/` e cada grupo; não compila. Atualizado em 16/11/2026 (P-12).
 - **Versão no PDF:** a versão escolhida vai nos metadados (`template-vNNN`), em `template-usado.txt` e em `saida/historico.txt`; não é impressa na página.

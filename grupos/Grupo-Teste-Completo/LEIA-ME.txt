@@ -56,7 +56,7 @@ aspas. Exemplo:
 
 Os arquivos estão separados por parte do trabalho:
 
-  01-pre-textuais\include.typ   (lista os arquivos da pasta)
+  01-pre-textuais\_include.typ   (lista os arquivos da pasta)
   01-pre-textuais\capa.typ
   01-pre-textuais\folha-de-rosto.typ
   01-pre-textuais\folha-de-aprovacao.typ
@@ -64,17 +64,17 @@ Os arquivos estão separados por parte do trabalho:
   01-pre-textuais\abstract.typ
   01-pre-textuais\sumario.typ
 
-  02-textuais\include.typ               (encadeia os três capítulos)
-  02-textuais\introducao\include.typ
+  02-textuais\_include.typ               (encadeia os três capítulos)
+  02-textuais\introducao\_include.typ
   02-textuais\introducao\introducao.typ
-  02-textuais\desenvolvimento\include.typ
+  02-textuais\desenvolvimento\_include.typ
   02-textuais\desenvolvimento\referencial-teorico.typ
   02-textuais\desenvolvimento\materiais-e-metodos.typ
   02-textuais\desenvolvimento\resultados-e-discussao.typ
-  02-textuais\conclusao\include.typ
+  02-textuais\conclusao\_include.typ
   02-textuais\conclusao\consideracoes-finais.typ
 
-  03-pos-textuais\include.typ   (lista os arquivos da pasta)
+  03-pos-textuais\_include.typ   (lista os arquivos da pasta)
   03-pos-textuais\referencias.typ
 
 Os elementos opcionais já têm arquivo pronto:
@@ -94,14 +94,14 @@ Os elementos opcionais já têm arquivo pronto:
 
 Cada um desses arquivos traz, em comentário, o que escrever e a
 seção do manual que trata do elemento. Para usar um deles, abra o
-"include.typ" da pasta correspondente e apague o "//" do início da
+"_include.typ" da pasta correspondente e apague o "//" do início da
 linha "#include" daquele arquivo. Cada elemento opcional já começa em
 página nova, e os pós-textuais entram sozinhos no sumário.
 
 A ordem em que os arquivos aparecem no PDF é definida pelos "#include"
-dos arquivos "include.typ" (e, no topo, pelo "main.typ"). Se criar um
+dos arquivos "_include.typ" (e, no topo, pelo "main.typ"). Se criar um
 novo arquivo de conteúdo, coloque-o na pasta adequada e acrescente o
-"#include" correspondente no "include.typ" daquela pasta, na posição
+"#include" correspondente no "_include.typ" daquela pasta, na posição
 desejada.
 
 Use apenas texto e marcações simples:

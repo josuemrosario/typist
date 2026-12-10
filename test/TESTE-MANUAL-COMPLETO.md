@@ -16,8 +16,8 @@ As páginas citadas são as **impressas no rodapé do manual**, não as do visua
 1. Leia o passo inteiro antes de executar.
 2. Crie/edite os arquivos exatamente como indicado. O código é para **copiar e colar**.
 3. Compile e confira o PDF no ponto indicado.
-4. Preencha a tabela de registro do passo: **C** = conforme, **D** = divergente, **NA** = não se aplica.
-5. No fim, junte as tabelas e me devolva. Não corrija o template durante o teste: se algo estiver errado, registre e seguimos para uma versão nova (`tcc-v008.typ`).
+4. Anote o resultado **no arquivo `test/RESULTADO-TESTE-MANUAL-COMPLETO.csv`**, na linha do item: **C** = conforme, **D** = divergente, **NA** = não se aplica, e a observação no campo próprio. As tabelas deste documento são só a lista de itens; não escreva nelas.
+5. No fim, salve o CSV e me devolva junto com o PDF. Não corrija o template durante o teste: se algo estiver errado, registre e seguimos para uma versão nova (`tcc-v008.typ`).
 
 **Regras que não podem ser quebradas:**
 
@@ -39,6 +39,27 @@ As páginas citadas são as **impressas no rodapé do manual**, não as do visua
 | 6 | Mecanismo do `gerar-pdf.bat` | — |
 | 7 | Conferência global (margem, fonte, espaçamento, paginação) | 2.1 a 2.3; 2.8 |
 
+### 2.1 Registro dos resultados no CSV
+
+O arquivo **`test/RESULTADO-TESTE-MANUAL-COMPLETO.csv`** tem 108 linhas, uma por item, com as colunas:
+
+| Coluna | O que contém |
+|---|---|
+| Passo | Numeração do passo (0 a 7; nos passos com subseções, 3.1, 4.4 etc.) |
+| Item | O que deve ser testado, na mesma ordem deste documento |
+| Conferir | Seção e página do manual onde está a regra |
+| Resultado | Vazio, para você preencher: **C**, **D** ou **NA** |
+| Observação | Vazio, para o que você quiser registrar |
+
+Como abrir no Excel:
+
+1. Dê duplo clique no arquivo. O Excel em português abre direto em colunas, porque o separador é `;` e o arquivo tem marca de codificação UTF-8.
+2. Se abrir tudo em uma coluna só: **Dados → Obter dados → De texto/CSV**, escolha o arquivo, marque **Delimitado por ponto e vírgula** e confirme a codificação **65001: Unicode (UTF-8)**.
+3. Preencha apenas as colunas **Resultado** e **Observação**. Não digite `;` dentro de uma célula, para não deslocar as colunas.
+4. Salve com **Ctrl+S** e confirme **Usar formato CSV** quando o Excel perguntar. O separador continua `;`, e os acentos são preservados.
+
+Os itens de cada passo aparecem neste documento como uma lista simples; o CSV segue a mesma ordem.
+
 ---
 
 ## Passo 0 — Conferir o ambiente
@@ -54,10 +75,10 @@ Get-ChildItem .\ferramentas\fontes
 
 **Onde está no manual:** 2.1 (p. 3) — fonte Arial, tamanho 12 em todo o trabalho, com exceções em tamanho 10.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Typst responde `0.15.1` | | |
-| Os 4 arquivos de Arial existem | | |
+| Item |
+|---|
+| Typst responde `0.15.1` |
+| Os 4 arquivos de Arial existem |
 
 ---
 
@@ -77,11 +98,11 @@ Teste-Manual
 
 **Onde está no manual:** 5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Grupo criado sem erro | | |
-| Estrutura de pastas criada | | |
-| `tcc.typ` ausente antes da 1ª compilação | | |
+| Item |
+|---|
+| Grupo criado sem erro |
+| Estrutura de pastas criada |
+| `tcc.typ` ausente antes da 1ª compilação |
 
 ---
 
@@ -118,10 +139,10 @@ Por que **dois autores**, **subtítulo** e **coorientador**: é a composição m
 
 **Onde está no manual:** 5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Compila sem erro depois de editar | | |
-| Autores na ordem alfabética (5.2.1) | | |
+| Item |
+|---|
+| Compila sem erro depois de editar |
+| Autores na ordem alfabética (5.2.1) |
 
 ---
 
@@ -131,7 +152,7 @@ Nesta etapa todos os elementos opcionais ficam ativos. É o teste mais duro da o
 
 ### 3.1 Ativar os includes
 
-Substitua `grupos\Teste-Manual\01-pre-textuais\include.typ` por:
+Substitua `grupos\Teste-Manual\01-pre-textuais\_include.typ` por:
 
 ```typst
 // INCLUDE DOS ELEMENTOS PRÉ-TEXTUAIS (manual, 5.2)
@@ -167,12 +188,12 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\include.typ` por:
 #include "sumario.typ"
 ```
 
-**Atenção:** os elementos opcionais (errata, dedicatória, agradecimentos, epígrafe e as listas) **já quebram a página sozinhos**. Se você puser `#pagebreak()` antes deles, aparece página em branco. Esse `include.typ` acima já está na sequência correta.
+**Atenção:** os elementos opcionais (errata, dedicatória, agradecimentos, epígrafe e as listas) **já quebram a página sozinhos**. Se você puser `#pagebreak()` antes deles, aparece página em branco. Esse `_include.typ` acima já está na sequência correta.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Compila sem erro | | |
-| Nenhuma página em branco | | |
+| Item |
+|---|
+| Compila sem erro |
+| Nenhuma página em branco |
 
 ### 3.2 Errata — `01-pre-textuais\errata.typ`
 
@@ -194,11 +215,11 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\include.typ` por:
 
 **Onde está no manual:** 5.2.4 (p. 38) e 2.5 (p. 6, títulos sem indicativo numérico).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Posição: logo após a folha de rosto | | |
-| Título centralizado, maiúsculas, negrito | | |
-| Tabela com Folha / Linha / Onde se lê / Leia-se | | |
+| Item |
+|---|
+| Posição: logo após a folha de rosto |
+| Título centralizado, maiúsculas, negrito |
+| Tabela com Folha / Linha / Onde se lê / Leia-se |
 
 ### 3.3 Dedicatória — `01-pre-textuais\dedicatoria.typ`
 
@@ -214,10 +235,10 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\include.typ` por:
 
 **Onde está no manual:** 5.2.6 (p. 40) e 2.6 (p. 6).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Posição no terço inferior | | |
-| Alinhamento do meio da mancha para a direita | | |
+| Item |
+|---|
+| Posição no terço inferior |
+| Alinhamento do meio da mancha para a direita |
 
 ### 3.4 Agradecimentos — `01-pre-textuais\agradecimentos.typ`
 
@@ -237,10 +258,10 @@ construção do protótipo.
 
 **Onde está no manual:** 5.2.7 (p. 40) e 2.5 (p. 6).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Título igual ao das seções primárias | | |
-| Texto justificado, recuo 1,25 cm | | |
+| Item |
+|---|
+| Título igual ao das seções primárias |
+| Texto justificado, recuo 1,25 cm |
 
 ### 3.5 Epígrafe — `01-pre-textuais\epigrafe.typ`
 
@@ -257,10 +278,10 @@ construção do protótipo.
 
 **Onde está no manual:** 5.2.8 (p. 41) e 2.6 (p. 6).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Posição no terço inferior | | |
-| Autor à direita | | |
+| Item |
+|---|
+| Posição no terço inferior |
+| Autor à direita |
 
 ### 3.6 Resumo — `01-pre-textuais\resumo.typ`
 
@@ -296,11 +317,11 @@ construção do protótipo.
 
 **Teste do limite:** conte as palavras do texto acima. Se quiser testar a regra do mínimo, apague uma frase e conte de novo.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Entre 150 e 500 palavras (conte) | | |
-| Parágrafo único, sem recuo | | |
-| "Palavras-chave:" em negrito | | |
+| Item |
+|---|
+| Entre 150 e 500 palavras (conte) |
+| Parágrafo único, sem recuo |
+| "Palavras-chave:" em negrito |
 
 ### 3.7 Abstract — `01-pre-textuais\abstract.typ`
 
@@ -332,10 +353,10 @@ construção do protótipo.
 
 **Onde está no manual:** 5.2.10 (p. 42) — mesmas características do resumo.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Mesmo formato do resumo | | |
-| Título ABSTRACT centralizado | | |
+| Item |
+|---|
+| Mesmo formato do resumo |
+| Título ABSTRACT centralizado |
 
 ### 3.8 Listas — só ativar
 
@@ -381,12 +402,12 @@ Os quatro arquivos já estão prontos; a lista é gerada a partir das figuras, q
 
 **Onde está no manual:** 5.2.11 (p. 42) lista de ilustrações; 5.2.12 (p. 43) lista de tabelas; 5.2.13 (p. 43) abreviaturas e siglas; 5.2.14 (p. 44) símbolos; 2.9 (p. 7) uso de siglas no texto.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Lista de ilustrações com travessão "Figura 1 – Título" | | |
-| Lista de tabelas separada da de ilustrações | | |
-| Abreviaturas em ordem alfabética | | |
-| Símbolos na ordem do texto | | |
+| Item |
+|---|
+| Lista de ilustrações com travessão "Figura 1 – Título" |
+| Lista de tabelas separada da de ilustrações |
+| Abreviaturas em ordem alfabética |
+| Símbolos na ordem do texto |
 
 ### 3.9 Sumário — não editar
 
@@ -394,12 +415,12 @@ O sumário é gerado automaticamente. Ele deve listar **apenas** os elementos te
 
 **Onde está no manual:** 5.2.15 (pp. 44-45) e NBR 6027.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Pré-textuais fora do sumário | | |
-| Pós-textuais dentro do sumário | | |
-| Mesma grafia do texto (maiúsculas/negrito/itálico) | | |
-| Títulos alinhados pelo indicativo mais extenso | | |
+| Item |
+|---|
+| Pré-textuais fora do sumário |
+| Pós-textuais dentro do sumário |
+| Mesma grafia do texto (maiúsculas/negrito/itálico) |
+| Títulos alinhados pelo indicativo mais extenso |
 
 > O manual pede alinhamento pela "margem do indicativo mais extenso". O template usa uma coluna fixa de 5,5 em. Compare com um indicativo longo (o teste cria `4.1.1.1.1`) e registre se ficou alinhado.
 
@@ -411,12 +432,12 @@ capa → folha de rosto → errata → folha de aprovação → dedicatória →
 
 **Onde está no manual:** figura 2 (p. 32), que traz a estrutura completa.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Ordem igual à figura 2 | | |
-| Capa e folha de rosto sem número de página | | |
-| Numeração visível a partir da introdução | | |
-| Folha de aprovação dentro da margem inferior | | |
+| Item |
+|---|
+| Ordem igual à figura 2 |
+| Capa e folha de rosto sem número de página |
+| Numeração visível a partir da introdução |
+| Folha de aprovação dentro da margem inferior |
 
 ---
 
@@ -424,7 +445,7 @@ capa → folha de rosto → errata → folha de aprovação → dedicatória →
 
 ### 4.1 Estrutura dos includes
 
-`02-textuais\include.typ` já encadeia as três pastas. Não precisa mexer.
+`02-textuais\_include.typ` já encadeia as três pastas. Não precisa mexer.
 
 ### 4.2 Introdução — `02-textuais\introducao\introducao.typ`
 
@@ -479,13 +500,13 @@ setembro de 2026.], calibrada anualmente por laboratório acreditado.
 
 **Onde está no manual:** 5.3.1 (p. 46); 2.1 e 2.2 (p. 3); 2.3 (p. 4); 2.4 (pp. 4-5); 2.7 (pp. 6-7).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Seção primária em nova página | | |
-| Título maiúsculas + negrito, sem ponto final | | |
-| Texto justificado, entrelinha 1,5 | | |
-| Recuo 1,25 cm, inclusive no 1º parágrafo | | |
-| Nota: fonte 10, espaço simples, filete | | |
+| Item |
+|---|
+| Seção primária em nova página |
+| Título maiúsculas + negrito, sem ponto final |
+| Texto justificado, entrelinha 1,5 |
+| Recuo 1,25 cm, inclusive no 1º parágrafo |
+| Nota: fonte 10, espaço simples, filete |
 
 ### 4.3 Referencial teórico — `02-textuais\desenvolvimento\referencial-teorico.typ`
 
@@ -560,19 +581,19 @@ sigla, como o manual pede.
 
 **Onde está no manual:** 2.4 e 2.4.1 (pp. 4-5) para os níveis e alíneas; 2.10 (p. 7) para equações e fórmulas; 3.1 a 3.4 (pp. 12-15) para citações; 3.5.1 (p. 16) para autor-data; 2.7 (pp. 6-7) para notas; 2.9 (p. 7) para siglas.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Nível 1: maiúsculas + negrito | | |
-| Nível 2: negrito | | |
-| Nível 3: negrito + itálico | | |
-| Nível 4: itálico | | |
-| Nível 5: sublinhado | | |
-| Sem ponto/travessão após o indicativo | | |
-| Equação destacada; numeração só se necessário | | |
-| Citação longa: recuo 4 cm, fonte 10, simples, sem aspas | | |
-| "apud" na ordem do manual | | |
-| Notas: fonte 10, filete, alinhamento na 2ª linha | | |
-| Sigla por extenso na 1ª menção | | |
+| Item |
+|---|
+| Nível 1: maiúsculas + negrito |
+| Nível 2: negrito |
+| Nível 3: negrito + itálico |
+| Nível 4: itálico |
+| Nível 5: sublinhado |
+| Sem ponto/travessão após o indicativo |
+| Equação destacada; numeração só se necessário |
+| Citação longa: recuo 4 cm, fonte 10, simples, sem aspas |
+| "apud" na ordem do manual |
+| Notas: fonte 10, filete, alinhamento na 2ª linha |
+| Sigla por extenso na 1ª menção |
 
 ### 4.4 Materiais e métodos — `02-textuais\desenvolvimento\materiais-e-metodos.typ`
 
@@ -660,14 +681,14 @@ forças obtidas.
 
 **Onde está no manual:** 2.11 (p. 8) para ilustrações; 2.12 (pp. 9-11) para tabelas e quadros; figura 1 (p. 9) mostra a disposição dos elementos; a nota de rodapé 2 (p. 10) indica as normas IBGE.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Legenda acima, fonte abaixo, ambas 10 | | |
-| "'Fonte:' com elaborado/elaboração própria" | | |
-| Quadro com moldura fechada | | |
-| Tabela sem verticais nas laterais | | |
-| Numeração independente (Figura/Quadro/Tabela) | | |
-| Elementos citados no texto antes de aparecer | | |
+| Item |
+|---|
+| Legenda acima, fonte abaixo, ambas 10 |
+| "'Fonte:' com elaborado/elaboração própria" |
+| Quadro com moldura fechada |
+| Tabela sem verticais nas laterais |
+| Numeração independente (Figura/Quadro/Tabela) |
+| Elementos citados no texto antes de aparecer |
 
 > A tabela ficou **sem** a última linha de fechamento? O `table.hline(stroke: 1pt)` deve fechá-la embaixo. Confira na imagem.
 
@@ -702,10 +723,10 @@ padrão.
 
 **Onde está no manual:** 5.2.11 (p. 42) — lista na ordem de ocorrência; 2.11 (p. 8).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Ordem das entradas na lista de ilustrações | | |
-| Figura 2 numerada corretamente | | |
+| Item |
+|---|
+| Ordem das entradas na lista de ilustrações |
+| Figura 2 numerada corretamente |
 
 ### 4.6 Considerações finais — `02-textuais\conclusao\consideracoes-finais.typ`
 
@@ -727,10 +748,10 @@ mão de obra, é inferior ao de uma máquina universal comercial.
 
 **Onde está no manual:** 5.3.3 (p. 46) e figura 2 (p. 32) — a conclusão é o último elemento textual.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Aparece depois do desenvolvimento | | |
-| Título numerado como seção primária | | |
+| Item |
+|---|
+| Aparece depois do desenvolvimento |
+| Título numerado como seção primária |
 
 ### 4.7 Imagens
 
@@ -766,10 +787,10 @@ Crie `grupos\Teste-Manual\imagens\grafico.svg`:
 
 **Conferir:** as duas imagens aparecem no PDF, sem distorção, e as legendas continuam em cima delas.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Figura 1 renderizada | | |
-| Figura 2 renderizada | | |
+| Item |
+|---|
+| Figura 1 renderizada |
+| Figura 2 renderizada |
 
 ### 4.8 Compilar e conferir o sumário do texto
 
@@ -777,17 +798,17 @@ Compile e confira: o sumário agora deve listar `1 INTRODUÇÃO`, `2 REFERENCIAL
 
 **Onde está no manual:** 2.4 (pp. 4-5) e 5.2.15 (pp. 44-45) — a grafia do sumário é idêntica à do texto.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Sumário bate com os títulos do texto | | |
-| Níveis 4 e 5 aparecem no sumário | | |
-| Página indicada em cada entrada confere | | |
+| Item |
+|---|
+| Sumário bate com os títulos do texto |
+| Níveis 4 e 5 aparecem no sumário |
+| Página indicada em cada entrada confere |
 
 ---
 
 ## Passo 5 — Elementos pós-textuais
 
-Ative em `03-pos-textuais\include.typ`:
+Ative em `03-pos-textuais\_include.typ`:
 
 ```typst
 // INCLUDE DOS ELEMENTOS PÓS-TEXTUAIS (manual, 5.4)
@@ -885,16 +906,16 @@ Substitua o conteúdo por:
 
 **Atenção:** o manual exige ordem alfabética. As entradas feitas com `#anais` e `#patente` são impressas **depois** da lista automática e não entram na ordenação. Registre o que observou; isso já é uma pendência conhecida (P-06).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Ordem alfabética geral | | |
-| Livro no formato do manual (4.1) | | |
-| Capítulo (4.2) | | |
-| Artigo (4.3) | | |
-| Dissertação (4.4) | | |
-| Site com "Disponível em"/"Acesso em" (4.5) | | |
-| Anais pelo helper (4.6) | | |
-| Patente pelo helper (4.7) | | |
+| Item |
+|---|
+| Ordem alfabética geral |
+| Livro no formato do manual (4.1) |
+| Capítulo (4.2) |
+| Artigo (4.3) |
+| Dissertação (4.4) |
+| Site com "Disponível em"/"Acesso em" (4.5) |
+| Anais pelo helper (4.6) |
+| Patente pelo helper (4.7) |
 
 ### 5.3 Glossário — `03-pos-textuais\glossario.typ`
 
@@ -916,10 +937,10 @@ Substitua o conteúdo por:
 
 **Onde está no manual:** 5.4.2 (p. 47) e 2.5 (p. 6).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Sem recuo de primeira linha | | |
-| Ordem alfabética | | |
+| Item |
+|---|
+| Sem recuo de primeira linha |
+| Ordem alfabética |
 
 ### 5.4 Apêndice — `03-pos-textuais\apendice.typ`
 
@@ -941,11 +962,11 @@ Iniciar o ensaio e registrar a força até a ruptura.
 
 **Onde está no manual:** 5.4.3 (p. 47), 2.5 (p. 6) e figura 2 (p. 32).
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Título com letra e travessão | | |
-| Entra no sumário | | |
-| Sem numeração de seção | | |
+| Item |
+|---|
+| Título com letra e travessão |
+| Entra no sumário |
+| Sem numeração de seção |
 
 ### 5.5 Anexo — `03-pos-textuais\anexo.typ`
 
@@ -964,11 +985,11 @@ Fonte: Fabricante Modelo Indústria e Comércio (2026).
 
 **Onde está no manual:** 5.4.4 (p. 48) — anexo é documento de outra autoria; o apêndice é do próprio autor. A fonte do documento deve aparecer.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Título "ANEXO A — ..." | | |
-| Fonte indicada no fim | | |
-| Distinção apêndice × anexo respeitada | | |
+| Item |
+|---|
+| Título "ANEXO A — ..." |
+| Fonte indicada no fim |
+| Distinção apêndice × anexo respeitada |
 
 ### 5.6 Índice — `03-pos-textuais\indice.typ`
 
@@ -992,11 +1013,11 @@ Fonte: Fabricante Modelo Indústria e Comércio (2026).
 
 **Onde está no manual:** 2.5 (p. 6) cita "índice(s)" entre os títulos sem indicativo; a figura 2 (p. 32) o coloca como último elemento pós-textuais opcional. **O sumário do manual não tem subseção 5.4.5 para o índice** — confira no texto da seção 5.4 (pp. 46-49) se há regra específica além da NBR 6034 e registre.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Ordem alfabética | | |
-| Página alinhada à direita | | |
-| Previsão do índice no manual localizada | | |
+| Item |
+|---|
+| Ordem alfabética |
+| Página alinhada à direita |
+| Previsão do índice no manual localizada |
 
 ---
 
@@ -1009,14 +1030,14 @@ Fonte: Fabricante Modelo Indústria e Comércio (2026).
 5. Compile de novo e pressione **Enter** no menu: a versão deve continuar v007 e o PDF novo deve ser `v002`, **sem** apagar o `v001`.
 6. Confira que `saida\.gerar-pdf.lock` não ficou para trás.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| Menu pede a versão na 1ª compilação | | |
-| `template-usado.txt` = v007 | | |
-| `historico.txt` com a linha correta | | |
-| Metadados do PDF com `template-v007` | | |
-| 2ª compilação gera v002 e preserva v001 | | |
-| Lock removido ao final | | |
+| Item |
+|---|
+| Menu pede a versão na 1ª compilação |
+| `template-usado.txt` = v007 |
+| `historico.txt` com a linha correta |
+| Metadados do PDF com `template-v007` |
+| 2ª compilação gera v002 e preserva v001 |
+| Lock removido ao final |
 
 ---
 
@@ -1054,25 +1075,6 @@ Faça esta parte no PDF final (o de maior número), com o manual ao lado.
 
 No leitor de PDF: **Arquivo → Propriedades → Fontes** (no Adobe Acrobat Reader). Devem aparecer `Arial`, `Arial-BoldMT` e variações — nunca `Libertinus Serif`. Se o seu leitor não mostrar, registre "não verificado" e siga.
 
-| Item | Resultado | Observação |
-|---|---|---|
-| 7.1 A4 | | |
-| 7.2 Margens | | |
-| 7.3 Justificado | | |
-| 7.4 Arial 12 | | |
-| 7.5 Exceções 10 | | |
-| 7.6 Entrelinha 1,5 | | |
-| 7.7 Recuo 1,25 cm | | |
-| 7.8 Numeração progressiva | | |
-| 7.9 Primária em nova página | | |
-| 7.10 Paginação | | |
-| 7.11 Notas | | |
-| 7.12 Ilustrações | | |
-| 7.13 Tabelas | | |
-| 7.14 Quadros | | |
-| 7.15 Ordem dos elementos | | |
-| 7.16 Títulos sem indicativo | | |
-| 7.17 Sumário | | |
 
 ---
 
@@ -1105,6 +1107,8 @@ No leitor de PDF: **Arquivo → Propriedades → Fontes** (no Adobe Acrobat Read
 | Data | Alteração |
 |---|---|
 | 10/12/2026 | Criação, a pedido do professor, para o teste manual do modelo (D-32, v007) |
+| 10/12/2026 | Resultados passam a ser anotados em `test/RESULTADO-TESTE-MANUAL-COMPLETO.csv`; tabelas do guia reduzidas à lista de itens |
+| 10/12/2026 | Includes renomeados para `_include.typ` (D-33); caminhos e blocos de código atualizados |
 
 ---
 
@@ -1118,6 +1122,7 @@ Este guia foi testado **tecnicamente**, para garantir que o código funciona e q
 | Compilação com `ferramentas/typst.exe` (0.15.1) e `tcc-v007.typ` | Sucesso, sem avisos, 25 páginas | 10/12/2026 |
 | Metadados do PDF | `template-v007` presente | 10/12/2026 |
 | Conferência visual das páginas geradas | Sumário com níveis 1 a 5; quadro com moldura fechada; tabela sem verticais laterais; figuras com legenda em cima e fonte embaixo; listas de ilustrações e de tabelas na ordem do texto | 10/12/2026 |
+| Revalidação depois da renomeação dos includes para `_include.typ` (D-33) | Sucesso, sem avisos, 25 páginas | 10/12/2026 |
 
 **O que este teste não cobre:**
 
