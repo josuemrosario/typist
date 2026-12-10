@@ -45,6 +45,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-20 | Funções do template para os elementos opcionais | Média | Equipe técnica | Concluída com ressalva |
 | P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Pendente |
 | P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Pendente |
+| P-23 | Template não obriga o uso de `#cite` na epígrafe | Baixa | Equipe técnica | Pendente |
 
 ---
 
@@ -246,6 +247,16 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Responsável:** equipe técnica, com autorização do professor.
 - **Status:** Pendente.
 
+### P-23 — Template não obriga o uso de `#cite` na epígrafe
+
+- **Por que importa:** a epígrafe é uma citação e o manual (5.2.8, p. 41) manda a referência completa para a lista de referências. Hoje a pasta-modelo usa `autor: [#cite(<exemplo2025>, supplement: [p. NN])]` e o comentário do arquivo explica a ligação com o `referencias.bib` (D-36), mas **nada obriga** o aluno a fazer isso: o parâmetro `autor:` é livre, então `autor: [SOBRENOME, ano]` compila normalmente e a obra não entra na lista, porque no Typst só a obra citada é listada. O aluno recebe um PDF com a fonte da epígrafe fora das referências, sem nenhum aviso — é o defeito que D-36 corrigiu só no exemplo, não no template.
+- **O que existe hoje:** o exemplo correto em `modelo/01-pre-textuais/epigrafe.typ`, o item 3.5 do guia de teste (`test/TESTE-MANUAL-COMPLETO.md`) e a nota do passo 5.1. A `tcc-v008.typ` não mudou, porque o helper apenas imprime o conteúdo recebido.
+- **O que falta:** publicar uma versão nova do template (`tcc-v009.typ`, candidata) em que o helper `epigrafe()` recuse a compilação quando o `autor:` não contiver uma citação, com mensagem clara apontando o `#cite` e o `referencias.bib` — ou, alternativa a decidir, mudar a assinatura do helper para receber a chave e a página (`chave:`, `pagina:`) e montar o `#cite` internamente. Testar a regressão com epígrafe correta, sem epígrafe e com o `autor:` digitado à mão. Alterar o template exige autorização do professor (`AGENTS.md`, seção 9).
+- **Decisão do professor (10/12/2026):** registrar como melhoria futura; **não implementar agora**. A pasta-modelo continua com o exemplo e a orientação escrita.
+- **Evidência:** D-36 (`docs/DECISOES.md`) e T-24 (`docs/TESTES.md`), que comprovam o comportamento descrito (obra citada entra na lista; entrada não citada não entra).
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Pendente.
+
 ---
 
 ## 6. Documentação e registro
@@ -292,3 +303,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 23/11/2026 | P-18 concluída por decisão do professor (não haverá registro escrito da licença das fontes por enquanto) |
 | 01/12/2026 | Inclusão de P-21 (referência de dissertação/tese diverge do manual no CSL ABNT), encontrada no teste do grupo `Grupo-Teste-Completo` |
 | 10/12/2026 | Inclusão de P-22 (rótulo de figura não é referenciável), encontrada na validação do guia de teste manual; P-21 acrescentada ao quadro-resumo, onde faltava |
+| 10/12/2026 | Inclusão de P-23 (template não obriga o uso de `#cite` na epígrafe), registrada como melhoria futura por decisão do professor; não implementada |
