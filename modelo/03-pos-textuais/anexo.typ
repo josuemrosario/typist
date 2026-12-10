@@ -14,3 +14,5 @@
 
 #pagebreak()
 #heading(level: 1, numbering: none)[ANEXO A — TÍTULO DO ANEXO]
+
+Edite este texto a partir do arquivo #box[03-pos-textuais\\anexo.typ]

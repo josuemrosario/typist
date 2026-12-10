@@ -8,6 +8,6 @@
 // Para ativar, remova o "//" do #include correspondente em main.typ.
 
 #epigrafe(
-  [Escreva aqui a citação que abre o trabalho.],
+  [Escreva aqui a citação que abre o trabalho. Edite este texto a partir do arquivo #box[01-pre-textuais\\epigrafe.ty]p],
   autor: [SOBRENOME, ano],
 )

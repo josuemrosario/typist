@@ -16,7 +16,7 @@
     bibliográfica e a realização de testes em laboratório. Os resultados
     obtidos demonstraram que a solução proposta atende aos requisitos
     definidos. Conclui-se que o projeto é viável e pode ser aplicado na
-    prática, com as devidas adaptações.
+    prática, com as devidas adaptações. Edite este texto a partir do arquivo #box[01-pre-textuais\\resumo.typ]
   ],
   [Palavras-chave],
   "educação profissional; projeto técnico; viabilidade",

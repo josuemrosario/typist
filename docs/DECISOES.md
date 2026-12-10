@@ -386,6 +386,18 @@
 
 ---
 
+### D-34 — Texto de orientação indica o arquivo a editar
+
+- **Data:** 10/12/2026
+- **Decisão:** os textos de orientação da pasta-modelo passam a terminar com a linha `Edite este texto a partir do arquivo` seguida do caminho do próprio arquivo, relativo à pasta do grupo e sem a pasta `grupos`, por exemplo `02-textuais\introducao\introducao.typ`. Formato definido pelo professor: sem negrito e, quando o elemento tem texto corrido, no fim do último parágrafo, depois do ponto final — sem criar parágrafo novo.
+- **Escrita no Typst:** uma barra invertida isolada no texto é escape e desaparece na compilação (`grupos\Teste-Manual` era impresso como `gruposTeste-Manual`). Por isso o caminho é escrito com barra dupla (`\\`), que imprime uma barra, e fica dentro de `#box[...]`, para o Typst não quebrar a linha no hífen do nome da pasta (`02-` + `-textuais`). Testado visualmente.
+- **Abrangência:** os cinco arquivos de `02-textuais` (linha no fim do parágrafo), resumo, abstract, dedicatória, epígrafe e glossário (linha dentro do bloco, mantidos o parágrafo único e o formato do elemento), errata, agradecimentos, listas de abreviaturas e de símbolos, apêndice, anexo e índice (linha em parágrafo próprio, porque esses arquivos só têm título). Capa, folha de rosto e folha de aprovação recebem a indicação como comentário apontando para `dados.typ`; `referencias.typ` aponta para `referencias.bib`; sumário, lista de ilustrações e lista de tabelas só registram em comentário que são gerados automaticamente.
+- **Base normativa:** nenhuma; é texto provisório da pasta-modelo, apagado pelo grupo ao escrever o conteúdo. Não altera formatação nem a ordem dos elementos.
+- **Evidência:** T-22; `modelo/LEIA-ME.txt` ganhou a explicação da linha no item 3 (Escrever o conteúdo).
+- **Status:** Vigente.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -427,3 +439,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 01/12/2026 | Inclusão de D-32 (nova estrutura da pasta-modelo com include.typ por pasta); atualização de AGENTS.md, modelo/LEIA-ME.txt e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Recriação do grupo `Grupo-Teste-Completo` pelo criar-grupo.bat, com o conteúdo de `test/grupo-teste-completo/`, compilado na v007 (T-20); atualização de AGENTS.md e TESTES.md, sem decisão nova | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-33 (arquivos de include renomeados para `_include.typ`); atualização de AGENTS.md, modelo/LEIA-ME.txt, guia de teste manual e backup do grupo | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de D-34 (texto de orientação com o caminho do próprio arquivo) e T-22; atualização de AGENTS.md e modelo/LEIA-ME.txt | Sessão de trabalho autorizada pelo professor |

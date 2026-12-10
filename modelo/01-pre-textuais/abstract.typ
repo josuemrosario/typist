@@ -16,5 +16,5 @@
   ],
   [Keywords],
   "professional education; technical project; viability",
-  secao: "5.2.10",
+  secao: "5.2. Edite este texto a partir do arquivo #box[01-pre-textuais\\abstract.typ10]",
 )

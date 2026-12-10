@@ -12,4 +12,4 @@ Liste os materiais e os equipamentos utilizados.
 
 == Procedimento
 
-Descreva o procedimento passo a passo. Se houver figuras do equipamento ou da montagem, use #figura; se houver tabelas de custos ou de quantidades, use #tabela.
+Descreva o procedimento passo a passo. Se houver figuras do equipamento ou da montagem, use #figura; se houver tabelas de custos ou de quantidades, use #tabela. Edite este texto a partir do arquivo #box[02-textuais\\desenvolvimento\\materiais-e-metodos.typ]

@@ -9,3 +9,5 @@
 
 #pagebreak()
 #titulo-sem-numero([AGRADECIMENTOS])
+
+Edite este texto a partir do arquivo #box[01-pre-textuais\\agradecimentos.typ]

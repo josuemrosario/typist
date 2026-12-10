@@ -12,3 +12,5 @@
 
 #pagebreak()
 #heading(level: 1, numbering: none)[ÍNDICE]
+
+Edite este texto a partir do arquivo #box[03-pos-textuais\\indice.typ]

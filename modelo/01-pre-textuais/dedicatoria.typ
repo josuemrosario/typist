@@ -8,5 +8,5 @@
 
 #dedicatoria[
   Dedico este trabalho aos meus pais, pelo estímulo e pela compreensão,
-  e a todos os professores que acreditaram no meu trabalho.
+  e a todos os professores que acreditaram no meu trabalho. Edite este texto a partir do arquivo #box[01-pre-textuais\\dedicatoria.typ]
 ]

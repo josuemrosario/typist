@@ -364,6 +364,21 @@
 
 ---
 
+### T-22 — Texto de orientação com o caminho do próprio arquivo (D-34)
+
+- **Data:** 10/12/2026.
+- **Objetivo:** verificar que a linha `Edite este texto a partir do arquivo <caminho>` é impressa com as barras invertidas corretas, sem negrito, sem quebrar o formato dos elementos (resumo em parágrafo único, dedicatória, epígrafe, glossário, errata) e sem partir o caminho no hífen das pastas.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); pasta-modelo copiada para `%TEMP%\opencode\final-modelo\` (só obrigatórios) e `%TEMP%\opencode\final-completo\` (todos os opcionais ativados), com `tcc-v007.typ` como `tcc.typ`.
+- **Entradas:** os 24 arquivos `.typ` da pasta-modelo alterados por D-34.
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v007`.
+- **Resultado esperado:** compilação sem avisos; 12 páginas com os elementos obrigatórios, como antes; nenhuma barra invertida perdida; caminho em Arial 12 normal (sem negrito e sem monoespaçada); resumo e abstract ainda em parágrafo único.
+- **Resultado observado:** as duas compilações retornaram código 0, sem avisos; modelo com 12 páginas e `template-v007`; versão com todos os opcionais com 24 páginas. Conferência visual das páginas 3 (errata), 5 (dedicatória), 7 (epígrafe), 8 (resumo), 15 (introdução), 17 e 18 (referencial e resultados), 21 (glossário) e 22 (apêndice): caminho impresso como `02-textuais\introducao\introducao.typ`, sem negrito, resumo em parágrafo único. A primeira versão, com a barra simples, imprimiu `gruposTeste-Manual02-textuais...` (a barra invertida é escape no Typst); a segunda, com barra dupla, partiu o caminho no hífen (`02-` + `-textuais`); a solução final combina barra dupla com `#box[...]`, e o caminho passa inteiro para a linha seguinte.
+- **Evidência:** `%TEMP%\opencode\final-modelo\modelo.pdf` (12 páginas) e `log.txt`; `%TEMP%\opencode\final-completo\modelo.pdf` (24 páginas) e `log.txt`; imagens em `%TEMP%\opencode\orientacao-png\` e `%TEMP%\opencode\box-png\`. Evidência em área temporária, fora do repositório.
+- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -380,3 +395,4 @@
 | 01/12/2026 | Inclusão de T-19 (nova estrutura da pasta-modelo com include.typ por pasta); migração do grupo de teste | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-20 (grupo de teste completo recriado pelo criar-grupo.bat e compilado pelo gerar-pdf.bat) | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-21 (arquivos de include renomeados para `_include.typ`, D-33) | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de T-22 (texto de orientação com o caminho do próprio arquivo, D-34) | Sessão de trabalho autorizada pelo professor |

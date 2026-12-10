@@ -104,6 +104,16 @@ novo arquivo de conteúdo, coloque-o na pasta adequada e acrescente o
 "#include" correspondente no "_include.typ" daquela pasta, na posição
 desejada.
 
+Cada arquivo de conteúdo de texto traz, no fim do texto de exemplo, a
+linha "Edite este texto a partir do arquivo" seguida do caminho do
+próprio arquivo, por exemplo:
+
+  Edite este texto a partir do arquivo 02-textuais\introducao\introducao.typ
+
+Essa linha é texto provisório, como o resto do exemplo: apague-a junto
+com o texto de exemplo, para não sair no PDF. Ela serve para você saber
+qual arquivo está editando, sem precisar voltar ao LEIA-ME.
+
 Use apenas texto e marcações simples:
 
   = Título de seção primária

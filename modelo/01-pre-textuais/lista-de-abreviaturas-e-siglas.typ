@@ -11,3 +11,5 @@
 
 #pagebreak()
 #titulo-sem-numero([LISTA DE ABREVIATURAS E SIGLAS])
+
+Edite este texto a partir do arquivo #box[01-pre-textuais\\lista-de-abreviaturas-e-siglas.typ]

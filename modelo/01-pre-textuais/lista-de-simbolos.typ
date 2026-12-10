@@ -11,3 +11,5 @@
 
 #pagebreak()
 #titulo-sem-numero([LISTA DE SÍMBOLOS])
+
+Edite este texto a partir do arquivo #box[01-pre-textuais\\lista-de-simbolos.typ]

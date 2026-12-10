@@ -193,6 +193,8 @@ typist/
 - Versão publicada do template é imutável: correção gera `tcc-v002.typ`, `tcc-v003.typ` etc., sem editar a anterior.
 - O `gerar-pdf.bat` copia a versão escolhida para dentro do grupo como `tcc.typ`, porque o Typst resolve caminhos a partir da pasta do `main.typ` e não aceita importar de fora sem `--root`. Essa cópia é gerada; a fonte da verdade é `ferramentas/template/`.
 - O grupo registra a escolha em `template-usado.txt` e em `saida/historico.txt`; a versão também vai nos metadados do PDF (`template-vNNN`), sem aparecer impressa na página.
+- Todo arquivo de conteúdo de texto da pasta-modelo termina com a linha `Edite este texto a partir do arquivo` seguida do caminho do próprio arquivo, relativo à pasta do grupo (D-34). É texto provisório, apagado pelo grupo junto com o exemplo; não é formatação. No Typst o caminho usa barra dupla (`\\`) e fica em `#box[...]`, senão a barra desaparece na compilação e o caminho quebra no hífen da pasta.
+- Os arquivos de conteúdo não guardam regra de formatação; a linha de orientação é a única marcação extra permitida neles, e é removida pelo grupo.
 
 ### 4.4 Fluxo do semestre
 
@@ -404,7 +406,7 @@ Não executar antes da confirmação.
 Levantamento de 10/12/2026, que substitui o de 01/12/2026. Conferir `docs/PENDENCIAS.md` antes de agir.
 
 - **Definições anteriores removidas:** documento mestre, plano de estudo, pasta `analises/` e o `AGENTS.md` anterior. Não recriar.
-- **Registros do projeto:** `docs/DECISOES.md` (D-01 a D-33), `docs/PENDENCIAS.md` (P-01 a P-22) e `docs/TESTES.md` (T-01 a T-21), atualizados em 10/12/2026.
+- **Registros do projeto:** `docs/DECISOES.md` (D-01 a D-34), `docs/PENDENCIAS.md` (P-01 a P-22) e `docs/TESTES.md` (T-01 a T-22), atualizados em 10/12/2026.
 - **Documentação disponível:** manual SENAI-SP 2025 e as onze normas ABNT em `docs/` — NBR 14724:2024, NBR 6022:2018, NBR 6023:2025, NBR 10520:2023, NBR 6024:2012, NBR 6027:2012, NBR 6028:2021, NBR 6034:2004, NBR 12225:2023, NBR 15287:2025 e as normas IBGE de apresentação tabular (`docs/IBGE Normas de apresentacao tabular.pdf`). Ausentes: nenhuma.
 - **Compilador:** `ferramentas/typst.exe`, versão 0.15.1, funcional e fora do `PATH`.
 - **Fontes:** `ferramentas/fontes/` com `arial.ttf`, `arialbd.ttf`, `ariali.ttf` e `arialbi.ttf` (3.494.124 bytes no total). O `gerar-pdf.bat` compila com `--font-path` e `--ignore-system-fonts` e aborta se a fonte faltar ou estiver inválida.

@@ -13,3 +13,5 @@
 
 #pagebreak()
 #heading(level: 1, numbering: none)[APÊNDICE A — TÍTULO DO APÊNDICE]
+
+Edite este texto a partir do arquivo #box[03-pos-textuais\\apendice.typ]

@@ -15,5 +15,5 @@
 
 #glossario[
   Ativo: unidade básica de manutenção, composta de qualquer máquina,
-  edifício ou sistema.
+  edifício ou sistema. Edite este texto a partir do arquivo #box[03-pos-textuais\\glossario.typ]
 ]

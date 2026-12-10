@@ -11,3 +11,4 @@
 // inserido automaticamente pelo template (v004).
 
 #lista-de-ilustracoes()
+// Lista gerada automaticamente a partir dos elementos do texto: não há texto a editar aqui.
