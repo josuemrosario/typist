@@ -55,6 +55,12 @@
 | D-27 | 26/11/2026 | Publicação do template v005 (P-04, P-05 e P-07) | Vigente com ressalva |
 | D-28 | 26/11/2026 | Sistema de chamada autor-data no ambiente | Vigente |
 | D-29 | 01/12/2026 | Publicação do template v006 (fonte de figuras/tabelas e mensagem do abstract) | Vigente com ressalva |
+| D-30 | 01/12/2026 | Publicação do template v007 (listas em ordem, folha de aprovação adaptável, tabela sem justificar, autor único) | Vigente com ressalva |
+| D-31 | 01/12/2026 | Errata do modelo sem `#pagebreak()` duplicado | Vigente |
+| D-32 | 01/12/2026 | Nova estrutura da pasta-modelo com `include.typ` por pasta | Vigente |
+| D-33 | 10/12/2026 | Arquivos de include renomeados para `_include.typ` | Vigente |
+| D-34 | 10/12/2026 | Texto de orientação indica o arquivo a editar | Vigente |
+| D-35 | 10/12/2026 | Publicação do template v008 (linha de assinatura da folha de aprovação em toda a largura) | Vigente com ressalva |
 
 ---
 
@@ -398,6 +404,18 @@
 
 ---
 
+### D-35 — Publicação da v008: linha de assinatura da folha de aprovação em toda a largura
+
+- **Data:** 10/12/2026
+- **Decisão:** publicado `ferramentas/template/tcc-v008.typ`, idêntica à v007 exceto no helper `folha-de-aprovacao`: o bloco de cada examinador passou de `#block(inset: (left: 8cm))` para `#block(width: 100%)`, de modo que a linha de assinatura vai de margem a margem. Nome e instituição do examinador continuam centralizados sob a linha, e o espaçamento entre assinaturas não mudou (`above` e `below` de 0,5 em).
+- **Motivo:** pedido do professor em 10/12/2026, depois de comparar o PDF do grupo `Teste-Manual` (v003, template v007) com a figura 6 do manual: a linha de assinatura começava a 8 cm da margem esquerda. A identificação da folha de aprovação (natureza do trabalho, orientador, coorientador e "Aprovado em:") continua com recuo de 8 cm, conforme o texto da seção 5.2.5; só a banca mudou.
+- **Divergência do manual:** o texto da p. 38 manda alinhar a banca "do meio da mancha para a direita"; a figura 6 (p. 39) mostra as linhas de margem a margem. A pedido do professor, vale a figura (seção 4, item 8).
+- **Base normativa:** Manual SENAI-SP 2025, 5.2.5, figura 6 (p. 39).
+- **Evidência:** T-23 (`docs/TESTES.md`); pasta-modelo compilada com a v008 (12 páginas, código 0, sem avisos) e grupo `Teste-Manual` compilado com a v008 (20 páginas, código 0), com `template-v008` nos metadados; páginas de aprovação renderizadas e conferidas (três linhas de margem a margem em cada PDF).
+- **Status:** Vigente com ressalva (validação em TCC real pendente).
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -409,6 +427,7 @@
 | 5 | Manual, 2.11 (pp. 8-9) × template v001 | A fonte e a legenda de ilustrações/tabelas devem acompanhar as margens da ilustração; a v001 centralizava a fonte | Corrigido na v002 (D-24) | Vigente |
 | 6 | Manual, 5.2.5 (pp. 38-39) × figura 6 | A figura omite a data de aprovação, que o texto exige | Vale o texto; template mantém "Aprovado em:" | Vigente |
 | 7 | Manual, 2.4 (p. 5) × figura da p. 45 | Reafirmação de D-09 para as figuras pré-textuais: prevalece a seção 2.4 sobre a figura | Vale a seção 2.4 (D-09, D-23) | Vigente |
+| 8 | Manual, 5.2.5, texto (p. 38) × figura 6 (p. 39) | O texto manda alinhar a banca "do meio da mancha para a direita"; a figura 6 mostra as linhas de assinatura de margem a margem | Vale a figura 6, a pedido do professor (D-35); a identificação mantém o recuo de 8 cm | Vigente |
 
 ---
 
@@ -440,3 +459,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 10/12/2026 | Recriação do grupo `Grupo-Teste-Completo` pelo criar-grupo.bat, com o conteúdo de `test/grupo-teste-completo/`, compilado na v007 (T-20); atualização de AGENTS.md e TESTES.md, sem decisão nova | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-33 (arquivos de include renomeados para `_include.typ`); atualização de AGENTS.md, modelo/LEIA-ME.txt, guia de teste manual e backup do grupo | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-34 (texto de orientação com o caminho do próprio arquivo) e T-22; atualização de AGENTS.md e modelo/LEIA-ME.txt | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de D-35 (publicação da v008 com a linha de assinatura em toda a largura) e T-23; divergência entre o texto da p. 38 e a figura 6 registrada na seção 4; completadas no quadro-resumo as linhas D-30 a D-35, que faltavam | Sessão de trabalho autorizada pelo professor |

@@ -45,6 +45,12 @@
 | T-15 | 26/11/2026 | Citações e notas conforme o manual (P-07) | Aprovado com ressalva |
 | T-16 | 01/12/2026 | Listas de ilustrações e de tabelas com figura, tabela e quadro (T-06) | Aprovado com ressalva |
 | T-17 | 01/12/2026 | Fonte de figuras/tabelas na margem e mensagem do abstract (P-01, P-04) | Aprovado |
+| T-18 | 01/12/2026 | Grupo de teste completo com todos os elementos e publicação da v007 (P-20) | Aprovado com ressalva |
+| T-19 | 01/12/2026 | Nova estrutura da pasta-modelo com `include.typ` por pasta (D-32) | Aprovado com ressalva |
+| T-20 | 01/12/2026 | Grupo de teste completo recriado pelo `criar-grupo.bat` e compilado pelo `gerar-pdf.bat` | Aprovado com ressalva |
+| T-21 | 10/12/2026 | Arquivos de include renomeados para `_include.typ` (D-33) | Aprovado com ressalva |
+| T-22 | 10/12/2026 | Texto de orientação com o caminho do próprio arquivo (D-34) | Aprovado com ressalva |
+| T-23 | 10/12/2026 | Linha de assinatura da folha de aprovação em toda a largura (D-35) | Aprovado com ressalva |
 
 ---
 
@@ -379,6 +385,21 @@
 
 ---
 
+### T-23 - Linha de assinatura da folha de aprovação em toda a largura (D-35)
+
+- **Data:** 10/12/2026.
+- **Objetivo:** verificar que, na v008, a linha de assinatura de cada examinador vai de margem a margem (figura 6, p. 39), que nome e instituição continuam centralizados sob a linha, que a identificação da folha (natureza, orientador, coorientador e "Aprovado em:") mantém o recuo de 8 cm e que a pasta-modelo e um grupo continuam compilando sem avisos.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); pasta-modelo copiada para `%TEMP%\opencode\v008-modelo\` e grupo `Teste-Manual` copiado para `%TEMP%\opencode\v008-grupo\`, ambos com `tcc-v008.typ` como `tcc.typ`.
+- **Entradas:** `ferramentas\template\tcc-v008.typ`; `modelo/` (2 autores, subtítulo, coorientador e 3 examinadores de exemplo); `grupos\Teste-Manual` (3 examinadores).
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v008`.
+- **Resultado esperado:** código 0, sem avisos; 12 páginas na pasta-modelo e 20 no grupo; `template-v008` nos metadados; as três linhas de assinatura de margem a margem nos dois PDFs; nenhuma outra diferença em relação à v007.
+- **Resultado observado:** as duas compilações retornaram código 0, sem avisos; pasta-modelo com 12 páginas e grupo com 20, com `template-v008` presente nos dois PDFs. Conferência visual das páginas de aprovação (p. 3 no modelo, p. 4 no grupo): as três linhas de cada PDF começam na margem esquerda e terminam na direita; nome e instituição centralizados sob a linha; natureza, orientador, coorientador e data mantidos com recuo.
+- **Evidência:** `%TEMP%\opencode\v008-modelo\modelo.pdf` e `log.txt`; `%TEMP%\opencode\v008-grupo\grupo.pdf` e `log.txt`; imagens `%TEMP%\opencode\v008-modelo-png\pag-03.png` e `%TEMP%\opencode\v008-grupo-png\pag-04.png`. Área temporária, fora do repositório.
+- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; a conferência foi visual, comparada com a figura 6, sem medição em milímetros; validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -396,3 +417,4 @@
 | 10/12/2026 | Inclusão de T-20 (grupo de teste completo recriado pelo criar-grupo.bat e compilado pelo gerar-pdf.bat) | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-21 (arquivos de include renomeados para `_include.typ`, D-33) | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-22 (texto de orientação com o caminho do próprio arquivo, D-34) | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de T-23 (linha de assinatura da folha de aprovação em toda a largura, D-35); completadas no índice as linhas T-18 a T-23, que faltavam | Sessão de trabalho autorizada pelo professor |

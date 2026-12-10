@@ -17,7 +17,7 @@ As páginas citadas são as **impressas no rodapé do manual**, não as do visua
 2. Crie/edite os arquivos exatamente como indicado. O código é para **copiar e colar**.
 3. Compile e confira o PDF no ponto indicado.
 4. Anote o resultado **no arquivo `test/RESULTADO-TESTE-MANUAL-COMPLETO.csv`**, na linha do item: **C** = conforme, **D** = divergente, **NA** = não se aplica, e a observação no campo próprio. As tabelas deste documento são só a lista de itens; não escreva nelas.
-5. No fim, salve o CSV e me devolva junto com o PDF. Não corrija o template durante o teste: se algo estiver errado, registre e seguimos para uma versão nova (`tcc-v008.typ`).
+5. No fim, salve o CSV e me devolva junto com o PDF. Não corrija o template durante o teste: se algo estiver errado, registre e seguimos para uma versão nova (`tcc-v009.typ`).
 
 **Regras que não podem ser quebradas:**
 
@@ -104,7 +104,7 @@ Teste-Manual
 | Estrutura de pastas criada |
 | Arquivo "Teste-Manual\tcc.typ" deve estar ausente antes da primeira compilação |
 
-> **Nota sobre o `tcc.typ`:** o arquivo fica em `grupos\Teste-Manual\tcc.typ`, na raiz da pasta do grupo. A pasta-modelo não o contém: o `gerar-pdf.bat` o gera na primeira compilação, copiando a versão escolhida de `ferramentas\template\` (no teste, a `tcc-v007.typ`). Depois de compilar, ele passa a existir e começa com a linha `// GERADO pelo gerar-pdf.bat a partir de tcc-v007.typ - nao edite`. Para conferir no PowerShell: `Test-Path "grupos\Teste-Manual\tcc.typ"` — `False` antes da compilação, `True` depois.
+> **Nota sobre o `tcc.typ`:** o arquivo fica em `grupos\Teste-Manual\tcc.typ`, na raiz da pasta do grupo. A pasta-modelo não o contém: o `gerar-pdf.bat` o gera na primeira compilação, copiando a versão escolhida de `ferramentas\template\` (no teste, a `tcc-v008.typ`). Depois de compilar, ele passa a existir e começa com a linha `// GERADO pelo gerar-pdf.bat a partir de tcc-v008.typ - nao edite`. Para conferir no PowerShell: `Test-Path "grupos\Teste-Manual\tcc.typ"` — `False` antes da compilação, `True` depois.
 
 ---
 
@@ -428,7 +428,7 @@ O sumário é gerado automaticamente. Ele deve listar **apenas** os elementos te
 
 ### 3.10 Compilar e conferir a ordem
 
-Execute `gerar-pdf.bat` na pasta do grupo, escolha a **v007** e abra o PDF. Confira a sequência das páginas:
+Execute `gerar-pdf.bat` na pasta do grupo, escolha a **v008** e abra o PDF. Confira a sequência das páginas:
 
 capa → folha de rosto → errata → folha de aprovação → dedicatória → agradecimentos → epígrafe → resumo → abstract → lista de ilustrações → lista de tabelas → abreviaturas e siglas → símbolos → sumário → introdução.
 
@@ -1025,19 +1025,19 @@ Fonte: Fabricante Modelo Indústria e Comércio (2026).
 
 ## Passo 6 — Mecanismo do `gerar-pdf.bat`
 
-1. Na primeira compilação, o script pede a versão: digite `7` (ou `v007`).
-2. Confira `grupos\Teste-Manual\template-usado.txt` → deve conter `v007`.
-3. Confira `grupos\Teste-Manual\saida\historico.txt` → uma linha com data, nome do PDF, `template v007` e a versão do Typst.
-4. Abra as propriedades do PDF no leitor → em palavras-chave deve constar `template-v007`.
-5. Compile de novo e pressione **Enter** no menu: a versão deve continuar v007 e o PDF novo deve ser `v002`, **sem** apagar o `v001`.
+1. Na primeira compilação, o script pede a versão: digite `8` (ou `v008`).
+2. Confira `grupos\Teste-Manual\template-usado.txt` → deve conter `v008`.
+3. Confira `grupos\Teste-Manual\saida\historico.txt` → uma linha com data, nome do PDF, `template v008` e a versão do Typst.
+4. Abra as propriedades do PDF no leitor → em palavras-chave deve constar `template-v008`.
+5. Compile de novo e pressione **Enter** no menu: a versão deve continuar v008 e o PDF novo deve ser `v002`, **sem** apagar o `v001`.
 6. Confira que `saida\.gerar-pdf.lock` não ficou para trás.
 
 | Item |
 |---|
 | Menu pede a versão na 1ª compilação |
-| `template-usado.txt` = v007 |
+| `template-usado.txt` = v008 |
 | `historico.txt` com a linha correta |
-| Metadados do PDF com `template-v007` |
+| Metadados do PDF com `template-v008` |
 | 2ª compilação gera v002 e preserva v001 |
 | Lock removido ao final |
 
@@ -1066,6 +1066,7 @@ Faça esta parte no PDF final (o de maior número), com o manual ao lado.
 | 7.15 | Ordem dos elementos | igual à figura 2 | 5.1, pp. 31-32 |
 | 7.16 | Títulos sem indicativo | centralizados, mesma formatação das seções primárias | 2.5, p. 6 |
 | 7.17 | Sumário | só textuais e pós-textuais; mesma grafia do texto | 5.2.15, pp. 44-45 |
+| 7.18 | Folha de aprovação | linhas de assinatura de margem a margem, como na figura 6; nome e instituição centralizados sob a linha | 5.2.5, pp. 38-39 (figura 6) |
 
 ### Como medir margem e posição sem instrumento caro
 
@@ -1083,7 +1084,7 @@ No leitor de PDF: **Arquivo → Propriedades → Fontes** (no Adobe Acrobat Read
 ## 8. O que fazer com o resultado
 
 - **Se todos os itens ficarem C:** o modelo passou no seu teste manual. Ainda assim, registro no projeto continua sendo necessário: eu atualizo `docs/TESTES.md` com a data, o grupo usado e o seu veredito.
-- **Se houver D:** anote o item, a página do PDF e o que o manual pede. Não corrija nada agora. A correção de formatação vira uma versão nova do template (`tcc-v008.typ`), conforme a política de versões.
+- **Se houver D:** anote o item, a página do PDF e o que o manual pede. Não corrija nada agora. A correção de formatação vira uma versão nova do template (`tcc-v009.typ`), conforme a política de versões.
 - **Se houver dúvida (o manual não deixa claro):** registre como pendência; não invente regra.
 
 **O que me devolver:** as tabelas preenchidas, o PDF final e o número da página de cada divergência.
@@ -1096,11 +1097,11 @@ No leitor de PDF: **Arquivo → Propriedades → Fontes** (no Adobe Acrobat Read
 |---|---|---|
 | Página em branco antes da errata | `#pagebreak()` extra antes de um elemento que já quebra página | use a sequência do passo 3.1 |
 | Erro `file not found` em `imagens/...` | caminho relativo à raiz do grupo | use `"imagens/arquivo.svg"` |
-| Erro `type string has no method map` | `autores: ("NOME")` sem vírgula em template antigo | a v007 aceita; confira a versão escolhida |
+| Erro `type string has no method map` | `autores: ("NOME")` sem vírgula em template antigo | a partir da v007 o template aceita; confira a versão escolhida |
 | `tcc.typ` diferente do esperado | arquivo gerado, não editado | rode o `gerar-pdf.bat`, ele regrava |
 | Sumário sem os pós-textuais | heading dos pós-textuais sem `level: 1` | mantenha `#heading(level: 1, numbering: none)` |
 | Número de página nas pré-textuais | `inicio-textual` marcado cedo demais | o template marca na introdução; não altere |
-| `error: cannot reference align` | rótulo `<fig-...>` em `#figura(...)` | a v007 não permite referência cruzada para figura; escreva "a Figura 1 mostra..." |
+| `error: cannot reference align` | rótulo `<fig-...>` em `#figura(...)` | escreva "a Figura 1 mostra..." em vez de usar `@fig-...`; rótulo funciona em `#tabela(...)` |
 
 ---
 
@@ -1125,6 +1126,7 @@ Este guia foi testado **tecnicamente**, para garantir que o código funciona e q
 | Metadados do PDF | `template-v007` presente | 10/12/2026 |
 | Conferência visual das páginas geradas | Sumário com níveis 1 a 5; quadro com moldura fechada; tabela sem verticais laterais; figuras com legenda em cima e fonte embaixo; listas de ilustrações e de tabelas na ordem do texto | 10/12/2026 |
 | Revalidação depois da renomeação dos includes para `_include.typ` (D-33) | Sucesso, sem avisos, 25 páginas | 10/12/2026 |
+| Recompilação do guia com `tcc-v008.typ` (linha de assinatura em toda a largura) | Sucesso, sem avisos, 25 páginas; `template-v008` nos metadados | 10/12/2026 |
 
 **O que este teste não cobre:**
 
@@ -1133,5 +1135,5 @@ Este guia foi testado **tecnicamente**, para garantir que o código funciona e q
 - execução pelo `gerar-pdf.bat` em grupo real (o teste acima compilou direto pelo `typst.exe`, sem o BAT);
 - máquina diferente desta.
 
-**Limitação conhecida do template v007:** `#figura()` devolve um `align(...)`, então rótulo `<fig-...>` em figura falha com `error: cannot reference align`. Por isso o guia escreve "a Figura 1 mostra..." em vez de `@fig-...`. Rótulo funciona em `#tabela(...)`. Candidato a correção na próxima versão do template.
+**Limitação conhecida do template:** `#figura()` devolve um `align(...)`, então rótulo `<fig-...>` em figura falha com `error: cannot reference align`. Por isso o guia escreve "a Figura 1 mostra..." em vez de `@fig-...`. Rótulo funciona em `#tabela(...)`. Candidato a correção em versão futura do template.
 
