@@ -6,8 +6,8 @@
 1;"Arquivo ""Teste-Manual\tcc.typ"" deve estar ausente antes da primeira compilação";5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
 2;Compila sem erro depois de editar;"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";C;
 2;Autores na ordem alfabética (5.2.1);"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";C;
-3.1;Compila sem erro;Figura 2 (p. 32) e 5.2 (pp. 32-45);;
-3.1;Nenhuma página em branco;Figura 2 (p. 32) e 5.2 (pp. 32-45);;
+3.1;Compila sem erro;Figura 2 (p. 32) e 5.2 (pp. 32-45);C;
+3.1;Nenhuma página em branco;Figura 2 (p. 32) e 5.2 (pp. 32-45);C;
 3.2;Posição: logo após a folha de rosto;5.2.4 (p. 38) e 2.5 (p. 6, títulos sem indicativo numérico).;;
 3.2;Título centralizado, maiúsculas, negrito;5.2.4 (p. 38) e 2.5 (p. 6, títulos sem indicativo numérico).;;
 3.2;Tabela com Folha / Linha / Onde se lê / Leia-se;5.2.4 (p. 38) e 2.5 (p. 6, títulos sem indicativo numérico).;;
@@ -85,9 +85,9 @@
 5.6;Página alinhada à direita;"2.5 (p. 6) cita ""índice(s)"" entre os títulos sem indicativo; a figura 2 (p. 32) o coloca como último elemento pós-textuais opcional. O sumário do manual não tem subseção 5.4.5 para o índice — confira no texto da seção 5.4 (pp. 46-49) se há regra específica além da NBR 6034 e registre.";;
 5.6;Previsão do índice no manual localizada;"2.5 (p. 6) cita ""índice(s)"" entre os títulos sem indicativo; a figura 2 (p. 32) o coloca como último elemento pós-textuais opcional. O sumário do manual não tem subseção 5.4.5 para o índice — confira no texto da seção 5.4 (pp. 46-49) se há regra específica além da NBR 6034 e registre.";;
 6;Menu pede a versão na 1ª compilação;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
-6;template-usado.txt = v007;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
+6;template-usado.txt = v008;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 6;historico.txt com a linha correta;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
-6;Metadados do PDF com template-v007;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
+6;Metadados do PDF com template-v008;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 6;2ª compilação gera v002 e preserva v001;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 6;Lock removido ao final;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 7;7.1 - Tamanho do papel (esperado: A4 (21 × 29,7 cm));2.1, p. 3;;
@@ -107,3 +107,4 @@
 7;7.15 - Ordem dos elementos (esperado: igual à figura 2);5.1, pp. 31-32;;
 7;7.16 - Títulos sem indicativo (esperado: centralizados, mesma formatação das seções primárias);2.5, p. 6;;
 7;"7.17 - Sumário (esperado: só textuais e pós-textuais; mesma grafia do texto)";5.2.15, pp. 44-45;;
+7;"7.18 - Folha de aprovação (esperado: linhas de assinatura de margem a margem, como na figura 6; nome e instituição centralizados sob a linha)";5.2.5, pp. 38-39 (figura 6);;
