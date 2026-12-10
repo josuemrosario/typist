@@ -1,6 +1,6 @@
 # Pendências do projeto Typist
 
-**Atualizado em:** 26/11/2026
+**Atualizado em:** 10/12/2026
 **Objetivo:** reunir o que ainda falta para o ambiente do TCC ser considerado viável, com o motivo, o que exatamente falta, quem depende de quem e o status atual.
 
 Este documento é uma lista de trabalho, não uma declaração de conformidade. As decisões já tomadas estão em `docs/DECISOES.md`. A hierarquia das fontes continua sendo a de `AGENTS.md`, seção 2.
@@ -43,6 +43,8 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-18 | Licença das fontes por escrito | Média | Professor | Concluída |
 | P-19 | Segunda versão real do template e troca de versão em grupo real | Média | Equipe técnica | Concluída |
 | P-20 | Funções do template para os elementos opcionais | Média | Equipe técnica | Concluída com ressalva |
+| P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Pendente |
+| P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Pendente |
 
 ---
 
@@ -234,6 +236,16 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Responsável:** professor decide; equipe técnica implementa.
 - **Status:** Pendente.
 
+### P-22 — Rótulo de figura não é referenciável no template
+
+- **Por que importa:** o manual (2.11, p. 8) e a NBR 14724 exigem que a ilustração seja citada no texto antes de aparecer. Em Typst, o jeito natural de citar é a referência cruzada (`#figura(...) <fig-bancada>` e depois `@fig-bancada`), que acompanha a numeração sozinha. No template atual isso não funciona: se o aluno escrever "a Figura 1" à mão e inserir outra figura no meio do texto, a numeração do texto e a da legenda se desencontram.
+- **O que foi observado (10/12/2026):** ao compilar o guia `test/TESTE-MANUAL-COMPLETO.md` com a `tcc-v007.typ`, os rótulos `<fig-bancada>` e `<fig-comparacao>` em `#figura(...)` produzem `error: cannot reference align` (a função devolve `align(...)`, e `align` não é referenciável). `#tabela(...)` aceita rótulo normalmente — o problema é só na figura.
+- **Contorno atual:** o guia de teste manda escrever "a Figura 1 mostra..." e registra a armadilha; nenhum arquivo de `modelo/` usa rótulo em figura, então a pasta-modelo continua compilando.
+- **O que falta:** corrigir na próxima versão do template (candidata `tcc-v008.typ`), fazendo `figura()` devolver um `figure(...)` referenciável, sem perder a legenda acima e a fonte abaixo exigidas por 2.11; testar a regressão nas figuras e na lista de ilustrações. Alterar o template exige autorização do professor (`AGENTS.md`, seção 9).
+- **Evidência:** compilação de validação do guia em 10/12/2026 (25 páginas, sem avisos, `template-v007`), descrita na seção 11 de `test/TESTE-MANUAL-COMPLETO.md`; o PDF de validação ficou em área temporária, fora do repositório.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Pendente.
+
 ---
 
 ## 6. Documentação e registro
@@ -279,3 +291,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 23/11/2026 | P-02, P-09, P-13 e P-17 concluídas; inclusão de P-20 (funções do template para os elementos opcionais) |
 | 23/11/2026 | P-18 concluída por decisão do professor (não haverá registro escrito da licença das fontes por enquanto) |
 | 01/12/2026 | Inclusão de P-21 (referência de dissertação/tese diverge do manual no CSL ABNT), encontrada no teste do grupo `Grupo-Teste-Completo` |
+| 10/12/2026 | Inclusão de P-22 (rótulo de figura não é referenciável), encontrada na validação do guia de teste manual; P-21 acrescentada ao quadro-resumo, onde faltava |
