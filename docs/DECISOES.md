@@ -61,6 +61,7 @@
 | D-33 | 10/12/2026 | Arquivos de include renomeados para `_include.typ` | Vigente |
 | D-34 | 10/12/2026 | Texto de orientação indica o arquivo a editar | Vigente |
 | D-35 | 10/12/2026 | Publicação do template v008 (linha de assinatura da folha de aprovação em toda a largura) | Vigente com ressalva |
+| D-36 | 10/12/2026 | Epígrafe tratada como citação, com a obra no `.bib` | Vigente |
 
 ---
 
@@ -416,6 +417,18 @@
 
 ---
 
+### D-36 — Epígrafe tratada como citação, com a obra no `.bib`
+
+- **Data:** 10/12/2026
+- **Decisão:** a epígrafe passa a citar a obra com `#cite`, em vez de receber o nome digitado: `autor: [#cite(<chave>, supplement: [p. NN])]`. O `autor:` é livre, então o template não mudou — a v008 continua válida. A obra precisa ter entrada em `referencias.bib`, que é o mesmo arquivo citado no texto; é o `#cite` que faz a referência completa aparecer na lista, porque o Typst lista apenas as obras citadas. A pasta-modelo passou a usar `#cite(<exemplo2025>, supplement: [p. NN])` como exemplo e o comentário do arquivo explica a ligação com o `.bib`.
+- **Motivo:** pedido do professor em 10/12/2026: a epígrafe é uma citação e deve citar a fonte, inclusive na lista de referências. O modelo anterior mostrava só `autor: [SOBRENOME, ano]`, sem página e sem entrada obrigatória no `.bib`.
+- **Base normativa:** Manual SENAI-SP 2025, 5.2.8 (p. 41) — citação textual "seguida da indicação da autoria", com a referência completa na lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". NBR 10520:2023 para a citação direta com página.
+- **Correções que entraram junto:** o `abstract.typ` recebeu a linha de orientação no fim do parágrafo único, como os demais arquivos, e o parâmetro voltou a `secao: "5.2.10"` (a linha tinha caído dentro dele e não era impressa); o `epigrafe.typ` ficou com o `p` dentro do `#box`, no caminho do arquivo.
+- **Evidência:** T-24 (`docs/TESTES.md`); epígrafe do guia impressa como "(Moura, 2024, p. 27)" e a entrada correspondente na lista de referências, entre LIMA e SOUZA; entrada não citada não aparece na lista; chave inexistente interrompe a compilação com `error: citation key ... is not present in the bibliography`.
+- **Status:** Vigente.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -460,3 +473,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 10/12/2026 | Inclusão de D-33 (arquivos de include renomeados para `_include.typ`); atualização de AGENTS.md, modelo/LEIA-ME.txt, guia de teste manual e backup do grupo | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-34 (texto de orientação com o caminho do próprio arquivo) e T-22; atualização de AGENTS.md e modelo/LEIA-ME.txt | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-35 (publicação da v008 com a linha de assinatura em toda a largura) e T-23; divergência entre o texto da p. 38 e a figura 6 registrada na seção 4; completadas no quadro-resumo as linhas D-30 a D-35, que faltavam | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de D-36 (epígrafe como citação, com a obra no `.bib`) e T-24; correção do `abstract.typ` e do `epigrafe.typ` da pasta-modelo | Sessão de trabalho autorizada pelo professor |

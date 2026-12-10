@@ -271,19 +271,34 @@ construção do protótipo.
 #import "../tcc.typ": epigrafe
 
 #epigrafe(
-  [A experiência é o nome que damos aos nossos erros.],
-  autor: [Oscar Wilde],
+  [Nenhum instrumento ensina; o que ensina é o problema que ele obriga o aluno a resolver.],
+  autor: [#cite(<moura2024>, supplement: [p. 27])],
 )
 ```
 
-**Conferir:** mesma posição da dedicatória; autor alinhado à direita, abaixo da citação.
+Acrescente ao `referencias.bib` (é o mesmo arquivo do passo 5.1):
+
+```bibtex
+@book{moura2024,
+  author    = {Moura, Lúcia Helena},
+  title     = {O ofício de aprender},
+  year      = {2024},
+  publisher = {Editora Modelo},
+  address   = {São Paulo}
+}
+```
+
+**Conferir:** mesma posição da dedicatória; indicação da autoria entre parênteses, com ano e página, alinhada à direita, abaixo da citação.
 
 **Onde está no manual:** 5.2.8 (p. 41) e 2.6 (p. 6).
+
+> **A epígrafe é uma citação.** O manual (5.2.8, p. 41) pede a indicação da autoria depois da citação e manda a referência completa para a lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". Por isso o `autor:` usa `#cite`, e não texto digitado: no Typst só a obra citada entra na lista de referências. A entrada tem de existir no `.bib` — sem ela a compilação para com `error: citation key ... is not present in the bibliography`. No passo 5.1 esse arquivo é substituído, então a entrada da epígrafe precisa continuar nele.
 
 | Item |
 |---|
 | Posição no terço inferior |
-| Autor à direita |
+| Autoria à direita, entre parênteses, com ano e página |
+| Obra da epígrafe na lista de referências |
 
 ### 3.6 Resumo — `01-pre-textuais\resumo.typ`
 
@@ -875,7 +890,17 @@ Substitua o conteúdo por:
   url     = {https://www.gov.br/inmetro},
   urldate = {2026-09-15}
 }
+
+@book{moura2024,
+  author    = {Moura, Lúcia Helena},
+  title     = {O ofício de aprender},
+  year      = {2024},
+  publisher = {Editora Modelo},
+  address   = {São Paulo}
+}
 ```
+
+> **A entrada `moura2024` é a obra citada na epígrafe (3.5).** Ela aparece aqui porque este é o único `.bib` do grupo: se você apagar a entrada, a compilação para com `error: citation key ... is not present in the bibliography`. O mesmo vale para qualquer obra que você citar no texto.
 
 ### 5.2 Referências — `03-pos-textuais\referencias.typ`
 

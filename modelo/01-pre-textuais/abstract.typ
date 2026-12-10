@@ -12,9 +12,9 @@
     bibliographic research and laboratory tests. The results showed that the
     proposed solution meets the defined requirements. It is concluded that the
     project is viable and can be applied in practice, with the necessary
-    adaptations.
+    adaptations. Edite este texto a partir do arquivo #box[01-pre-textuais\\abstract.typ]
   ],
   [Keywords],
   "professional education; technical project; viability",
-  secao: "5.2. Edite este texto a partir do arquivo #box[01-pre-textuais\\abstract.typ10]",
+  secao: "5.2.10",
 )

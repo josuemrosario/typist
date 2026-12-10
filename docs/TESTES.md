@@ -51,6 +51,7 @@
 | T-21 | 10/12/2026 | Arquivos de include renomeados para `_include.typ` (D-33) | Aprovado com ressalva |
 | T-22 | 10/12/2026 | Texto de orientação com o caminho do próprio arquivo (D-34) | Aprovado com ressalva |
 | T-23 | 10/12/2026 | Linha de assinatura da folha de aprovação em toda a largura (D-35) | Aprovado com ressalva |
+| T-24 | 10/12/2026 | Epígrafe com autoria, ano e página, e a obra na lista de referências (D-36) | Aprovado |
 
 ---
 
@@ -380,7 +381,7 @@
 - **Resultado esperado:** compilação sem avisos; 12 páginas com os elementos obrigatórios, como antes; nenhuma barra invertida perdida; caminho em Arial 12 normal (sem negrito e sem monoespaçada); resumo e abstract ainda em parágrafo único.
 - **Resultado observado:** as duas compilações retornaram código 0, sem avisos; modelo com 12 páginas e `template-v007`; versão com todos os opcionais com 24 páginas. Conferência visual das páginas 3 (errata), 5 (dedicatória), 7 (epígrafe), 8 (resumo), 15 (introdução), 17 e 18 (referencial e resultados), 21 (glossário) e 22 (apêndice): caminho impresso como `02-textuais\introducao\introducao.typ`, sem negrito, resumo em parágrafo único. A primeira versão, com a barra simples, imprimiu `gruposTeste-Manual02-textuais...` (a barra invertida é escape no Typst); a segunda, com barra dupla, partiu o caminho no hífen (`02-` + `-textuais`); a solução final combina barra dupla com `#box[...]`, e o caminho passa inteiro para a linha seguinte.
 - **Evidência:** `%TEMP%\opencode\final-modelo\modelo.pdf` (12 páginas) e `log.txt`; `%TEMP%\opencode\final-completo\modelo.pdf` (24 páginas) e `log.txt`; imagens em `%TEMP%\opencode\orientacao-png\` e `%TEMP%\opencode\box-png\`. Evidência em área temporária, fora do repositório.
-- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
+- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; a conferência não incluiu as páginas do abstract e da epígrafe, onde a linha ficou defeituosa (o `abstract.typ` recebeu a linha dentro do parâmetro `secao:` e a epígrafe ficou com o `p` fora do `#box`); os dois defeitos foram corrigidos no T-24; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
 - **Status:** Aprovado com ressalva.
 
 ---
@@ -397,6 +398,21 @@
 - **Evidência:** `%TEMP%\opencode\v008-modelo\modelo.pdf` e `log.txt`; `%TEMP%\opencode\v008-grupo\grupo.pdf` e `log.txt`; imagens `%TEMP%\opencode\v008-modelo-png\pag-03.png` e `%TEMP%\opencode\v008-grupo-png\pag-04.png`; medição por varredura de pixels escuros nas linhas de assinatura, comparada com a imagem da v007 em `%TEMP%\opencode\grupo-aprov\pag-04.png`. Área temporária, fora do repositório.
 - **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; a medição vem da imagem renderizada, não do PDF vetorial, e tem a precisão de 1 px (cerca de 0,02 cm); validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
 - **Status:** Aprovado com ressalva.
+
+---
+
+### T-24 - Epígrafe com autoria, ano e página, e a obra na lista de referências (D-36)
+
+- **Data:** 10/12/2026.
+- **Objetivo:** verificar que a epígrafe, por ser citação, imprime a indicação da autoria no formato do manual (5.2.8, p. 41: "(Fragoso, 1996, p. 74)"), que a obra citada entra na lista de referências e que a correção dos dois defeitos da pasta-modelo (linha de orientação do `abstract.typ` e `p` fora do `#box` na epígrafe) não alterou o resto do PDF.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); pasta-modelo copiada para `%TEMP%\opencode\fix-epigrafe\`, com `tcc-v008.typ` como `tcc.typ`; guia recompilado em `%TEMP%\opencode\teste-manual-check\`.
+- **Entradas:** `modelo/01-pre-textuais/epigrafe.typ` (com `#cite`), `modelo/01-pre-textuais/abstract.typ` (linha de orientação e `secao: "5.2.10"`), `modelo/referencias.bib`, os blocos do guia (3.5 e 5.1) e `referencias.bib` do guia.
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v008`.
+- **Resultado esperado:** código 0; pasta-modelo com 12 páginas sem a epígrafe e 13 com ela; guia com 25 páginas; a epígrafe imprime a autoria entre parênteses, com ano e página; a obra da epígrafe consta da lista de referências; abstract em parágrafo único, terminando com a linha de orientação.
+- **Resultado observado:** as três compilações retornaram código 0, sem avisos. Pasta-modelo: 12 páginas sem a epígrafe e 13 com ela; a epígrafe imprime `(Sobrenome, 2025, p. NN)` à direita, abaixo da citação. Guia: 25 páginas, epígrafe na p. 7 com `(Moura, 2024, p. 27)` e a entrada `MOURA, Lúcia Helena. O ofício de aprender. São Paulo: Editora Modelo, 2024.` na lista, entre LIMA e SOUZA. O abstract voltou a terminar com `Edite este texto a partir do arquivo 01-pre-textuais\abstract.typ` no fim do parágrafo único. Dois testes negativos: (a) entrada `epigrafe-exemplo` acrescentada ao `.bib` e não citada **não** apareceu na lista; (b) `#cite` com chave inexistente parou a compilação com `error: citation key 'nao-existe' is not present in the bibliography`, apontando a linha da epígrafe.
+- **Evidência:** `%TEMP%\opencode\fix-epigrafe\padrao.pdf` (12 páginas), `com-epigrafe.pdf` (13 páginas) e `log1.txt`/`log2.txt`; imagens `%TEMP%\opencode\fix-epigrafe-png\pag-04.png` e `pag-06.png`; `%TEMP%\opencode\teste-manual-check\out.pdf` (25 páginas) e texto extraído em `%TEMP%\opencode\guia-epigrafe.txt`; teste negativo em `%TEMP%\opencode\bib-naocitado\` e `%TEMP%\opencode\cite-inexistente\log.txt`. Área temporária, fora do repositório.
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; a obra citada no guia (`moura2024`) é fictícia, como as demais referências do teste; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
+- **Status:** Aprovado.
 
 ---
 
@@ -418,3 +434,4 @@
 | 10/12/2026 | Inclusão de T-21 (arquivos de include renomeados para `_include.typ`, D-33) | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-22 (texto de orientação com o caminho do próprio arquivo, D-34) | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-23 (linha de assinatura da folha de aprovação em toda a largura, D-35); completadas no índice as linhas T-18 a T-23, que faltavam | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de T-24 (epígrafe com autoria, ano e página, D-36) e ajuste do T-22, que não conferia as páginas do abstract e da epígrafe | Sessão de trabalho autorizada pelo professor |
