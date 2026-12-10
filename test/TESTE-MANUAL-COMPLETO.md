@@ -102,7 +102,9 @@ Teste-Manual
 |---|
 | Grupo criado sem erro |
 | Estrutura de pastas criada |
-| `tcc.typ` ausente antes da 1ª compilação |
+| Arquivo "Teste-Manual\tcc.typ" deve estar ausente antes da primeira compilação |
+
+> **Nota sobre o `tcc.typ`:** o arquivo fica em `grupos\Teste-Manual\tcc.typ`, na raiz da pasta do grupo. A pasta-modelo não o contém: o `gerar-pdf.bat` o gera na primeira compilação, copiando a versão escolhida de `ferramentas\template\` (no teste, a `tcc-v007.typ`). Depois de compilar, ele passa a existir e começa com a linha `// GERADO pelo gerar-pdf.bat a partir de tcc-v007.typ - nao edite`. Para conferir no PowerShell: `Test-Path "grupos\Teste-Manual\tcc.typ"` — `False` antes da compilação, `True` depois.
 
 ---
 
@@ -116,8 +118,8 @@ Substitua **todo** o conteúdo de `grupos\Teste-Manual\dados.typ` por:
   unidade: "ESCOLA SENAI CIDADE MODELO",
   curso: "CURSO TÉCNICO EM MECÂNICA",
   autores: (
-    "ANA BEATRIZ LIMA",
-    "CARLOS EDUARDO SOUZA",
+             "ANA BEATRIZ LIMA",
+             "CARLOS EDUARDO SOUZA"
   ),
   titulo: "BANCADA DIDÁTICA DE ENSAIOS DE TRAÇÃO COM AQUISIÇÃO AUTOMÁTICA DE DADOS",
   subtitulo: "protótipo de baixo custo para o laboratório de mecânica",

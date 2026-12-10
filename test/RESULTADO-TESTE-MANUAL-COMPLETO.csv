@@ -1,9 +1,9 @@
 ﻿Passo;Item;Conferir;Resultado;Observação
-0;Typst responde 0.15.1;2.1 (p. 3) — fonte Arial, tamanho 12 em todo o trabalho, com exceções em tamanho 10.;;
-0;Os 4 arquivos de Arial existem;2.1 (p. 3) — fonte Arial, tamanho 12 em todo o trabalho, com exceções em tamanho 10.;;
-1;Grupo criado sem erro;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;;
-1;Estrutura de pastas criada;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;;
-1;tcc.typ ausente antes da 1ª compilação;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;;
+0;Typst responde 0.15.1;2.1 (p. 3) — fonte Arial, tamanho 12 em todo o trabalho, com exceções em tamanho 10.;C;
+0;Os 4 arquivos de Arial existem;2.1 (p. 3) — fonte Arial, tamanho 12 em todo o trabalho, com exceções em tamanho 10.;C;
+1;Grupo criado sem erro;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
+1;Estrutura de pastas criada;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
+1;"Arquivo ""Teste-Manual\tcc.typ"" deve estar ausente antes da primeira compilação";5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
 2;Compila sem erro depois de editar;"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";;
 2;Autores na ordem alfabética (5.2.1);"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";;
 3.1;Compila sem erro;Figura 2 (p. 32) e 5.2 (pp. 32-45);;
