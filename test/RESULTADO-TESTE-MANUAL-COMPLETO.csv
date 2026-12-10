@@ -4,8 +4,8 @@
 1;Grupo criado sem erro;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
 1;Estrutura de pastas criada;5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
 1;"Arquivo ""Teste-Manual\tcc.typ"" deve estar ausente antes da primeira compilação";5.1 (p. 31) e figura 2 (p. 32), que fixam a ordem dos elementos. A ordem das pastas do grupo segue essa figura.;C;
-2;Compila sem erro depois de editar;"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";;
-2;Autores na ordem alfabética (5.2.1);"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";;
+2;Compila sem erro depois de editar;"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";C;
+2;Autores na ordem alfabética (5.2.1);"5.2.1 (pp. 32-35) e 5.2.3 (p. 36) — dados de identificação, maiúsculas, centralizados, negrito; e 5.2.5 (pp. 38-39) para a banca.";C;
 3.1;Compila sem erro;Figura 2 (p. 32) e 5.2 (pp. 32-45);;
 3.1;Nenhuma página em branco;Figura 2 (p. 32) e 5.2 (pp. 32-45);;
 3.2;Posição: logo após a folha de rosto;5.2.4 (p. 38) e 2.5 (p. 6, títulos sem indicativo numérico).;;
