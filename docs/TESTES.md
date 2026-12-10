@@ -335,6 +335,20 @@
 
 ---
 
+### T-20 — Grupo de teste completo recriado pelo `criar-grupo.bat` e compilado pelo `gerar-pdf.bat`
+
+- **Data:** 01/12/2026.
+- **Objetivo:** verificar que a pasta-modelo reorganizada (D-32) gera um grupo completo pelo fluxo oficial e que o conteúdo fictício preservado em `test/grupo-teste-completo/` compila no grupo novo.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); grupo `grupos/Grupo-Teste-Completo` criado por `administracao/criar-grupo.bat`; compilação feita pelo `gerar-pdf.bat` do próprio grupo.
+- **Entradas:** pasta-modelo com `include.typ` por pasta; textos, `referencias.bib` e imagens copiados de `test/grupo-teste-completo/`; `dados.typ` do modelo.
+- **Resultado esperado:** grupo criado pelo BAT, sem montagem manual da estrutura; compilação sem avisos; PDF versionado em `saida/` com 29 páginas (mesmo total de T-18 e T-19); template v007 registrado em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
+- **Resultado observado:** o `criar-grupo.bat` criou a pasta com a estrutura nova; o `gerar-pdf.bat` gerou `TCC-Grupo-Teste-Completo-v001.pdf` (277.158 bytes, 29 páginas). `template-usado.txt` registra `v007`; `saida/historico.txt` registra `2026-12-01 16:51  TCC-Grupo-Teste-Completo-v001.pdf  template v007  typst 0.15.1 (9dfd3a08)`; os metadados do PDF trazem `Keywords(template-v007, typist)` e `Creator(Typst 0.15.1)`. Conferência independente, em cópia temporária com `tcc-v007.typ` como `tcc.typ`, compilou em 29 páginas, código 0, sem avisos.
+- **Evidência:** `grupos/Grupo-Teste-Completo/saida/TCC-Grupo-Teste-Completo-v001.pdf` (SHA-256 `db377a6cc4c3dbef4ce1e61314ee68a13fe1bd85ec25441fb2eb9140778a70c4`); `grupos/Grupo-Teste-Completo/saida/historico.txt`; `grupos/Grupo-Teste-Completo/template-usado.txt`.
+- **Limitações:** conteúdo fictício; a cópia dos textos do backup para o grupo foi manual (o `criar-grupo.bat` copia apenas o modelo); validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -349,3 +363,4 @@
 | 01/12/2026 | Inclusão de T-16 (listas de ilustrações e de tabelas com figura, tabela e quadro) e T-17 (fonte na margem e mensagem do abstract); publicação da v006 | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de T-18 (grupo de teste completo, folha de aprovação, listas, tabelas e autor único); publicação da v007 | Sessão de trabalho autorizada pelo professor |
 | 01/12/2026 | Inclusão de T-19 (nova estrutura da pasta-modelo com include.typ por pasta); migração do grupo de teste | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de T-20 (grupo de teste completo recriado pelo criar-grupo.bat e compilado pelo gerar-pdf.bat) | Sessão de trabalho autorizada pelo professor |
