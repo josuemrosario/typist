@@ -1,7 +1,7 @@
 # Registro de decisões — Projeto Typist
 
 **Criado em:** 12/11/2026
-**Atualizado em:** 23/11/2026
+**Atualizado em:** 10/12/2026
 **Criado por:** autorização do professor, registrada na conversa de 12/11/2026
 **Objetivo:** registrar, de forma verificável, as decisões já tomadas sobre o ambiente Typst do TCC, com a base normativa, a evidência disponível e o status de cada uma.
 
@@ -62,6 +62,7 @@
 | D-34 | 10/12/2026 | Texto de orientação indica o arquivo a editar | Vigente |
 | D-35 | 10/12/2026 | Publicação do template v008 (linha de assinatura da folha de aprovação em toda a largura) | Vigente com ressalva |
 | D-36 | 10/12/2026 | Epígrafe tratada como citação, com a obra no `.bib` | Vigente |
+| D-37 | 10/12/2026 | Numeração hierárquica futura de pastas e arquivos editáveis | Vigente, implementação futura |
 
 ---
 
@@ -429,6 +430,18 @@
 
 ---
 
+### D-37 — Numeração hierárquica futura de pastas e arquivos editáveis
+
+- **Data:** 10/12/2026
+- **Decisão:** a estrutura da pasta-modelo deverá receber numeração hierárquica nos diretórios e nos arquivos que serão alterados pelos usuários, mantendo a ordem em que aparecem no trabalho. As pastas textuais deverão seguir este padrão: `02-textuais/01-introducao/`, `02-textuais/02-desenvolvimento/` e `02-textuais/03-conclusao/`.
+- **Arquivos editáveis:** os arquivos deverão receber numeração compatível com sua posição e com a hierarquia da pasta. Exemplos: `01-01-capa.typ` para um arquivo da parte pré-textual e `02-01-01-introducao.typ` para o arquivo de introdução dentro de `02-textuais/01-introducao/`. Subelementos deverão continuar a numeração da hierarquia correspondente.
+- **Objetivo:** tornar visível, pelo nome do arquivo e da pasta, a ordem de leitura e facilitar a localização dos arquivos que os alunos devem editar, sem depender apenas da ordem escrita nos `_include.typ`.
+- **Implementação:** decisão para o futuro; **não renomear nem mover arquivos nesta tarefa**. Quando implementada, deverá atualizar os `_include.typ`, o `main.typ`, os caminhos de orientação, os scripts ou cópias que dependam dos nomes e a documentação, preservando a rastreabilidade dos grupos e dos PDFs existentes.
+- **Base normativa:** decisão organizacional do professor; não altera as regras de formatação nem a estrutura normativa do TCC no Manual SENAI-SP 2025.
+- **Status:** Vigente, implementação futura.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -474,3 +487,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 10/12/2026 | Inclusão de D-34 (texto de orientação com o caminho do próprio arquivo) e T-22; atualização de AGENTS.md e modelo/LEIA-ME.txt | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-35 (publicação da v008 com a linha de assinatura em toda a largura) e T-23; divergência entre o texto da p. 38 e a figura 6 registrada na seção 4; completadas no quadro-resumo as linhas D-30 a D-35, que faltavam | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-36 (epígrafe como citação, com a obra no `.bib`) e T-24; correção do `abstract.typ` e do `epigrafe.typ` da pasta-modelo | Sessão de trabalho autorizada pelo professor |
+| 10/12/2026 | Inclusão de D-37 (numeração hierárquica futura de pastas e arquivos editáveis); implementação deliberadamente não realizada | Sessão de trabalho autorizada pelo professor |
