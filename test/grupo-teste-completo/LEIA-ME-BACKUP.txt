@@ -1,9 +1,9 @@
 ﻿BACKUP DE CONTEUDO DE TESTE - Grupo-Teste-Completo
 ====================================================
 
-Esta pasta guarda os arquivos de TEXTO e as IMAGENS do antigo grupo
-de teste "Grupo-Teste-Completo", que foi excluido do projeto em
-01/12/2026 para dar lugar a grupos criados pelo script oficial.
+Esta pasta guarda os arquivos de TEXTO e as IMAGENS do grupo de teste
+"Grupo-Teste-Completo". O grupo foi excluido em 01/12/2026 e recriado
+no mesmo dia pelo script oficial, usando o conteudo desta pasta.
 
 TODO O CONTEUDO E FICTICIO (ver LEIA-ME-TESTE.txt).
 
@@ -21,8 +21,13 @@ Como reaplicar em um grupo novo
      - main.typ
      - referencias.bib
      - imagens\*.svg
-3. NAO copie "dados.typ": ele e especifico de cada grupo. Preencha os
-   dados do novo grupo em grupos\<nome>\dados.typ.
+3. "dados.typ" desta pasta traz a identificacao FICTICIA do grupo de
+   teste (tres autores, Escola SENAI Cidade Modelo, bancada de tracao).
+   - Se o objetivo for reproduzir o grupo de teste, copie tambem esse
+     arquivo: foi o que o grupo recriado em 01/12/2026 usou, e o PDF
+     v001 dele corresponde a esses dados.
+   - Se o objetivo for um grupo real, NAO copie: preencha
+     grupos\<nome>\dados.typ com os dados verdadeiros.
 4. NAO copie "tcc.typ" nem "template-usado.txt": eles sao gerados pelo
    gerar-pdf.bat na primeira compilacao.
 5. Compile com gerar-pdf.bat e escolha a v007 (padrao).
