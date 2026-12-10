@@ -411,7 +411,7 @@
 - **Motivo:** pedido do professor em 10/12/2026, depois de comparar o PDF do grupo `Teste-Manual` (v003, template v007) com a figura 6 do manual: a linha de assinatura começava a 8 cm da margem esquerda. A identificação da folha de aprovação (natureza do trabalho, orientador, coorientador e "Aprovado em:") continua com recuo de 8 cm, conforme o texto da seção 5.2.5; só a banca mudou.
 - **Divergência do manual:** o texto da p. 38 manda alinhar a banca "do meio da mancha para a direita"; a figura 6 (p. 39) mostra as linhas de margem a margem. A pedido do professor, vale a figura (seção 4, item 8).
 - **Base normativa:** Manual SENAI-SP 2025, 5.2.5, figura 6 (p. 39).
-- **Evidência:** T-23 (`docs/TESTES.md`); pasta-modelo compilada com a v008 (12 páginas, código 0, sem avisos) e grupo `Teste-Manual` compilado com a v008 (20 páginas, código 0), com `template-v008` nos metadados; páginas de aprovação renderizadas e conferidas (três linhas de margem a margem em cada PDF).
+- **Evidência:** T-23 (`docs/TESTES.md`); pasta-modelo compilada com a v008 (12 páginas, código 0, sem avisos) e grupo `Teste-Manual` compilado com a v008 (20 páginas, código 0), com `template-v008` nos metadados; páginas de aprovação renderizadas e medidas: as três linhas vão de 3,0 cm a 19,0 cm (margens), contra 11,0 cm a 19,0 cm na v007.
 - **Status:** Vigente com ressalva (validação em TCC real pendente).
 
 ---
