@@ -52,6 +52,7 @@
 | T-22 | 10/12/2026 | Texto de orientação com o caminho do próprio arquivo (D-34) | Aprovado com ressalva |
 | T-23 | 10/12/2026 | Linha de assinatura da folha de aprovação em toda a largura (D-35) | Aprovado com ressalva |
 | T-24 | 10/12/2026 | Epígrafe com autoria, ano e página, e a obra na lista de referências (D-36) | Aprovado |
+| T-25 | 11/12/2026 | Figura referenciável por rótulo (v009, P-22) | Aprovado com ressalva |
 
 ---
 
@@ -414,6 +415,19 @@
 - **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; a obra citada no guia (`moura2024`) é fictícia, como as demais referências do teste; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
 - **Status:** Aprovado.
 
+### T-25 - Figura referenciável por rótulo (v009, P-22)
+
+- **Data:** 11/12/2026.
+- **Objetivo:** verificar que `#figura(...) <fig-...>` pode ser citada com `@fig-...` na v009, que o caminho padrão (largura total) não muda o layout em relação à v008 e que a lista de ilustrações continua na ordem do texto.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); pasta-modelo copiada para `%TEMP%\opencode\p22-antes\` (figura de 60% e figura de 100%), `%TEMP%\opencode\p22-regressao\` (figura de 100%) e guia em `%TEMP%\opencode\teste-manual-check\`.
+- **Entradas:** `ferramentas/template/tcc-v009.typ`; trecho `#figura(...) <fig-bancada>` seguido de `@fig-bancada`; guia `test/TESTE-MANUAL-COMPLETO.md` atualizado para a v009 (passo 4.4 com rótulo).
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v009`.
+- **Resultado esperado:** compilação sem erro; `@fig-bancada` impresso como "Figura 1"; página idêntica à da v008 no caso de largura total; guia com 25 páginas; lista de ilustrações inalterada.
+- **Resultado observado:** com a v008, o mesmo trecho parou em `error: cannot reference align` (apontando `@fig-bancada`, coluna 14). Com a v009, a compilação retornou código 0 e 12 páginas; o texto saiu como "A Figura 1 mostra a configuração adotada" e a legenda como "Figura 1 – Bancada didática de ensaios de tração". Regressão de layout: no documento com uma figura de 100%, v008 e v009 geraram 11 páginas e a página 7 renderizada a 950 px saiu com o mesmo SHA-256 (`CF6788E543E0B63439FFD38D77A7E52A669ADC3B29BF3335BF8E4F16026DCCC1`). Guia: 25 páginas, `template-v009`, "A Figura 1 mostra a configuração adotada" e lista de ilustrações na ordem Quadro 1, Figura 1, Figura 2; os rótulos de tabela e de quadro (`@tab-forcas`, `@quadro-requisitos`) continuam funcionando.
+- **Evidência:** `%TEMP%\opencode\p22-antes\log.txt` (erro da v008) e `out-v009c.pdf` (12 páginas); `%TEMP%\opencode\p22-regressao\v008-sem-rotulo.pdf`, `v009-sem-rotulo.pdf` e `png008\pag-07.png`/`png009\pag-07.png`; `%TEMP%\opencode\teste-manual-check\out.pdf` (25 páginas) e `texto-v009.txt`. Área temporária, fora do repositório.
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; com `largura` menor que 100%, a legenda ocupa a largura da mancha e a fonte acompanha o bloco da ilustração (medido: legenda de x=136 a 858 e "Fonte:" a partir de x=281 em figura de 60%, a 950 px); não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
+- **Status:** Aprovado com ressalva.
+
 ---
 
 ## 5. Testes que faltam (não são testes aprovados)
@@ -435,3 +449,4 @@
 | 10/12/2026 | Inclusão de T-22 (texto de orientação com o caminho do próprio arquivo, D-34) | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-23 (linha de assinatura da folha de aprovação em toda a largura, D-35); completadas no índice as linhas T-18 a T-23, que faltavam | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-24 (epígrafe com autoria, ano e página, D-36) e ajuste do T-22, que não conferia as páginas do abstract e da epígrafe | Sessão de trabalho autorizada pelo professor |
+| 11/12/2026 | Inclusão de T-25 (figura referenciável por rótulo na v009, P-22) | Sessão de trabalho autorizada pelo professor |

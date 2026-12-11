@@ -17,7 +17,7 @@ As páginas citadas são as **impressas no rodapé do manual**, não as do visua
 2. Crie/edite os arquivos exatamente como indicado. O código é para **copiar e colar**.
 3. Compile e confira o PDF no ponto indicado.
 4. Anote o resultado **no arquivo `test/RESULTADO-TESTE-MANUAL-COMPLETO.csv`**, na linha do item: **C** = conforme, **D** = divergente, **NA** = não se aplica, e a observação no campo próprio. As tabelas deste documento são só a lista de itens; não escreva nelas.
-5. No fim, salve o CSV e me devolva junto com o PDF. Não corrija o template durante o teste: se algo estiver errado, registre e seguimos para uma versão nova (`tcc-v009.typ`).
+5. No fim, salve o CSV e me devolva junto com o PDF. Não corrija o template durante o teste: se algo estiver errado, registre e seguimos para uma versão nova (`tcc-v010.typ`).
 
 **Regras que não podem ser quebradas:**
 
@@ -104,7 +104,7 @@ Teste-Manual
 | Estrutura de pastas criada |
 | Arquivo "Teste-Manual\tcc.typ" deve estar ausente antes da primeira compilação |
 
-> **Nota sobre o `tcc.typ`:** o arquivo fica em `grupos\Teste-Manual\tcc.typ`, na raiz da pasta do grupo. A pasta-modelo não o contém: o `gerar-pdf.bat` o gera na primeira compilação, copiando a versão escolhida de `ferramentas\template\` (no teste, a `tcc-v008.typ`). Depois de compilar, ele passa a existir e começa com a linha `// GERADO pelo gerar-pdf.bat a partir de tcc-v008.typ - nao edite`. Para conferir no PowerShell: `Test-Path "grupos\Teste-Manual\tcc.typ"` — `False` antes da compilação, `True` depois.
+> **Nota sobre o `tcc.typ`:** o arquivo fica em `grupos\Teste-Manual\tcc.typ`, na raiz da pasta do grupo. A pasta-modelo não o contém: o `gerar-pdf.bat` o gera na primeira compilação, copiando a versão escolhida de `ferramentas\template\` (no teste, a `tcc-v009.typ`). Depois de compilar, ele passa a existir e começa com a linha `// GERADO pelo gerar-pdf.bat a partir de tcc-v009.typ - nao edite`. Para conferir no PowerShell: `Test-Path "grupos\Teste-Manual\tcc.typ"` — `False` antes da compilação, `True` depois.
 
 ---
 
@@ -443,7 +443,7 @@ O sumário é gerado automaticamente. Ele deve listar **apenas** os elementos te
 
 ### 3.10 Compilar e conferir a ordem
 
-Execute `gerar-pdf.bat` na pasta do grupo, escolha a **v008** e abra o PDF. Confira a sequência das páginas:
+Execute `gerar-pdf.bat` na pasta do grupo, escolha a **v009** e abra o PDF. Confira a sequência das páginas:
 
 capa → folha de rosto → errata → folha de aprovação → dedicatória → agradecimentos → epígrafe → resumo → abstract → lista de ilustrações → lista de tabelas → abreviaturas e siglas → símbolos → sumário → introdução.
 
@@ -647,13 +647,13 @@ resume o resultado.
 A estrutura foi montada com perfis de alumínio de 40 mm por 40 mm,
 fixados por cantoneiras. O esforço é aplicado por um fuso trapezoidal
 acionado por motor de passo, e a força é medida por uma célula de carga
-do tipo S. A Figura 1 mostra a configuração adotada.
+do tipo S. A @fig-bancada mostra a configuração adotada.
 
 #figura(
   "imagens/bancada.svg",
   [Bancada didática de ensaios de tração],
   fonte: [Elaborada pelos autores, 2026.],
-)
+) <fig-bancada>
 
 == Procedimento de ensaio
 
@@ -692,7 +692,7 @@ forças obtidas.
 **Conferir no PDF:**
 
 - **quadro**: legenda em cima ("Quadro 1 – ..."), moldura fechada (linhas horizontais **e** verticais), fonte embaixo;
-- **figura**: legenda em cima ("Figura 1 – ..."), fonte embaixo, ambas fonte 10 e acompanhando as margens da ilustração;
+- **figura**: legenda em cima ("Figura 1 – ..."), fonte embaixo, ambas fonte 10 e acompanhando as margens da ilustração; o texto cita a figura por `@fig-bancada` e o PDF imprime "Figura 1";
 - **tabela**: legenda em cima ("Tabela 1 – ..."), **sem traços verticais nas laterais**, traço sob o cabeçalho e no fim, fonte embaixo;
 - o texto cita cada elemento antes de mostrá-lo, e os elementos aparecem perto do trecho citado.
 
@@ -706,6 +706,7 @@ forças obtidas.
 | Tabela sem verticais nas laterais |
 | Numeração independente (Figura/Quadro/Tabela) |
 | Elementos citados no texto antes de aparecer |
+| Figura citada por rótulo (`@fig-bancada`), sem digitar "Figura 1" |
 
 > A tabela ficou **sem** a última linha de fechamento? O `table.hline(stroke: 1pt)` deve fechá-la embaixo. Confira na imagem.
 
@@ -1050,19 +1051,19 @@ Fonte: Fabricante Modelo Indústria e Comércio (2026).
 
 ## Passo 6 — Mecanismo do `gerar-pdf.bat`
 
-1. Na primeira compilação, o script pede a versão: digite `8` (ou `v008`).
-2. Confira `grupos\Teste-Manual\template-usado.txt` → deve conter `v008`.
-3. Confira `grupos\Teste-Manual\saida\historico.txt` → uma linha com data, nome do PDF, `template v008` e a versão do Typst.
-4. Abra as propriedades do PDF no leitor → em palavras-chave deve constar `template-v008`.
-5. Compile de novo e pressione **Enter** no menu: a versão deve continuar v008 e o PDF novo deve ser `v002`, **sem** apagar o `v001`.
+1. Na primeira compilação, o script pede a versão: digite `9` (ou `v009`).
+2. Confira `grupos\Teste-Manual\template-usado.txt` → deve conter `v009`.
+3. Confira `grupos\Teste-Manual\saida\historico.txt` → uma linha com data, nome do PDF, `template v009` e a versão do Typst.
+4. Abra as propriedades do PDF no leitor → em palavras-chave deve constar `template-v009`.
+5. Compile de novo e pressione **Enter** no menu: a versão deve continuar v009 e o PDF novo deve ser `v002`, **sem** apagar o `v001`.
 6. Confira que `saida\.gerar-pdf.lock` não ficou para trás.
 
 | Item |
 |---|
 | Menu pede a versão na 1ª compilação |
-| `template-usado.txt` = v008 |
+| `template-usado.txt` = v009 |
 | `historico.txt` com a linha correta |
-| Metadados do PDF com `template-v008` |
+| Metadados do PDF com `template-v009` |
 | 2ª compilação gera v002 e preserva v001 |
 | Lock removido ao final |
 
@@ -1109,7 +1110,7 @@ No leitor de PDF: **Arquivo → Propriedades → Fontes** (no Adobe Acrobat Read
 ## 8. O que fazer com o resultado
 
 - **Se todos os itens ficarem C:** o modelo passou no seu teste manual. Ainda assim, registro no projeto continua sendo necessário: eu atualizo `docs/TESTES.md` com a data, o grupo usado e o seu veredito.
-- **Se houver D:** anote o item, a página do PDF e o que o manual pede. Não corrija nada agora. A correção de formatação vira uma versão nova do template (`tcc-v009.typ`), conforme a política de versões.
+- **Se houver D:** anote o item, a página do PDF e o que o manual pede. Não corrija nada agora. A correção de formatação vira uma versão nova do template (`tcc-v010.typ`), conforme a política de versões.
 - **Se houver dúvida (o manual não deixa claro):** registre como pendência; não invente regra.
 
 **O que me devolver:** as tabelas preenchidas, o PDF final e o número da página de cada divergência.
@@ -1126,7 +1127,7 @@ No leitor de PDF: **Arquivo → Propriedades → Fontes** (no Adobe Acrobat Read
 | `tcc.typ` diferente do esperado | arquivo gerado, não editado | rode o `gerar-pdf.bat`, ele regrava |
 | Sumário sem os pós-textuais | heading dos pós-textuais sem `level: 1` | mantenha `#heading(level: 1, numbering: none)` |
 | Número de página nas pré-textuais | `inicio-textual` marcado cedo demais | o template marca na introdução; não altere |
-| `error: cannot reference align` | rótulo `<fig-...>` em `#figura(...)` | escreva "a Figura 1 mostra..." em vez de usar `@fig-...`; rótulo funciona em `#tabela(...)` |
+| `error: cannot reference align` | rótulo `<fig-...>` em `#figura(...)` com template anterior à v009 | a partir da v009 a figura é referenciável; confira a versão escolhida |
 
 ---
 
@@ -1152,6 +1153,7 @@ Este guia foi testado **tecnicamente**, para garantir que o código funciona e q
 | Conferência visual das páginas geradas | Sumário com níveis 1 a 5; quadro com moldura fechada; tabela sem verticais laterais; figuras com legenda em cima e fonte embaixo; listas de ilustrações e de tabelas na ordem do texto | 10/12/2026 |
 | Revalidação depois da renomeação dos includes para `_include.typ` (D-33) | Sucesso, sem avisos, 25 páginas | 10/12/2026 |
 | Recompilação do guia com `tcc-v008.typ` (linha de assinatura em toda a largura) | Sucesso, sem avisos, 25 páginas; `template-v008` nos metadados | 10/12/2026 |
+| Recompilação do guia com `tcc-v009.typ` (figura referenciável, P-22) | Sucesso, sem avisos, 25 páginas; `template-v009` nos metadados; `@fig-bancada` impresso como "Figura 1" | 11/12/2026 |
 
 **O que este teste não cobre:**
 
@@ -1160,5 +1162,5 @@ Este guia foi testado **tecnicamente**, para garantir que o código funciona e q
 - execução pelo `gerar-pdf.bat` em grupo real (o teste acima compilou direto pelo `typst.exe`, sem o BAT);
 - máquina diferente desta.
 
-**Limitação conhecida do template:** `#figura()` devolve um `align(...)`, então rótulo `<fig-...>` em figura falha com `error: cannot reference align`. Por isso o guia escreve "a Figura 1 mostra..." em vez de `@fig-...`. Rótulo funciona em `#tabela(...)`. Candidato a correção em versão futura do template.
+**Rótulo de figura:** a partir da v009, `#figura(...)` devolve o próprio `figure`, então o rótulo `<fig-...>` funciona e o texto pode citar a figura com `@fig-...` (o guia faz isso no passo 4.4). Nas versões até a v008 a função devolvia `align(...)` e o rótulo falhava com `error: cannot reference align`.
 

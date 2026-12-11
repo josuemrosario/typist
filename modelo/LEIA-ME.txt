@@ -148,6 +148,21 @@ O caminho é contado a partir da pasta do grupo.
 A legenda fica acima da imagem e a fonte abaixo, ambas em fonte
 10, conforme o manual (seção 2.11).
 
+Para citar a figura no texto sem digitar o número, coloque um rótulo
+no fim do comando (entre < e >) e chame esse rótulo com @. O número
+é atualizado sozinho quando outra figura entra antes:
+
+  #figura(
+    "imagens/nome-da-imagem.png",
+    [Legenda da figura],
+    fonte: [Elaborada pelos autores.],
+  ) <fig-nome>
+
+  A @fig-nome mostra o ensaio.     (o PDF imprime "A Figura 1 mostra
+                                    o ensaio.")
+
+Use um rótulo diferente para cada figura. O rótulo não aparece no PDF.
+
 Para inserir uma tabela ou um quadro com legenda e fonte, use:
 
   #tabela(

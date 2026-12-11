@@ -1,6 +1,6 @@
 # Pendências do projeto Typist
 
-**Atualizado em:** 10/12/2026
+**Atualizado em:** 11/12/2026
 **Objetivo:** reunir o que ainda falta para o ambiente do TCC ser considerado viável, com o motivo, o que exatamente falta, quem depende de quem e o status atual.
 
 Este documento é uma lista de trabalho, não uma declaração de conformidade. As decisões já tomadas estão em `docs/DECISOES.md`. A hierarquia das fontes continua sendo a de `AGENTS.md`, seção 2.
@@ -44,7 +44,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-19 | Segunda versão real do template e troca de versão em grupo real | Média | Equipe técnica | Concluída |
 | P-20 | Funções do template para os elementos opcionais | Média | Equipe técnica | Concluída com ressalva |
 | P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Pendente |
-| P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Pendente |
+| P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Concluída com ressalva |
 | P-23 | Template não obriga o uso de `#cite` na epígrafe | Baixa | Equipe técnica | Pendente |
 
 ---
@@ -242,10 +242,11 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Por que importa:** o manual (2.11, p. 8) e a NBR 14724 exigem que a ilustração seja citada no texto antes de aparecer. Em Typst, o jeito natural de citar é a referência cruzada (`#figura(...) <fig-bancada>` e depois `@fig-bancada`), que acompanha a numeração sozinha. No template atual isso não funciona: se o aluno escrever "a Figura 1" à mão e inserir outra figura no meio do texto, a numeração do texto e a da legenda se desencontram.
 - **O que foi observado (10/12/2026):** ao compilar o guia `test/TESTE-MANUAL-COMPLETO.md` com a `tcc-v007.typ`, os rótulos `<fig-bancada>` e `<fig-comparacao>` em `#figura(...)` produzem `error: cannot reference align` (a função devolve `align(...)`, e `align` não é referenciável). `#tabela(...)` aceita rótulo normalmente — o problema é só na figura.
 - **Contorno atual:** o guia de teste manda escrever "a Figura 1 mostra..." e registra a armadilha; nenhum arquivo de `modelo/` usa rótulo em figura, então a pasta-modelo continua compilando.
-- **O que falta:** corrigir na próxima versão do template (candidata `tcc-v008.typ`), fazendo `figura()` devolver um `figure(...)` referenciável, sem perder a legenda acima e a fonte abaixo exigidas por 2.11; testar a regressão nas figuras e na lista de ilustrações. Alterar o template exige autorização do professor (`AGENTS.md`, seção 9).
-- **Evidência:** compilação de validação do guia em 10/12/2026 (25 páginas, sem avisos, `template-v007`), descrita na seção 11 de `test/TESTE-MANUAL-COMPLETO.md`; o PDF de validação ficou em área temporária, fora do repositório.
+- **O que foi feito (11/12/2026):** publicada a v009 do template (`ferramentas/template/tcc-v009.typ`), sem editar a v008, com `figura()` devolvendo o próprio `figure(...)`. Com isso o rótulo `<fig-...>` fica preso ao `figure` e `@fig-...` funciona; a legenda continua acima e a fonte abaixo, e no uso padrão (largura total) a página saiu idêntica à da v008. O guia e o `modelo/LEIA-ME.txt` passaram a ensinar o uso do rótulo. Ver D-38 e T-25.
+- **O que falta:** validar em TCC real e registrar a ressalva do uso de `largura` menor que 100%: a legenda ocupa a largura da mancha e a fonte acompanha o bloco da ilustração; para conformidade estrita com 2.11, usar a figura na largura total. Os grupos já criados continuam na versão que escolheram.
+- **Evidência:** T-25 (`docs/TESTES.md`) e D-38 (`docs/DECISOES.md`); teste negativo na v008 (`error: cannot reference align`) e compilação da v009 com "A Figura 1 mostra..."; guia com 25 páginas e `template-v009`. Evidência em área temporária, fora do repositório.
 - **Responsável:** equipe técnica, com autorização do professor.
-- **Status:** Pendente.
+- **Status:** Concluída com ressalva.
 
 ### P-23 — Template não obriga o uso de `#cite` na epígrafe
 
@@ -304,3 +305,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 01/12/2026 | Inclusão de P-21 (referência de dissertação/tese diverge do manual no CSL ABNT), encontrada no teste do grupo `Grupo-Teste-Completo` |
 | 10/12/2026 | Inclusão de P-22 (rótulo de figura não é referenciável), encontrada na validação do guia de teste manual; P-21 acrescentada ao quadro-resumo, onde faltava |
 | 10/12/2026 | Inclusão de P-23 (template não obriga o uso de `#cite` na epígrafe), registrada como melhoria futura por decisão do professor; não implementada |
+| 11/12/2026 | P-22 concluída com ressalva: publicada a v009 com a figura referenciável por rótulo (D-38, T-25) |

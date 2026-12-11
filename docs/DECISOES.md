@@ -1,7 +1,7 @@
 # Registro de decisões — Projeto Typist
 
 **Criado em:** 12/11/2026
-**Atualizado em:** 10/12/2026
+**Atualizado em:** 11/12/2026
 **Criado por:** autorização do professor, registrada na conversa de 12/11/2026
 **Objetivo:** registrar, de forma verificável, as decisões já tomadas sobre o ambiente Typst do TCC, com a base normativa, a evidência disponível e o status de cada uma.
 
@@ -63,6 +63,7 @@
 | D-35 | 10/12/2026 | Publicação do template v008 (linha de assinatura da folha de aprovação em toda a largura) | Vigente com ressalva |
 | D-36 | 10/12/2026 | Epígrafe tratada como citação, com a obra no `.bib` | Vigente |
 | D-37 | 10/12/2026 | Numeração hierárquica futura de pastas e arquivos editáveis | Vigente, implementação futura |
+| D-38 | 11/12/2026 | Publicação do template v009 (figura referenciável por rótulo) | Vigente com ressalva |
 
 ---
 
@@ -442,6 +443,18 @@
 
 ---
 
+### D-38 — Publicação do template v009 (figura referenciável por rótulo)
+
+- **Data:** 11/12/2026
+- **Decisão:** criada a versão `ferramentas/template/tcc-v009.typ`, sem editar a v008, com uma correção: `figura()` passou a devolver o próprio `figure(...)`, com o corpo em `align(center, block(width: largura, {...}))`, em vez de devolver `align(center, block(..., figure(...)))`. Assim o rótulo `<fig-...>` que o aluno escreve depois de `#figura(...)` fica preso ao `figure`, que é o elemento referenciável, e `@fig-...` funciona. O resto do template não mudou: o diff contra a v008 tem a primeira linha e o bloco do helper.
+- **Motivo:** P-22. Na v008, `#figura(...) <fig-bancada>` parava a compilação com `error: cannot reference align`, porque a função devolvia `align(...)` e o rótulo se prendia a ele.
+- **Base normativa:** Manual SENAI-SP 2025, 2.11 (p. 8) e 5.2.11 (p. 42) — a ilustração deve ser citada no texto antes de aparecer e entrar na lista de ilustrações; a referência cruzada é o recurso que mantém a numeração do texto e da legenda sincronizada quando outra figura entra no meio. Nenhuma regra de formatação mudou.
+- **Evidência:** T-25 (`docs/TESTES.md`); teste negativo na v008 com `@fig-bancada` (`error: cannot reference align`); v009 compilando o mesmo trecho com "A Figura 1 mostra..."; página da figura idêntica à da v008 no caso de largura total (mesmo SHA-256 da renderização a 950 px); guia do teste com 25 páginas e `template-v009`, lista de ilustrações na ordem Quadro 1, Figura 1, Figura 2.
+- **Ressalva:** com `largura` menor que 100%, a legenda ocupa a largura da mancha, enquanto a fonte acompanha o bloco da ilustração. Medição em figura de 60% (950 px): legenda de x=136 a 858, "Fonte:" a partir de x=281. Para conformidade estrita com 2.11, usar a figura na largura total (padrão); o guia e o `LEIA-ME.txt` ensinam o uso padrão.
+- **Status:** Vigente com ressalva (validação em TCC real pendente).
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -488,3 +501,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 10/12/2026 | Inclusão de D-35 (publicação da v008 com a linha de assinatura em toda a largura) e T-23; divergência entre o texto da p. 38 e a figura 6 registrada na seção 4; completadas no quadro-resumo as linhas D-30 a D-35, que faltavam | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-36 (epígrafe como citação, com a obra no `.bib`) e T-24; correção do `abstract.typ` e do `epigrafe.typ` da pasta-modelo | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de D-37 (numeração hierárquica futura de pastas e arquivos editáveis); implementação deliberadamente não realizada | Sessão de trabalho autorizada pelo professor |
+| 11/12/2026 | Inclusão de D-38 (publicação da v009 com a figura referenciável por rótulo, P-22) e T-25; atualização do guia de teste manual e do `LEIA-ME.txt` da pasta-modelo | Sessão de trabalho autorizada pelo professor |

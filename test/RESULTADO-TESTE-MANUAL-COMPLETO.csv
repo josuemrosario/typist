@@ -13,8 +13,8 @@
 3.2;Tabela com Folha / Linha / Onde se lê / Leia-se;5.2.4 (p. 38) e 2.5 (p. 6, títulos sem indicativo numérico).;C;
 3.3;Posição no terço inferior;5.2.6 (p. 40) e 2.6 (p. 6).;C;
 3.3;Alinhamento do meio da mancha para a direita;5.2.6 (p. 40) e 2.6 (p. 6).;C;
-3.4;Título igual ao das seções primárias;5.2.7 (p. 40) e 2.5 (p. 6).;;
-3.4;Texto justificado, recuo 1,25 cm;5.2.7 (p. 40) e 2.5 (p. 6).;;
+3.4;Título igual ao das seções primárias;5.2.7 (p. 40) e 2.5 (p. 6).;C;
+3.4;Texto justificado, recuo 1,25 cm;5.2.7 (p. 40) e 2.5 (p. 6).;C;
 3.5;Posição no terço inferior;5.2.8 (p. 41) e 2.6 (p. 6).;;
 3.5;Autoria à direita, entre parênteses, com ano e página;5.2.8 (p. 41) e 2.6 (p. 6).;;
 3.5;Obra da epígrafe na lista de referências;5.2.8 (p. 41) e 2.6 (p. 6).;;
@@ -57,6 +57,7 @@
 4.4;Tabela sem verticais nas laterais;"2.11 (p. 8) para ilustrações; 2.12 (pp. 9-11) para tabelas e quadros; figura 1 (p. 9) mostra a disposição dos elementos; a nota de rodapé 2 (p. 10) indica as normas IBGE.";;
 4.4;Numeração independente (Figura/Quadro/Tabela);"2.11 (p. 8) para ilustrações; 2.12 (pp. 9-11) para tabelas e quadros; figura 1 (p. 9) mostra a disposição dos elementos; a nota de rodapé 2 (p. 10) indica as normas IBGE.";;
 4.4;Elementos citados no texto antes de aparecer;"2.11 (p. 8) para ilustrações; 2.12 (pp. 9-11) para tabelas e quadros; figura 1 (p. 9) mostra a disposição dos elementos; a nota de rodapé 2 (p. 10) indica as normas IBGE.";;
+4.4;Figura citada por rótulo (@fig-...), sem digitar o número;"2.11 (p. 8) para ilustrações; 2.12 (pp. 9-11) para tabelas e quadros; figura 1 (p. 9) mostra a disposição dos elementos; a nota de rodapé 2 (p. 10) indica as normas IBGE.";;
 4.5;Ordem das entradas na lista de ilustrações;"5.2.11 (p. 42) — lista na ordem de ocorrência; 2.11 (p. 8).";;
 4.5;Figura 2 numerada corretamente;"5.2.11 (p. 42) — lista na ordem de ocorrência; 2.11 (p. 8).";;
 4.6;Aparece depois do desenvolvimento;5.3.3 (p. 46) e figura 2 (p. 32) — a conclusão é o último elemento textual.;;
@@ -86,9 +87,9 @@
 5.6;Página alinhada à direita;"2.5 (p. 6) cita ""índice(s)"" entre os títulos sem indicativo; a figura 2 (p. 32) o coloca como último elemento pós-textuais opcional. O sumário do manual não tem subseção 5.4.5 para o índice — confira no texto da seção 5.4 (pp. 46-49) se há regra específica além da NBR 6034 e registre.";;
 5.6;Previsão do índice no manual localizada;"2.5 (p. 6) cita ""índice(s)"" entre os títulos sem indicativo; a figura 2 (p. 32) o coloca como último elemento pós-textuais opcional. O sumário do manual não tem subseção 5.4.5 para o índice — confira no texto da seção 5.4 (pp. 46-49) se há regra específica além da NBR 6034 e registre.";;
 6;Menu pede a versão na 1ª compilação;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
-6;template-usado.txt = v008;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
+6;template-usado.txt = v009;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 6;historico.txt com a linha correta;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
-6;Metadados do PDF com template-v008;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
+6;Metadados do PDF com template-v009;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 6;2ª compilação gera v002 e preserva v001;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 6;Lock removido ao final;Não se aplica: mecanismo do gerar-pdf.bat (menu, historico, metadados);;
 7;7.1 - Tamanho do papel (esperado: A4 (21 × 29,7 cm));2.1, p. 3;;
