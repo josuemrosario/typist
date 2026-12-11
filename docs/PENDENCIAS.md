@@ -159,7 +159,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 ### P-10 — Teste em máquina de aluno
 
 - **Por que importa:** é a cobertura mínima do `AGENTS.md` (seção 6). O mecanismo de fonte foi resolvido com `ferramentas/fontes/` e `--ignore-system-fonts`, mas só foi testado nesta máquina.
-- **O que falta:** copiar o projeto (ou só `ferramentas/`, `modelo/` e um grupo) para um computador de aluno, executar `gerar-pdf.bat`, escolher a versão do template e comparar o PDF com o de referência (v004, recuperável no commit `5e746e2`, ou o v001 do `Grupo-Teste-01`): mesmas fontes incorporadas, mesmo número de páginas, mesmas quebras. Registrar versão do Windows, caminho usado e resultado.
+- **O que falta:** copiar o projeto (ou só `ferramentas/`, `modelo/` e um grupo) para um computador de aluno, executar `gerar-pdf.bat`, escolher a versão do template e comparar o PDF com o de referência (`grupos/T001-V009/saida/TCC-T001-V009-v001.pdf`, 12 páginas, template v009; ou o v004, recuperável no commit `5e746e2`): mesmas fontes incorporadas, mesmo número de páginas, mesmas quebras. Registrar versão do Windows, caminho usado e resultado.
 - **Responsável:** professor acompanha; equipe técnica registra.
 - **Status:** Pendente.
 
@@ -192,15 +192,15 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 ### P-14 — Grupos legados `Grupo-01` e `Grupo-02`
 
 - **Por que importava:** eram conteúdo de teste anterior ao template e tinham inconsistências herdadas: `Grupo-01/03-pos-textuais/referencias.typ` continha texto do Grupo 02; `Grupo-02/saida/TCC-Grupo-01-v001.pdf` tinha nome de Grupo 01 e conteúdo de Grupo 02; o `main.typ` deles não usava `#bibliography`.
-- **O que foi feito:** em 16/11/2026, com autorização do professor, `Grupo-01`, `Grupo-02`, `Grupo-Teste-Geral` e o grupo criado por teste foram removidos. Sobrou apenas `grupos/Grupo-Teste-01`, criado pelo `administracao/criar-grupo.bat`.
-- **Evidência:** `grupos/` contém somente `Grupo-Teste-01`; o conteúdo e os PDFs v001 a v004 dos grupos antigos continuam recuperáveis no commit `5e746e2`.
+- **O que foi feito:** em 16/11/2026, com autorização do professor, `Grupo-01`, `Grupo-02`, `Grupo-Teste-Geral` e o grupo criado por teste foram removidos. Sobrou apenas `grupos/Grupo-Teste-01`, criado pelo `administracao/criar-grupo.bat`. Em 11/12/2026 (D-40), com autorização do professor, `Grupo-Teste-01`, `Grupo-Teste-Completo` e `grupojosue` também foram removidos, junto com o grupo não versionado `Teste-Manual`; sobrou `grupos/T001-V009`.
+- **Evidência:** `grupos/` contém somente `T001-V009`; o conteúdo e os PDFs dos grupos antigos continuam recuperáveis no commit `5e746e2` (Grupo-01, Grupo-02 e Grupo-Teste-Geral) e no commit `c94cacc` (`Grupo-Teste-01`, `Grupo-Teste-Completo` e `grupojosue`). O `Teste-Manual` não estava versionado e não é recuperável.
 - **Responsável:** professor autorizou; equipe técnica executou.
 - **Status:** Concluída.
 
 ### P-15 — Fluxo completo de criação e compilação de grupo
 
 - **Por que importa:** é o passo que o professor executa no início de cada semestre: criar o grupo, preencher os dados e compilar. Se algo quebrar aqui, quebra para todos os grupos.
-- **O que já existe:** `administracao/criar-grupo.bat` (pede o nome, valida e copia `modelo/`); `modelo/LEIA-ME.txt` reescrito para o fluxo atual (seções 1, 6 e 7); `gerar-pdf.bat` com menu de versões; o grupo `Grupo-Teste-01`, criado e compilado pelo fluxo novo.
+- **O que já existe:** `administracao/criar-grupo.bat` (pede o nome, valida e copia `modelo/`); `modelo/LEIA-ME.txt` reescrito para o fluxo atual (seções 1, 6 e 7); `gerar-pdf.bat` com menu de versões; o grupo `grupos/T001-V009`, criado a partir da pasta-modelo numerada (D-39) e compilado pelo fluxo novo em 11/12/2026 (D-40, T-26), com `TCC-T001-V009-v001.pdf` de 12 páginas na v009.
 - **O que falta:** o professor executar o fluxo do zero, com um nome novo e seguindo apenas o `LEIA-ME`, e registrar onde houver dúvida ou passo não documentado. Nesta sessão o fluxo foi executado pela equipe técnica, que conhece o mecanismo.
 - **Responsável:** professor testa; equipe técnica ajusta a instrução.
 - **Status:** Parcial.
@@ -294,15 +294,15 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ## 7. O que já está pronto (para não repetir)
 
-- Template versionado em `ferramentas/template/tcc-v001.typ` (v001), `tcc-v002.typ` (correções de P-01 e P-03) e `tcc-v003.typ` (helpers `anais`, `patente`, `referencia-manual` para P-06), compilando sem avisos no Typst 0.15.1.
+- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v009.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo), todas compilando sem avisos no Typst 0.15.1.
 - Menu de versões no `gerar-pdf.bat`: escolha por número, Enter mantendo a versão anterior, padrão na versão de número mais alto, versão registrada em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
 - Criação de grupo por `administracao/criar-grupo.bat`, com o nome da pasta definindo o prefixo dos PDFs.
 - Paginação, margens, entrelinha, fonte e posição do número conferidas por medição no PDF v004 (recuperável no commit `5e746e2`); o PDF v005, gerado pelo template v001 com o mesmo conteúdo, manteve 12 páginas, A4 de 595,2756 × 841,8898 pt e as mesmas fontes.
 - Fonte Arial embarcada, com verificação no `gerar-pdf.bat` e dois testes negativos aprovados.
-- `grupos/Grupo-Teste-01` criado e compilado pelo fluxo novo, com `TCC-Grupo-Teste-01-v001.pdf` gerado pelo template v001.
+- `grupos/T001-V009` criado a partir da pasta-modelo numerada (D-39) e compilado pelo fluxo novo em 11/12/2026, com `TCC-T001-V009-v001.pdf` (12 páginas) gerado pelo template v009 (D-40, T-26).
 - Acervo de `docs/` com o manual SENAI-SP 2025 e as onze normas (ABNT + IBGE de apresentação tabular).
-- Arquivos dos elementos opcionais na pasta-modelo (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações/tabelas/abreviaturas/símbolos, glossário, apêndice, anexo, índice), com o `#include` comentado em `main.typ` e ativação de uma linha só (D-18).
-- Registro de decisões em `docs/DECISOES.md` (D-01 a D-21) e registro de testes em `docs/TESTES.md` (T-01 a T-06).
+- Arquivos dos elementos opcionais na pasta-modelo (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações/tabelas/abreviaturas/símbolos, glossário, apêndice, anexo, índice), com o `#include` comentado no `_include.typ` da pasta e ativação de uma linha só (D-18, D-32).
+- Registro de decisões em `docs/DECISOES.md` (D-01 a D-40) e registro de testes em `docs/TESTES.md` (T-01 a T-26).
 
 ---
 
@@ -319,3 +319,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 10/12/2026 | Inclusão de P-23 (template não obriga o uso de `#cite` na epígrafe), registrada como melhoria futura por decisão do professor; não implementada |
 | 11/12/2026 | P-22 concluída com ressalva: publicada a v009 com a figura referenciável por rótulo (D-38, T-25) |
 | 11/12/2026 | Inclusão de P-24 (epígrafe com citação e autoria à direita, divergente do exemplo do manual na p. 41), registrada por decisão do professor; não implementada |
+| 11/12/2026 | P-10, P-14 e P-15 atualizadas e seção 7 revisada após a adoção de `grupos/T001-V009` e a remoção dos grupos antigos (D-40, T-26) |

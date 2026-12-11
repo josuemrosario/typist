@@ -53,6 +53,7 @@
 | T-23 | 10/12/2026 | Linha de assinatura da folha de aprovação em toda a largura (D-35) | Aprovado com ressalva |
 | T-24 | 10/12/2026 | Epígrafe com autoria, ano e página, e a obra na lista de referências (D-36) | Aprovado |
 | T-25 | 11/12/2026 | Figura referenciável por rótulo (v009, P-22) | Aprovado com ressalva |
+| T-26 | 11/12/2026 | Grupo de referência `T001-V009` criado a partir da pasta-modelo numerada e compilado na v009 (D-40) | Aprovado com ressalva |
 
 ---
 
@@ -78,8 +79,8 @@
 - **Entradas:** nome `Grupo-Teste-01`; depois um nome inválido e um nome já existente.
 - **Resultado esperado:** a pasta `grupos/Grupo-Teste-01` é criada com `main.typ`, `gerar-pdf.bat`, `dados.typ`, `referencias.bib` e as subpastas, sem `tcc.typ`; nome inválido e pasta existente são recusados.
 - **Resultado observado:** a pasta foi criada como esperado; a compilação no grupo gerou `saida/TCC-Grupo-Teste-01-v001.pdf`, com `template-usado.txt` e `saida/historico.txt`; os casos inválidos foram recusados pelo próprio script.
-- **Evidência:** D-16 (`docs/DECISOES.md`); `grupos/Grupo-Teste-01/` no repositório.
-- **Limitações:** executado pela equipe técnica, que conhece o mecanismo; o professor ainda não repetiu o fluxo seguindo só o `LEIA-ME` (P-15).
+- **Evidência:** D-16 (`docs/DECISOES.md`); `grupos/Grupo-Teste-01/` no repositório (removido em 11/12/2026 por D-40; recuperável no commit `c94cacc`).
+- **Limitações:** executado pela equipe técnica, que conhece o mecanismo; o professor ainda não repetiu o fluxo seguindo só o `LEIA-ME` (P-15). O grupo criado foi removido em 11/12/2026 (D-40), substituído por `T001-V009` (T-26).
 - **Status:** Aprovado.
 
 ### T-03 — Diagnóstico `administracao/verificar-ambiente.bat`
@@ -351,7 +352,7 @@
 - **Entradas:** pasta-modelo com `include.typ` por pasta; textos, `referencias.bib` e imagens copiados de `test/grupo-teste-completo/`; `dados.typ` do modelo.
 - **Resultado esperado:** grupo criado pelo BAT, sem montagem manual da estrutura; compilação sem avisos; PDF versionado em `saida/` com 29 páginas (mesmo total de T-18 e T-19); template v007 registrado em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
 - **Resultado observado:** o `criar-grupo.bat` criou a pasta com a estrutura nova; o `gerar-pdf.bat` gerou `TCC-Grupo-Teste-Completo-v001.pdf` (277.158 bytes, 29 páginas). `template-usado.txt` registra `v007`; `saida/historico.txt` registra `2026-12-01 16:51  TCC-Grupo-Teste-Completo-v001.pdf  template v007  typst 0.15.1 (9dfd3a08)`; os metadados do PDF trazem `Keywords(template-v007, typist)` e `Creator(Typst 0.15.1)`. Conferência independente, em cópia temporária com `tcc-v007.typ` como `tcc.typ`, compilou em 29 páginas, código 0, sem avisos.
-- **Evidência:** `grupos/Grupo-Teste-Completo/saida/TCC-Grupo-Teste-Completo-v001.pdf` (SHA-256 `db377a6cc4c3dbef4ce1e61314ee68a13fe1bd85ec25441fb2eb9140778a70c4`); `grupos/Grupo-Teste-Completo/saida/historico.txt`; `grupos/Grupo-Teste-Completo/template-usado.txt`.
+- **Evidência:** `grupos/Grupo-Teste-Completo/saida/TCC-Grupo-Teste-Completo-v001.pdf` (SHA-256 `db377a6cc4c3dbef4ce1e61314ee68a13fe1bd85ec25441fb2eb9140778a70c4`); `grupos/Grupo-Teste-Completo/saida/historico.txt`; `grupos/Grupo-Teste-Completo/template-usado.txt`. O grupo foi removido em 11/12/2026 (D-40) e continua recuperável no commit `c94cacc`; o conteúdo fictício permanece em `test/grupo-teste-completo/`.
 - **Limitações:** conteúdo fictício; a cópia dos textos do backup para o grupo foi manual (o `criar-grupo.bat` copia apenas o modelo); validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
 - **Status:** Aprovado com ressalva.
 
@@ -397,7 +398,7 @@
 - **Resultado esperado:** código 0, sem avisos; 12 páginas na pasta-modelo e 20 no grupo; `template-v008` nos metadados; as três linhas de assinatura de margem a margem nos dois PDFs; nenhuma outra diferença em relação à v007.
 - **Resultado observado:** as duas compilações retornaram código 0, sem avisos; pasta-modelo com 12 páginas e grupo com 20, com `template-v008` presente nos dois PDFs. Conferência visual das páginas de aprovação (p. 3 no modelo, p. 4 no grupo): as três linhas de cada PDF começam na margem esquerda e terminam na direita; nome e instituição centralizados sob a linha; natureza, orientador, coorientador e data mantidos com recuo. Medição nas imagens renderizadas a 900 px de largura (42,86 px/cm): as três linhas vão de x = 129 a 813, isto é, de 3,0 cm a 19,0 cm, ou 3,0 cm da margem esquerda e 2,0 cm da direita. Na v007, nas mesmas condições, as linhas iam de x = 471 a 813 (11,0 cm a 19,0 cm), confirmando o recuo de 8 cm que motivou a correção.
 - **Evidência:** `%TEMP%\opencode\v008-modelo\modelo.pdf` e `log.txt`; `%TEMP%\opencode\v008-grupo\grupo.pdf` e `log.txt`; imagens `%TEMP%\opencode\v008-modelo-png\pag-03.png` e `%TEMP%\opencode\v008-grupo-png\pag-04.png`; medição por varredura de pixels escuros nas linhas de assinatura, comparada com a imagem da v007 em `%TEMP%\opencode\grupo-aprov\pag-04.png`. Área temporária, fora do repositório.
-- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; a medição vem da imagem renderizada, não do PDF vetorial, e tem a precisão de 1 px (cerca de 0,02 cm); validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
+- **Limitações:** a compilação foi feita direto pelo `typst.exe`, não pelo `gerar-pdf.bat`; a medição vem da imagem renderizada, não do PDF vetorial, e tem a precisão de 1 px (cerca de 0,02 cm); o grupo `Teste-Manual` citado no ambiente foi removido em 11/12/2026 (D-40) e não é recuperável (não era versionado), mas a cópia usada no teste continua em `%TEMP%\opencode\v008-grupo\`; validação em TCC real, em máquina de aluno (P-10) e em rede (P-11) pendentes.
 - **Status:** Aprovado com ressalva.
 
 ---
@@ -430,6 +431,20 @@
 
 ---
 
+### T-26 - Grupo de referência `T001-V009` criado a partir da pasta-modelo numerada e compilado na v009 (D-40)
+
+- **Data:** 11/12/2026.
+- **Objetivo:** verificar que o grupo `T001-V009`, adotado como grupo de teste de referência no lugar dos grupos removidos (D-40), tem a mesma estrutura da pasta-modelo numerada (D-39) e compila pelo fluxo oficial, registrando a versão do template.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); grupo `grupos/T001-V009`; compilação feita pelo `gerar-pdf.bat` do próprio grupo em 11/12/2026 16:42.
+- **Entradas:** pasta-modelo numerada (D-39); `dados.typ` com dados fictícios; `ferramentas/template/tcc-v009.typ`.
+- **Resultado esperado:** estrutura idêntica à da pasta-modelo (sem `tcc.typ` antes da compilação); `gerar-pdf.bat` gera `saida/TCC-T001-V009-v001.pdf` com 12 páginas, sem avisos; template v009 registrado em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
+- **Resultado observado:** `template-usado.txt` registra `v009`; `saida/historico.txt` registra `2026-12-11 16:42  TCC-T001-V009-v001.pdf  template v009  typst 0.15.1 (9dfd3a08)`; `saida/TCC-T001-V009-v001.pdf` tem 135.951 bytes, 12 páginas e o metadado `template-v009`. Conferência independente em 11/12/2026, compilando `grupos/T001-V009/main.typ` para PNG em `%TEMP%\opencode\t26-png\`, retornou código 0, sem avisos, e 12 páginas. Comparação de estrutura: o grupo tem exatamente os arquivos da pasta-modelo, mais os gerados (`tcc.typ`, `template-usado.txt`, `saida/historico.txt` e o PDF), e difere no conteúdo de `dados.typ`.
+- **Evidência:** `grupos/T001-V009/saida/TCC-T001-V009-v001.pdf` (SHA-256 `E871F3A9CB232F4B7F48E31B66219A74969221CD29228C018AA4FD8435F9F509`); `grupos/T001-V009/template-usado.txt`; `grupos/T001-V009/saida/historico.txt`; `%TEMP%\opencode\t26-png\pag-01.png` a `pag-12.png` e `%TEMP%\opencode\t26-log.txt` (área temporária, fora do repositório).
+- **Limitações:** o grupo já existia quando foi inspecionado; não há registro de que tenha sido criado pelo `administracao/criar-grupo.bat` (a estrutura é idêntica à da pasta-modelo). Conteúdo fictício; não é TCC real; o professor ainda não executou o fluxo do zero seguindo só o `LEIA-ME` (P-15); validação em máquina de aluno (P-10) e em rede (P-11) pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -450,3 +465,4 @@
 | 10/12/2026 | Inclusão de T-23 (linha de assinatura da folha de aprovação em toda a largura, D-35); completadas no índice as linhas T-18 a T-23, que faltavam | Sessão de trabalho autorizada pelo professor |
 | 10/12/2026 | Inclusão de T-24 (epígrafe com autoria, ano e página, D-36) e ajuste do T-22, que não conferia as páginas do abstract e da epígrafe | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de T-25 (figura referenciável por rótulo na v009, P-22) | Sessão de trabalho autorizada pelo professor |
+| 11/12/2026 | Inclusão de T-26 (grupo de referência `T001-V009` a partir da pasta-modelo numerada, na v009, D-40); anotação em T-02, T-20 e T-23 sobre a remoção dos grupos citados em 11/12/2026 | Sessão de trabalho autorizada pelo professor |

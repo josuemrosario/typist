@@ -12,8 +12,8 @@
 
 #let dados = (
   instituicao: "SERVIÇO NACIONAL DE APRENDIZAGEM INDUSTRIAL — SENAI-SP",
-  unidade: "ESCOLA SENAI CIDADE MODELO",
-  curso: "CURSO TÉCNICO EM MECÂNICA",
+  unidade: "NOME DA ESCOLA (MAIUSCULO)",
+  curso: "NOME DO CURSO (MAIUSCULO)",
   autores: (
              "NOME COMPLETO DO ALUNO 1",
              "NOME COMPLETO DO ALUNO 2"

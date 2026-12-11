@@ -65,6 +65,7 @@
 | D-37 | 10/12/2026 | Numeração hierárquica futura de pastas e arquivos editáveis | Implementada por D-39 |
 | D-38 | 11/12/2026 | Publicação do template v009 (figura referenciável por rótulo) | Vigente com ressalva |
 | D-39 | 11/12/2026 | Numeração hierárquica aplicada à pasta-modelo e ao guia de teste | Vigente |
+| D-40 | 11/12/2026 | `grupos/T001-V009` como grupo de teste de referência; remoção dos grupos antigos | Vigente |
 
 ---
 
@@ -465,6 +466,19 @@
 - **Correção acessória:** os comentários de 11 arquivos da pasta-modelo que mandavam ativar o elemento no `main.typ` passaram a apontar o `_include.typ` da pasta, conforme D-32; não houve mudança de formatação nem de conteúdo do TCC.
 - **Base normativa:** decisão organizacional do professor; não altera as regras do Manual SENAI-SP 2025 nem a estrutura normativa do TCC.
 - **Evidência:** `modelo/` compilado com a `tcc-v009.typ` em 11/12/2026: código 0, sem avisos, 12 páginas e metadado `template-v009`; guia extraído e compilado com a mesma versão: código 0, 25 páginas e `template-v009`; `git status` mostra as renomeações como `R`/`RM`, sem exclusões de conteúdo.
+- **Complemento (11/12/2026):** o `grupos/Teste-Manual/`, que ainda usava os nomes antigos, foi removido junto com os demais grupos em D-40. O teste manual pendente deve ser refeito com um grupo criado a partir da pasta-modelo numerada; o `grupos/T001-V009` é o grupo de referência.
+- **Status:** Vigente.
+
+---
+
+### D-40 — `grupos/T001-V009` como grupo de teste de referência e remoção dos grupos antigos
+
+- **Data:** 11/12/2026
+- **Decisão:** adotar `grupos/T001-V009` como único grupo de teste de referência do projeto, criado a partir da pasta-modelo numerada (D-39) e compilado pelo fluxo oficial. Remover os grupos de teste anteriores `Grupo-Teste-01`, `Grupo-Teste-Completo`, `grupojosue` e `Teste-Manual`. A pasta-modelo passa a usar placeholders genéricos para escola e curso em `modelo/dados.typ` (`NOME DA ESCOLA (MAIUSCULO)` e `NOME DO CURSO (MAIUSCULO)`), e não mais os dados de um grupo específico.
+- **Motivo:** o professor reorganizou o ambiente para o semestre e quer um grupo novo, coerente com a estrutura numerada da pasta-modelo, no lugar dos grupos de teste herdados de etapas anteriores. Os grupos antigos misturavam estruturas e nomes de arquivos anteriores a D-32/D-33/D-39 e não serviam mais como referência.
+- **Preservação:** `Grupo-Teste-01`, `Grupo-Teste-Completo` e `grupojosue` continuam recuperáveis no commit `c94cacc`; o conteúdo fictício do `Grupo-Teste-Completo` também permanece em `test/grupo-teste-completo/`. O `Teste-Manual` não estava versionado e não é recuperável.
+- **Evidência:** `grupos/` contém somente `T001-V009`; o grupo tem a mesma estrutura de `modelo/`, exceto `dados.typ`, com `tcc.typ` gerado da v009, `template-usado.txt` = `v009` e `saida/historico.txt` = `2026-12-11 16:42  TCC-T001-V009-v001.pdf  template v009  typst 0.15.1 (9dfd3a08)`; `saida/TCC-T001-V009-v001.pdf` tem 135.951 bytes, 12 páginas, metadado `template-v009` e SHA-256 `E871F3A9CB232F4B7F48E31B66219A74969221CD29228C018AA4FD8435F9F509`. Teste registrado como T-26 em `docs/TESTES.md`.
+- **Base normativa:** decisão organizacional do professor; não altera as regras do Manual SENAI-SP 2025 nem a estrutura normativa do TCC.
 - **Status:** Vigente.
 
 ---
@@ -517,3 +531,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 10/12/2026 | Inclusão de D-37 (numeração hierárquica futura de pastas e arquivos editáveis); implementação deliberadamente não realizada | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de D-38 (publicação da v009 com a figura referenciável por rótulo, P-22) e T-25; atualização do guia de teste manual e do `LEIA-ME.txt` da pasta-modelo | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de D-39 (numeração hierárquica aplicada à pasta-modelo e ao guia, implementando D-37); correção dos comentários que apontavam o `main.typ` para ativação de elementos | Sessão de trabalho autorizada pelo professor |
+| 11/12/2026 | Inclusão de D-40 (`grupos/T001-V009` como grupo de referência, remoção dos grupos antigos e placeholders em `modelo/dados.typ`); complemento em D-39 sobre a remoção do `Teste-Manual`; atualização de AGENTS.md, PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
