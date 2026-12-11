@@ -46,6 +46,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Pendente |
 | P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Concluída com ressalva |
 | P-23 | Template não obriga o uso de `#cite` na epígrafe | Baixa | Equipe técnica | Pendente |
+| P-24 | Epígrafe: citação e autoria saem à direita, diferente do exemplo do manual | Média | Equipe técnica | Pendente |
 
 ---
 
@@ -258,6 +259,17 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Responsável:** equipe técnica, com autorização do professor.
 - **Status:** Pendente.
 
+### P-24 — Epígrafe: citação e autoria saem à direita, diferente do exemplo do manual
+
+- **Por que importa:** a epígrafe é opcional, mas, quando usada, sua posição e seu alinhamento fazem parte da formatação. No PDF gerado pela v009, a citação ocupa a metade direita da mancha e a linha da autoria vai até a margem direita, o que faz a epígrafe parecer alinhada à direita. No exemplo do manual (5.2.8, p. 41), a citação está alinhada à esquerda, começa bem antes do meio da mancha e a indicação da autoria "(Fragoso, 1996, p. 74)" fecha a própria citação, na mesma linha, em vez de aparecer sozinha e encostada na margem direita.
+- **O que existe hoje:** o helper `epigrafe()` da `tcc-v009.typ` usa `block(height: 100%)` com `block(inset: (left: 8cm))` e, ao final, `#h(1fr) #autor`. Medição do PDF da pasta-modelo com a epígrafe ativada (13 páginas, página 4, renderizada a 950 px; mancha de x=136 a 858): as linhas da citação começam em x=498 (metade da mancha) e terminam entre 786 e 800; a linha da autoria vai de x=636 a 858, encostada na margem direita. No exemplo do manual, na mesma escala, o texto da epígrafe vai de x=335 a 829, com a autoria ao final da citação. Ou seja: o template segue a redação de 2.6 (p. 6, "do meio da mancha gráfica até a margem direita"), mas não o exemplo de 5.2.8 (p. 41), e coloca a autoria em linha própria alinhada à direita.
+- **Divergência a resolver:** o manual tem duas indicações que não coincidem — 2.6 (p. 6) recomenda o meio da mancha até a margem direita; 5.2.8 (p. 41) mostra a citação começando à esquerda e a autoria no fim da citação. Antes de corrigir, decidir qual prevalece (como em D-35, em que a figura prevaleceu sobre o texto) e registrar a decisão.
+- **O que falta:** publicar uma versão nova do template (`tcc-v010.typ`, candidata) com o helper `epigrafe()` ajustado: citação alinhada à esquerda, na posição definida pela decisão, e indicação da autoria acompanhando a citação (no fim do texto, como no manual), sem empurrá-la para a margem direita. Manter a citação com `#cite` (D-36) e testar a regressão com citação curta e longa, com e sem `autor:`, e a quebra de página. Alterar o template exige autorização do professor (`AGENTS.md`, seção 9).
+- **Decisão do professor (11/12/2026):** registrar para corrigir futuramente; **não implementar agora**.
+- **Evidência:** PDF da pasta-modelo com a epígrafe ativada, compilado com a `tcc-v009.typ` (13 páginas) e a página 41 do manual (página 46 do PDF), renderizados a 950 px e medidos; arquivos em área temporária, fora do repositório.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Pendente.
+
 ---
 
 ## 6. Documentação e registro
@@ -306,3 +318,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 10/12/2026 | Inclusão de P-22 (rótulo de figura não é referenciável), encontrada na validação do guia de teste manual; P-21 acrescentada ao quadro-resumo, onde faltava |
 | 10/12/2026 | Inclusão de P-23 (template não obriga o uso de `#cite` na epígrafe), registrada como melhoria futura por decisão do professor; não implementada |
 | 11/12/2026 | P-22 concluída com ressalva: publicada a v009 com a figura referenciável por rótulo (D-38, T-25) |
+| 11/12/2026 | Inclusão de P-24 (epígrafe com citação e autoria à direita, divergente do exemplo do manual na p. 41), registrada por decisão do professor; não implementada |
