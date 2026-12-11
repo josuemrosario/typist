@@ -3,7 +3,7 @@
 // ERRATA — elemento condicionado à necessidade (manual, 5.2.4).
 // Entra logo depois da folha de rosto e só é usado quando o trabalho
 // já impresso precisa de correção. Para ativar, remova o "//" do
-// #include correspondente em main.typ.
+// #include correspondente em _include.typ.
 //
 // Preencha a referência completa do trabalho e a tabela de correções,
 // com as colunas Folha, Linha, Onde se lê e Leia-se. Exemplo de
@@ -26,4 +26,4 @@
   ),
 )
 
-Edite este texto a partir do arquivo #box[01-pre-textuais\\errata.typ]
+Edite este texto a partir do arquivo #box[01-pre-textuais\\01-03-errata.typ]

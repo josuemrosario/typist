@@ -5,7 +5,7 @@
 // texto, com o número da página. A lista é gerada pelo Typst a partir
 // dos elementos #figura() e #tabela(tipo: [Quadro]) do trabalho.
 // Ela só faz sentido quando o grupo já inseriu figuras ou quadros.
-// Para ativar, remova o "//" do #include correspondente em main.typ.
+// Para ativar, remova o "//" do #include correspondente em _include.typ.
 //
 // O travessão entre o número e a legenda ("Figura 1 – Título") é
 // inserido automaticamente pelo template (v004).

@@ -3,16 +3,16 @@
 // é "ANEXO", uma letra maiúscula consecutiva, um travessão e o título
 // do anexo. No fim do anexo, cite a fonte, e inclua a referência
 // completa em referencias.bib.
-// Para ativar, remova o "//" do #include correspondente em main.typ.
+// Para ativar, remova o "//" do #include correspondente em _include.typ.
 //
 // O título é um heading sem numeração para aparecer no sumário, como o
 // manual pede para os elementos pós-textuais; a formatação vem do
 // template.
 //
 // Para mais de um anexo, duplique este arquivo (anexo-b.typ, ...) e
-// acrescente um #include por anexo em main.typ.
+// acrescente um #include por anexo em _include.typ.
 
 #pagebreak()
 #heading(level: 1, numbering: none)[ANEXO A — TÍTULO DO ANEXO]
 
-Edite este texto a partir do arquivo #box[03-pos-textuais\\anexo.typ]
+Edite este texto a partir do arquivo #box[03-pos-textuais\\03-04-anexo.typ]

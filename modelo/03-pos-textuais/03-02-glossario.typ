@@ -7,7 +7,7 @@
 //   Ativo: unidade básica de manutenção, composta de qualquer máquina,
 //   edifício ou sistema.
 //
-// Para ativar, remova o "//" do #include correspondente em main.typ.
+// Para ativar, remova o "//" do #include correspondente em _include.typ.
 //
 // O título é um heading sem numeração para aparecer no sumário, como o
 // manual pede para os elementos pós-textuais; a formatação (sem recuo
@@ -15,5 +15,5 @@
 
 #glossario[
   Ativo: unidade básica de manutenção, composta de qualquer máquina,
-  edifício ou sistema. Edite este texto a partir do arquivo #box[03-pos-textuais\\glossario.typ]
+  edifício ou sistema. Edite este texto a partir do arquivo #box[03-pos-textuais\\03-02-glossario.typ]
 ]

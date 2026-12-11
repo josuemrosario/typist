@@ -7,6 +7,6 @@
 // Para EXCLUIR uma seção, coloque "//" no início da linha.
 // Para acrescentar outra, crie o arquivo nesta pasta e inclua-o abaixo.
 
-#include "referencial-teorico.typ"
-#include "materiais-e-metodos.typ"
-#include "resultados-e-discussao.typ"
+#include "02-02-01-referencial-teorico.typ"
+#include "02-02-02-materiais-e-metodos.typ"
+#include "02-02-03-resultados-e-discussao.typ"

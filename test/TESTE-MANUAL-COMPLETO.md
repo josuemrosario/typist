@@ -159,35 +159,35 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\_include.typ` por:
 ```typst
 // INCLUDE DOS ELEMENTOS PRÉ-TEXTUAIS (manual, 5.2)
 
-#include "capa.typ"
+#include "01-01-capa.typ"
 
 // A contagem de páginas começa na folha de rosto (manual, 2.8).
 #pagebreak()
 #counter(page).update(1)
 
-#include "folha-de-rosto.typ"
+#include "01-02-folha-de-rosto.typ"
 
-#include "errata.typ"
-
-#pagebreak()
-#include "folha-de-aprovacao.typ"
-
-#include "dedicatoria.typ"
-#include "agradecimentos.typ"
-#include "epigrafe.typ"
+#include "01-03-errata.typ"
 
 #pagebreak()
-#include "resumo.typ"
-#pagebreak()
-#include "abstract.typ"
+#include "01-04-folha-de-aprovacao.typ"
 
-#include "lista-de-ilustracoes.typ"
-#include "lista-de-tabelas.typ"
-#include "lista-de-abreviaturas-e-siglas.typ"
-#include "lista-de-simbolos.typ"
+#include "01-05-dedicatoria.typ"
+#include "01-06-agradecimentos.typ"
+#include "01-07-epigrafe.typ"
 
 #pagebreak()
-#include "sumario.typ"
+#include "01-08-resumo.typ"
+#pagebreak()
+#include "01-09-abstract.typ"
+
+#include "01-10-lista-de-ilustracoes.typ"
+#include "01-11-lista-de-tabelas.typ"
+#include "01-12-lista-de-abreviaturas-e-siglas.typ"
+#include "01-13-lista-de-simbolos.typ"
+
+#pagebreak()
+#include "01-14-sumario.typ"
 ```
 
 **Atenção:** os elementos opcionais (errata, dedicatória, agradecimentos, epígrafe e as listas) **já quebram a página sozinhos**. Se você puser `#pagebreak()` antes deles, aparece página em branco. Esse `_include.typ` acima já está na sequência correta.
@@ -197,7 +197,7 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\_include.typ` por:
 | Compila sem erro |
 | Nenhuma página em branco |
 
-### 3.2 Errata — `01-pre-textuais\errata.typ`
+### 3.2 Errata — `01-pre-textuais\01-03-errata.typ`
 
 ```typst
 #import "../tcc.typ": errata
@@ -223,7 +223,7 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\_include.typ` por:
 | Título centralizado, maiúsculas, negrito |
 | Tabela com Folha / Linha / Onde se lê / Leia-se |
 
-### 3.3 Dedicatória — `01-pre-textuais\dedicatoria.typ`
+### 3.3 Dedicatória — `01-pre-textuais\01-05-dedicatoria.typ`
 
 ```typst
 #import "../tcc.typ": dedicatoria
@@ -242,7 +242,7 @@ Substitua `grupos\Teste-Manual\01-pre-textuais\_include.typ` por:
 | Posição no terço inferior |
 | Alinhamento do meio da mancha para a direita |
 
-### 3.4 Agradecimentos — `01-pre-textuais\agradecimentos.typ`
+### 3.4 Agradecimentos — `01-pre-textuais\01-06-agradecimentos.typ`
 
 ```typst
 #import "../tcc.typ": titulo-sem-numero
@@ -265,7 +265,7 @@ construção do protótipo.
 | Título igual ao das seções primárias |
 | Texto justificado, recuo 1,25 cm |
 
-### 3.5 Epígrafe — `01-pre-textuais\epigrafe.typ`
+### 3.5 Epígrafe — `01-pre-textuais\01-07-epigrafe.typ`
 
 ```typst
 #import "../tcc.typ": epigrafe
@@ -300,7 +300,7 @@ Acrescente ao `referencias.bib` (é o mesmo arquivo do passo 5.1):
 | Autoria à direita, entre parênteses, com ano e página |
 | Obra da epígrafe na lista de referências |
 
-### 3.6 Resumo — `01-pre-textuais\resumo.typ`
+### 3.6 Resumo — `01-pre-textuais\01-08-resumo.typ`
 
 ```typst
 #import "../tcc.typ": bloco-resumo
@@ -340,7 +340,7 @@ Acrescente ao `referencias.bib` (é o mesmo arquivo do passo 5.1):
 | Parágrafo único, sem recuo |
 | "Palavras-chave:" em negrito |
 
-### 3.7 Abstract — `01-pre-textuais\abstract.typ`
+### 3.7 Abstract — `01-pre-textuais\01-09-abstract.typ`
 
 ```typst
 #import "../tcc.typ": bloco-resumo
@@ -379,7 +379,7 @@ Acrescente ao `referencias.bib` (é o mesmo arquivo do passo 5.1):
 
 Os quatro arquivos já estão prontos; a lista é gerada a partir das figuras, quadros e tabelas do texto (Passo 4). Não edite o conteúdo deles, exceto abreviaturas e símbolos, que são digitados à mão.
 
-**`01-pre-textuais\lista-de-abreviaturas-e-siglas.typ`** — complete abaixo do título:
+**`01-pre-textuais\01-12-lista-de-abreviaturas-e-siglas.typ`** — complete abaixo do título:
 
 ```typst
 #import "../tcc.typ": titulo-sem-numero
@@ -398,7 +398,7 @@ Os quatro arquivos já estão prontos; a lista é gerada a partir das figuras, q
 )
 ```
 
-**`01-pre-textuais\lista-de-simbolos.typ`** — complete abaixo do título:
+**`01-pre-textuais\01-13-lista-de-simbolos.typ`** — complete abaixo do título:
 
 ```typst
 #import "../tcc.typ": titulo-sem-numero
@@ -464,7 +464,7 @@ capa → folha de rosto → errata → folha de aprovação → dedicatória →
 
 `02-textuais\_include.typ` já encadeia as três pastas. Não precisa mexer.
 
-### 4.2 Introdução — `02-textuais\introducao\introducao.typ`
+### 4.2 Introdução — `02-textuais\01-introducao\02-01-01-introducao.typ`
 
 ```typst
 #import "../../tcc.typ": nota
@@ -525,7 +525,7 @@ setembro de 2026.], calibrada anualmente por laboratório acreditado.
 | Recuo 1,25 cm, inclusive no 1º parágrafo |
 | Nota: fonte 10, espaço simples, filete |
 
-### 4.3 Referencial teórico — `02-textuais\desenvolvimento\referencial-teorico.typ`
+### 4.3 Referencial teórico — `02-textuais\02-desenvolvimento\02-02-01-referencial-teorico.typ`
 
 Este arquivo existe para testar **todos os níveis de título** e a **citação longa**.
 
@@ -612,7 +612,7 @@ sigla, como o manual pede.
 | Notas: fonte 10, filete, alinhamento na 2ª linha |
 | Sigla por extenso na 1ª menção |
 
-### 4.4 Materiais e métodos — `02-textuais\desenvolvimento\materiais-e-metodos.typ`
+### 4.4 Materiais e métodos — `02-textuais\02-desenvolvimento\02-02-02-materiais-e-metodos.typ`
 
 Aqui entram o **quadro** (moldura fechada), a **figura** e a **tabela** (sem traços verticais nas laterais).
 
@@ -710,7 +710,7 @@ forças obtidas.
 
 > A tabela ficou **sem** a última linha de fechamento? O `table.hline(stroke: 1pt)` deve fechá-la embaixo. Confira na imagem.
 
-### 4.5 Resultados e discussão — `02-textuais\desenvolvimento\resultados-e-discussao.typ`
+### 4.5 Resultados e discussão — `02-textuais\02-desenvolvimento\02-02-03-resultados-e-discussao.typ`
 
 ```typst
 #import "../../tcc.typ": figura
@@ -746,7 +746,7 @@ padrão.
 | Ordem das entradas na lista de ilustrações |
 | Figura 2 numerada corretamente |
 
-### 4.6 Considerações finais — `02-textuais\conclusao\consideracoes-finais.typ`
+### 4.6 Considerações finais — `02-textuais\03-conclusao\02-03-01-consideracoes-finais.typ`
 
 ```typst
 = Considerações finais
@@ -831,13 +831,13 @@ Ative em `03-pos-textuais\_include.typ`:
 ```typst
 // INCLUDE DOS ELEMENTOS PÓS-TEXTUAIS (manual, 5.4)
 
-#include "referencias.typ"
+#include "03-01-referencias.typ"
 
 // Opcionais, nesta ordem (manual, 5.4.2 a 5.4.4 e NBR 6034):
-#include "glossario.typ"
-#include "apendice.typ"
-#include "anexo.typ"
-#include "indice.typ"
+#include "03-02-glossario.typ"
+#include "03-03-apendice.typ"
+#include "03-04-anexo.typ"
+#include "03-05-indice.typ"
 ```
 
 ### 5.1 Referências — `referencias.bib`
@@ -903,7 +903,7 @@ Substitua o conteúdo por:
 
 > **A entrada `moura2024` é a obra citada na epígrafe (3.5).** Ela aparece aqui porque este é o único `.bib` do grupo: se você apagar a entrada, a compilação para com `error: citation key ... is not present in the bibliography`. O mesmo vale para qualquer obra que você citar no texto.
 
-### 5.2 Referências — `03-pos-textuais\referencias.typ`
+### 5.2 Referências — `03-pos-textuais\03-01-referencias.typ`
 
 ```typst
 #import "../tcc.typ": referencias, anais, patente
@@ -945,7 +945,7 @@ Substitua o conteúdo por:
 | Anais pelo helper (4.6) |
 | Patente pelo helper (4.7) |
 
-### 5.3 Glossário — `03-pos-textuais\glossario.typ`
+### 5.3 Glossário — `03-pos-textuais\03-02-glossario.typ`
 
 ```typst
 #import "../tcc.typ": glossario
@@ -970,7 +970,7 @@ Substitua o conteúdo por:
 | Sem recuo de primeira linha |
 | Ordem alfabética |
 
-### 5.4 Apêndice — `03-pos-textuais\apendice.typ`
+### 5.4 Apêndice — `03-pos-textuais\03-03-apendice.typ`
 
 ```typst
 #pagebreak()
@@ -996,7 +996,7 @@ Iniciar o ensaio e registrar a força até a ruptura.
 | Entra no sumário |
 | Sem numeração de seção |
 
-### 5.5 Anexo — `03-pos-textuais\anexo.typ`
+### 5.5 Anexo — `03-pos-textuais\03-04-anexo.typ`
 
 ```typst
 #pagebreak()
@@ -1019,7 +1019,7 @@ Fonte: Fabricante Modelo Indústria e Comércio (2026).
 | Fonte indicada no fim |
 | Distinção apêndice × anexo respeitada |
 
-### 5.6 Índice — `03-pos-textuais\indice.typ`
+### 5.6 Índice — `03-pos-textuais\03-05-indice.typ`
 
 ```typst
 #pagebreak()

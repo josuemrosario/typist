@@ -13,35 +13,35 @@
 // própria (ou pelo helper do template). Por isso NÃO coloque
 // #pagebreak() antes deles: criaría uma página em branco.
 
-#include "capa.typ"
+#include "01-01-capa.typ"
 
 // A contagem de páginas começa na folha de rosto (manual, 2.8).
 #pagebreak()
 #counter(page).update(1)
 
-#include "folha-de-rosto.typ"
+#include "01-02-folha-de-rosto.typ"
 
 // Erraria (manual, 5.2.4), logo depois da folha de rosto:
-// #include "errata.typ"
+// #include "01-03-errata.typ"
 
 #pagebreak()
-#include "folha-de-aprovacao.typ"
+#include "01-04-folha-de-aprovacao.typ"
 
 // Opcionais, nesta ordem (manual, 5.2.6 a 5.2.8):
-// #include "dedicatoria.typ"
-// #include "agradecimentos.typ"
-// #include "epigrafe.typ"
+// #include "01-05-dedicatoria.typ"
+// #include "01-06-agradecimentos.typ"
+// #include "01-07-epigrafe.typ"
 
 #pagebreak()
-#include "resumo.typ"
+#include "01-08-resumo.typ"
 #pagebreak()
-#include "abstract.typ"
+#include "01-09-abstract.typ"
 
 // Opcionais, nesta ordem (manual, 5.2.11 a 5.2.14):
-// #include "lista-de-ilustracoes.typ"
-// #include "lista-de-tabelas.typ"
-// #include "lista-de-abreviaturas-e-siglas.typ"
-// #include "lista-de-simbolos.typ"
+// #include "01-10-lista-de-ilustracoes.typ"
+// #include "01-11-lista-de-tabelas.typ"
+// #include "01-12-lista-de-abreviaturas-e-siglas.typ"
+// #include "01-13-lista-de-simbolos.typ"
 
 #pagebreak()
-#include "sumario.typ"
+#include "01-14-sumario.typ"

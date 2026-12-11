@@ -4,7 +4,7 @@
 // lista de ilustrações. Relaciona as tabelas na ordem em que aparecem
 // no texto, com o número da página. A lista é gerada pelo Typst a
 // partir dos elementos #tabela() do trabalho.
-// Para ativar, remova o "//" do #include correspondente em main.typ.
+// Para ativar, remova o "//" do #include correspondente em _include.typ.
 //
 // O travessão entre o número e a legenda ("Tabela 1 – Título") é
 // inserido automaticamente pelo template (v004).

@@ -12,6 +12,6 @@
 // O "p. NN" é a página de onde a citação foi tirada.
 
 #epigrafe(
-  [Escreva aqui a citação que abre o trabalho. Edite este texto a partir do arquivo #box[01-pre-textuais\\epigrafe.typ]],
+  [Escreva aqui a citação que abre o trabalho. Edite este texto a partir do arquivo #box[01-pre-textuais\\01-07-epigrafe.typ]],
   autor: [#cite(<exemplo2025>, supplement: [p. NN])],
 )

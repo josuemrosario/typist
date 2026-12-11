@@ -12,4 +12,4 @@ Mostre os dados em tabelas, quadros ou figuras, sempre com legenda e fonte. No t
 
 == Discussão
 
-Compare os resultados com o referencial teórico e com outros trabalhos. Registre as limitações do que foi feito. Edite este texto a partir do arquivo #box[02-textuais\\desenvolvimento\\resultados-e-discussao.typ]
+Compare os resultados com o referencial teórico e com outros trabalhos. Registre as limitações do que foi feito. Edite este texto a partir do arquivo #box[02-textuais\\02-desenvolvimento\\02-02-03-resultados-e-discussao.typ]

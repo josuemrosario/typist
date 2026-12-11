@@ -57,40 +57,46 @@ aspas. Exemplo:
 Os arquivos estão separados por parte do trabalho:
 
   01-pre-textuais\_include.typ   (lista os arquivos da pasta)
-  01-pre-textuais\capa.typ
-  01-pre-textuais\folha-de-rosto.typ
-  01-pre-textuais\folha-de-aprovacao.typ
-  01-pre-textuais\resumo.typ
-  01-pre-textuais\abstract.typ
-  01-pre-textuais\sumario.typ
+  01-pre-textuais\01-01-capa.typ
+  01-pre-textuais\01-02-folha-de-rosto.typ
+  01-pre-textuais\01-04-folha-de-aprovacao.typ
+  01-pre-textuais\01-08-resumo.typ
+  01-pre-textuais\01-09-abstract.typ
+  01-pre-textuais\01-14-sumario.typ
 
   02-textuais\_include.typ               (encadeia os três capítulos)
-  02-textuais\introducao\_include.typ
-  02-textuais\introducao\introducao.typ
-  02-textuais\desenvolvimento\_include.typ
-  02-textuais\desenvolvimento\referencial-teorico.typ
-  02-textuais\desenvolvimento\materiais-e-metodos.typ
-  02-textuais\desenvolvimento\resultados-e-discussao.typ
-  02-textuais\conclusao\_include.typ
-  02-textuais\conclusao\consideracoes-finais.typ
+  02-textuais\01-introducao\_include.typ
+  02-textuais\01-introducao\02-01-01-introducao.typ
+  02-textuais\02-desenvolvimento\_include.typ
+  02-textuais\02-desenvolvimento\02-02-01-referencial-teorico.typ
+  02-textuais\02-desenvolvimento\02-02-02-materiais-e-metodos.typ
+  02-textuais\02-desenvolvimento\02-02-03-resultados-e-discussao.typ
+  02-textuais\03-conclusao\_include.typ
+  02-textuais\03-conclusao\02-03-01-consideracoes-finais.typ
 
   03-pos-textuais\_include.typ   (lista os arquivos da pasta)
-  03-pos-textuais\referencias.typ
+  03-pos-textuais\03-01-referencias.typ
 
 Os elementos opcionais já têm arquivo pronto:
 
-  01-pre-textuais\errata.typ
-  01-pre-textuais\dedicatoria.typ
-  01-pre-textuais\agradecimentos.typ
-  01-pre-textuais\epigrafe.typ
-  01-pre-textuais\lista-de-ilustracoes.typ
-  01-pre-textuais\lista-de-tabelas.typ
-  01-pre-textuais\lista-de-abreviaturas-e-siglas.typ
-  01-pre-textuais\lista-de-simbolos.typ
-  03-pos-textuais\glossario.typ
-  03-pos-textuais\apendice.typ
-  03-pos-textuais\anexo.typ
-  03-pos-textuais\indice.typ
+  01-pre-textuais\01-03-errata.typ
+  01-pre-textuais\01-05-dedicatoria.typ
+  01-pre-textuais\01-06-agradecimentos.typ
+  01-pre-textuais\01-07-epigrafe.typ
+  01-pre-textuais\01-10-lista-de-ilustracoes.typ
+  01-pre-textuais\01-11-lista-de-tabelas.typ
+  01-pre-textuais\01-12-lista-de-abreviaturas-e-siglas.typ
+  01-pre-textuais\01-13-lista-de-simbolos.typ
+  03-pos-textuais\03-02-glossario.typ
+  03-pos-textuais\03-03-apendice.typ
+  03-pos-textuais\03-04-anexo.typ
+  03-pos-textuais\03-05-indice.typ
+
+O número no início do nome de cada arquivo indica a posição dele
+no trabalho: 01-pre-textuais usa 01-01 a 01-14, 02-textuais usa
+02-01-01 (introdução), 02-02-01 a 02-02-03 (desenvolvimento) e
+02-03-01 (conclusão), e 03-pos-textuais usa 03-01 a 03-05. Assim a
+ordem da pasta é a mesma ordem do PDF.
 
 Cada um desses arquivos traz, em comentário, o que escrever e a
 seção do manual que trata do elemento. Para usar um deles, abra o
@@ -108,7 +114,7 @@ Cada arquivo de conteúdo de texto traz, no fim do texto de exemplo, a
 linha "Edite este texto a partir do arquivo" seguida do caminho do
 próprio arquivo, por exemplo:
 
-  Edite este texto a partir do arquivo 02-textuais\introducao\introducao.typ
+  Edite este texto a partir do arquivo 02-textuais\01-introducao\02-01-01-introducao.typ
 
 Essa linha é texto provisório, como o resto do exemplo: apague-a junto
 com o texto de exemplo, para não sair no PDF. Ela serve para você saber

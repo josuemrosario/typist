@@ -7,9 +7,9 @@
 //   ABNT — Associação Brasileira de Normas Técnicas
 //   TCC — Trabalho de Conclusão de Curso
 //
-// Para ativar, remova o "//" do #include correspondente em main.typ.
+// Para ativar, remova o "//" do #include correspondente em _include.typ.
 
 #pagebreak()
 #titulo-sem-numero([LISTA DE ABREVIATURAS E SIGLAS])
 
-Edite este texto a partir do arquivo #box[01-pre-textuais\\lista-de-abreviaturas-e-siglas.typ]
+Edite este texto a partir do arquivo #box[01-pre-textuais\\01-12-lista-de-abreviaturas-e-siglas.typ]

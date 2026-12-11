@@ -10,4 +10,4 @@ Substitua este texto pelo conteúdo do seu grupo. Cada parágrafo deve ser digit
 
 Use seções secundárias (dois sinais de igual) quando a introdução precisar de subtítulos. Se não precisar, apague este título e o texto abaixo.
 
-Para citar uma obra, use o comando de citação, por exemplo: segundo @exemplo2025, este é um exemplo de citação. Edite este texto a partir do arquivo #box[02-textuais\\introducao\\introducao.typ]
+Para citar uma obra, use o comando de citação, por exemplo: segundo @exemplo2025, este é um exemplo de citação. Edite este texto a partir do arquivo #box[02-textuais\\01-introducao\\02-01-01-introducao.typ]

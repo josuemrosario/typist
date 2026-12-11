@@ -8,6 +8,6 @@
 // Para acrescentar um capítulo, crie a pasta com o _include.typ e o
 // arquivo de texto e inclua a pasta aqui, na posição desejada.
 
-#include "introducao/_include.typ"
-#include "desenvolvimento/_include.typ"
-#include "conclusao/_include.typ"
+#include "01-introducao/_include.typ"
+#include "02-desenvolvimento/_include.typ"
+#include "03-conclusao/_include.typ"

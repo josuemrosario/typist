@@ -7,9 +7,9 @@
 //   % — porcentagem
 //   °C — grau Celsius
 //
-// Para ativar, remova o "//" do #include correspondente em main.typ.
+// Para ativar, remova o "//" do #include correspondente em _include.typ.
 
 #pagebreak()
 #titulo-sem-numero([LISTA DE SÍMBOLOS])
 
-Edite este texto a partir do arquivo #box[01-pre-textuais\\lista-de-simbolos.typ]
+Edite este texto a partir do arquivo #box[01-pre-textuais\\01-13-lista-de-simbolos.typ]
