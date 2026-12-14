@@ -54,6 +54,7 @@
 | T-24 | 10/12/2026 | Epígrafe com autoria, ano e página, e a obra na lista de referências (D-36) | Aprovado |
 | T-25 | 11/12/2026 | Figura referenciável por rótulo (v009, P-22) | Aprovado com ressalva |
 | T-26 | 11/12/2026 | Grupo de referência `T001-V009` criado a partir da pasta-modelo numerada e compilado na v009 (D-40) | Aprovado com ressalva |
+| T-27 | 14/12/2026 | Epígrafe exige citação do `referencias.bib` na v010 (P-23, D-41) | Aprovado com ressalva |
 
 ---
 
@@ -413,7 +414,7 @@
 - **Resultado esperado:** código 0; pasta-modelo com 12 páginas sem a epígrafe e 13 com ela; guia com 25 páginas; a epígrafe imprime a autoria entre parênteses, com ano e página; a obra da epígrafe consta da lista de referências; abstract em parágrafo único, terminando com a linha de orientação.
 - **Resultado observado:** as três compilações retornaram código 0, sem avisos. Pasta-modelo: 12 páginas sem a epígrafe e 13 com ela; a epígrafe imprime `(Sobrenome, 2025, p. NN)` à direita, abaixo da citação. Guia: 25 páginas, epígrafe na p. 7 com `(Moura, 2024, p. 27)` e a entrada `MOURA, Lúcia Helena. O ofício de aprender. São Paulo: Editora Modelo, 2024.` na lista, entre LIMA e SOUZA. O abstract voltou a terminar com `Edite este texto a partir do arquivo 01-pre-textuais\abstract.typ` no fim do parágrafo único. Dois testes negativos: (a) entrada `epigrafe-exemplo` acrescentada ao `.bib` e não citada **não** apareceu na lista; (b) `#cite` com chave inexistente parou a compilação com `error: citation key 'nao-existe' is not present in the bibliography`, apontando a linha da epígrafe.
 - **Evidência:** `%TEMP%\opencode\fix-epigrafe\padrao.pdf` (12 páginas), `com-epigrafe.pdf` (13 páginas) e `log1.txt`/`log2.txt`; imagens `%TEMP%\opencode\fix-epigrafe-png\pag-04.png` e `pag-06.png`; `%TEMP%\opencode\teste-manual-check\out.pdf` (25 páginas) e texto extraído em `%TEMP%\opencode\guia-epigrafe.txt`; teste negativo em `%TEMP%\opencode\bib-naocitado\` e `%TEMP%\opencode\cite-inexistente\log.txt`. Área temporária, fora do repositório.
-- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; a obra citada no guia (`moura2024`) é fictícia, como as demais referências do teste; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11).
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; a obra citada no guia (`moura2024`) é fictícia, como as demais referências do teste; não há teste em TCC real, em máquina de aluno (P-10) nem em rede (P-11); registra o comportamento da v008 — a partir da v010 a epígrafe exige `chave:`/`pagina:` (T-27, D-41).
 - **Status:** Aprovado.
 
 ### T-25 - Figura referenciável por rótulo (v009, P-22)
@@ -445,6 +446,21 @@
 
 ---
 
+### T-27 - Epígrafe exige citação do `referencias.bib` na v010 (P-23, D-41)
+
+- **Data:** 14/12/2026.
+- **Objetivo:** verificar que, na v010, o helper `epigrafe()` monta a indicação da autoria a partir de `chave:` e `pagina:`, que a obra entra obrigatoriamente na lista de referências, que o parâmetro `autor:` digitado à mão é recusado com mensagem clara e que a pasta-modelo sem epígrafe continua com o mesmo layout.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); cópias de `modelo/` em `%TEMP%\opencode\p23\modelo-padrao\` e `modelo-epigrafe\` e do backup em `%TEMP%\opencode\p23\backup-completo\`, todas com `tcc-v010.typ` como `tcc.typ`; casos negativos em `neg-autor\`, `neg-sem-chave\`, `neg-sem-pagina\` e `neg-chave-inexistente\`.
+- **Entradas:** `ferramentas/template/tcc-v010.typ`; `modelo/01-pre-textuais/01-07-epigrafe.typ` com `chave: "exemplo2025"` e `pagina: "NN"`; `test/grupo-teste-completo/01-pre-textuais/epigrafe.typ` com `chave: "moreira2018"` e `pagina: "23"`; item 3.5 do guia de teste atualizado.
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v010`.
+- **Resultado esperado:** pasta-modelo sem a epígrafe com 12 páginas e com a epígrafe com 13; a epígrafe imprime a autoria entre parênteses, com ano e página, e a obra consta da lista de referências; `autor:` é recusado; `chave:` ou `pagina:` ausentes param a compilação; chave inexistente para com `citation key ... is not present in the bibliography`; metadado `template-v010`.
+- **Resultado observado:** as duas compilações da pasta-modelo retornaram código 0, sem avisos. Sem a epígrafe: 12 páginas, 134.546 bytes. Com a epígrafe: 13 páginas, 136.423 bytes; a página 4 imprime "(Sobrenome, 2025, p. NN)" e a página 13 traz `SOBRENOME, Nome. Título do livro consultado. São Paulo: Editora, 2025.` em REFERÊNCIAS. O backup completo compilou em 29 páginas (277.164 bytes), com "(Moreira, 2018, p. 23)" na página 7 e a entrada `MOREIRA, Antônio Carlos. O ofício de aprender: notas sobre educação técnica. São Paulo: Editora Modelo, 2018.` na página 25. Casos negativos: `autor:` parou com `A epigrafe nao aceita mais o parametro autor:...`; sem `chave:` parou com `A epigrafe exige o parametro chave:...`; sem `pagina:` parou com `A epigrafe exige o parametro pagina:...`; chave `nao-existe` parou com `citation key 'nao-existe' is not present in the bibliography`. A forma `chave: <exemplo2025>` (rótulo) também compilou em 13 páginas. Duas compilações seguidas da pasta-modelo sem epígrafe (`a.pdf` e `b.pdf`) tiveram o mesmo tamanho (134.546 bytes) e diferiram em 46 bytes, só nas datas (`ModDate`/`CreationDate`), no `InstanceID` e no `ID` do trailer: o PDF do Typst 0.15.1 não é reproduzível byte a byte, então o SHA-256 muda a cada execução.
+- **Evidência:** `%TEMP%\opencode\p23\modelo-padrao\out.pdf` (e `a.pdf`/`b.pdf`, a segunda compilação de controle), `%TEMP%\opencode\p23\modelo-epigrafe\out.pdf` e `%TEMP%\opencode\p23\backup-completo\out.pdf`; logs `log.txt` de cada pasta; imagens `modelo-epigrafe\png\pag-4.png` e `pag-13.png`, `backup-completo\png\pag-7.png` e `pag-25.png`; área temporária, fora do repositório. Não se registra SHA-256 fixo porque o PDF embute data e identificadores que mudam a cada compilação; valem o tamanho em bytes e o número de páginas, estáveis entre execuções com o mesmo conteúdo.
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; conteúdo sintético; não é TCC real; a P-24 (posição/alinhamento da epígrafe) continua pendente e o layout não mudou nesta versão; grupos que trocarem da v009 ou anterior para a v010 precisam converter a epígrafe ativa para `chave:`/`pagina:`; validação em máquina de aluno (P-10) e em rede (P-11) pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -466,3 +482,4 @@
 | 10/12/2026 | Inclusão de T-24 (epígrafe com autoria, ano e página, D-36) e ajuste do T-22, que não conferia as páginas do abstract e da epígrafe | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de T-25 (figura referenciável por rótulo na v009, P-22) | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de T-26 (grupo de referência `T001-V009` a partir da pasta-modelo numerada, na v009, D-40); anotação em T-02, T-20 e T-23 sobre a remoção dos grupos citados em 11/12/2026 | Sessão de trabalho autorizada pelo professor |
+| 14/12/2026 | Inclusão de T-27 (epígrafe exige `chave:`/`pagina:` e monta o `#cite` na v010, P-23/D-41) | Sessão de trabalho autorizada pelo professor |

@@ -272,7 +272,8 @@ construção do protótipo.
 
 #epigrafe(
   [Nenhum instrumento ensina; o que ensina é o problema que ele obriga o aluno a resolver.],
-  autor: [#cite(<moura2024>, supplement: [p. 27])],
+  chave: "moura2024",
+  pagina: "27",
 )
 ```
 
@@ -292,7 +293,7 @@ Acrescente ao `referencias.bib` (é o mesmo arquivo do passo 5.1):
 
 **Onde está no manual:** 5.2.8 (p. 41) e 2.6 (p. 6).
 
-> **A epígrafe é uma citação.** O manual (5.2.8, p. 41) pede a indicação da autoria depois da citação e manda a referência completa para a lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". Por isso o `autor:` usa `#cite`, e não texto digitado: no Typst só a obra citada entra na lista de referências. A entrada tem de existir no `.bib` — sem ela a compilação para com `error: citation key ... is not present in the bibliography`. No passo 5.1 esse arquivo é substituído, então a entrada da epígrafe precisa continuar nele.
+> **A epígrafe é uma citação.** O manual (5.2.8, p. 41) pede a indicação da autoria depois da citação e manda a referência completa para a lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". Por isso a v010 recebe `chave:` e `pagina:` e monta o `#cite` internamente: a obra entra obrigatoriamente na lista de referências. O parâmetro `autor:` digitado à mão não é aceito — a compilação para com `error: panicked with: A epigrafe nao aceita mais o parametro autor:...`. A entrada tem de existir no `.bib` — sem ela a compilação para com `error: citation key ... is not present in the bibliography`. No passo 5.1 esse arquivo é substituído, então a entrada da epígrafe precisa continuar nele.
 
 | Item |
 |---|

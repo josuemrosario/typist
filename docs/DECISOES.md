@@ -66,6 +66,7 @@
 | D-38 | 11/12/2026 | Publicação do template v009 (figura referenciável por rótulo) | Vigente com ressalva |
 | D-39 | 11/12/2026 | Numeração hierárquica aplicada à pasta-modelo e ao guia de teste | Vigente |
 | D-40 | 11/12/2026 | `grupos/T001-V009` como grupo de teste de referência; remoção dos grupos antigos | Vigente |
+| D-41 | 14/12/2026 | Publicação do template v010: epígrafe exige citação do `referencias.bib` | Vigente com ressalva |
 
 ---
 
@@ -429,6 +430,7 @@
 - **Base normativa:** Manual SENAI-SP 2025, 5.2.8 (p. 41) — citação textual "seguida da indicação da autoria", com a referência completa na lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". NBR 10520:2023 para a citação direta com página.
 - **Correções que entraram junto:** o `abstract.typ` recebeu a linha de orientação no fim do parágrafo único, como os demais arquivos, e o parâmetro voltou a `secao: "5.2.10"` (a linha tinha caído dentro dele e não era impressa); o `epigrafe.typ` ficou com o `p` dentro do `#box`, no caminho do arquivo.
 - **Evidência:** T-24 (`docs/TESTES.md`); epígrafe do guia impressa como "(Moura, 2024, p. 27)" e a entrada correspondente na lista de referências, entre LIMA e SOUZA; entrada não citada não aparece na lista; chave inexistente interrompe a compilação com `error: citation key ... is not present in the bibliography`.
+- **Complemento (14/12/2026):** a D-41 tornou a citação obrigatória no template: a v010 recebe `chave:` e `pagina:` e monta o `#cite`; o parâmetro `autor:` digitado à mão deixou de ser aceito.
 - **Status:** Vigente.
 
 ---
@@ -483,6 +485,18 @@
 
 ---
 
+### D-41 — Publicação do template v010: epígrafe exige citação do `referencias.bib`
+
+- **Data:** 14/12/2026
+- **Decisão:** publicar `ferramentas/template/tcc-v010.typ` sem editar a v009. O helper `epigrafe()` deixa de aceitar a autoria digitada à mão e passa a receber `chave:` (entrada do `referencias.bib`) e `pagina:`; o template monta o `#cite` com `supplement: [p. <página>]`, de modo que a obra entra obrigatoriamente na lista de referências. O parâmetro `autor:` continua declarado apenas para abortar a compilação com mensagem clara; `chave:` ou `pagina:` ausentes também abortam. A pasta-modelo, o item 3.5 do guia de teste e o backup `test/grupo-teste-completo/` foram atualizados para a nova chamada.
+- **Motivo:** o professor autorizou a implementação da P-23 em 14/12/2026 e determinou que a autoria da epígrafe esteja obrigatoriamente nas referências. A D-36 havia corrigido apenas o exemplo da pasta-modelo; o parâmetro livre permitia compilar a epígrafe com a obra fora da lista, sem aviso.
+- **Base normativa:** Manual SENAI-SP 2025, 2.6 (p. 6) e 5.2.8 (p. 41) — a epígrafe é citação textual seguida da indicação da autoria, com a referência completa na lista de referências; NBR 10520:2023 e NBR 6023:2025.
+- **Compatibilidade:** grupos que continuam na v009 ou anterior não são afetados enquanto não trocarem de versão. Ao escolher a v010, uma epígrafe ativa com `autor:` precisa ser convertida para `chave:` e `pagina:`; a mensagem da compilação indica o formato.
+- **Evidência:** T-27 (`docs/TESTES.md`): pasta-modelo com 12 páginas sem a epígrafe e 13 com ela, imprimindo "(Sobrenome, 2025, p. NN)" e a entrada correspondente em REFERÊNCIAS; backup completo com 29 páginas, "(Moreira, 2018, p. 23)" e a entrada MOREIRA; casos negativos (`autor:`, sem `chave:`, sem `pagina:` e chave inexistente) param com a mensagem esperada; metadado `template-v010` nos PDFs.
+- **Status:** Vigente com ressalva (validação em documentos sintéticos; falta TCC real e máquina de aluno).
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -532,3 +546,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 11/12/2026 | Inclusão de D-38 (publicação da v009 com a figura referenciável por rótulo, P-22) e T-25; atualização do guia de teste manual e do `LEIA-ME.txt` da pasta-modelo | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de D-39 (numeração hierárquica aplicada à pasta-modelo e ao guia, implementando D-37); correção dos comentários que apontavam o `main.typ` para ativação de elementos | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de D-40 (`grupos/T001-V009` como grupo de referência, remoção dos grupos antigos e placeholders em `modelo/dados.typ`); complemento em D-39 sobre a remoção do `Teste-Manual`; atualização de AGENTS.md, PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
+| 14/12/2026 | Inclusão de D-41 (publicação da v010: epígrafe exige `chave:`/`pagina:` e monta o `#cite`; `autor:` recusado) e T-27; complemento em D-36; atualização de `modelo/`, guia de teste, backup e registros | Sessão de trabalho autorizada pelo professor |

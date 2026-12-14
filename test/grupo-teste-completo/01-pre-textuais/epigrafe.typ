@@ -8,5 +8,6 @@
 
 #epigrafe(
   [Aprender um ofício é aprender a medir, a errar e a medir de novo.],
-  autor: [@moreira2018[p. 23]],
+  chave: "moreira2018",
+  pagina: "23",
 )
