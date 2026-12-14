@@ -1,6 +1,6 @@
 # Pendências do projeto Typist
 
-**Atualizado em:** 11/12/2026
+**Atualizado em:** 14/12/2026
 **Objetivo:** reunir o que ainda falta para o ambiente do TCC ser considerado viável, com o motivo, o que exatamente falta, quem depende de quem e o status atual.
 
 Este documento é uma lista de trabalho, não uma declaração de conformidade. As decisões já tomadas estão em `docs/DECISOES.md`. A hierarquia das fontes continua sendo a de `AGENTS.md`, seção 2.
@@ -46,7 +46,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Pendente |
 | P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Concluída com ressalva |
 | P-23 | Template não obriga o uso de `#cite` na epígrafe | Baixa | Equipe técnica | Concluída com ressalva |
-| P-24 | Epígrafe: citação e autoria saem à direita, diferente do exemplo do manual | Média | Equipe técnica | Pendente |
+| P-24 | Epígrafe: autoria empurrada para a margem direita e texto não justificado | Média | Equipe técnica | Concluída com ressalva |
 
 ---
 
@@ -258,16 +258,17 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Responsável:** equipe técnica, com autorização do professor.
 - **Status:** Concluída com ressalva (validação em documentos sintéticos; falta TCC real e máquina de aluno).
 
-### P-24 — Epígrafe: citação e autoria saem à direita, diferente do exemplo do manual
+### P-24 — Epígrafe: autoria empurrada para a margem direita e texto não justificado
 
-- **Por que importa:** a epígrafe é opcional, mas, quando usada, sua posição e seu alinhamento fazem parte da formatação. No PDF gerado pela v009, a citação ocupa a metade direita da mancha e a linha da autoria vai até a margem direita, o que faz a epígrafe parecer alinhada à direita. No exemplo do manual (5.2.8, p. 41), a citação está alinhada à esquerda, começa bem antes do meio da mancha e a indicação da autoria "(Fragoso, 1996, p. 74)" fecha a própria citação, na mesma linha, em vez de aparecer sozinha e encostada na margem direita.
-- **O que existe hoje:** o helper `epigrafe()` da `tcc-v009.typ` usa `block(height: 100%)` com `block(inset: (left: 8cm))` e, ao final, `#h(1fr) #autor`; a v010 manteve o mesmo layout e só trocou o `autor` livre pelo `#cite` gerado a partir de `chave:`/`pagina:` (P-23). Medição do PDF da pasta-modelo com a epígrafe ativada (13 páginas, página 4, renderizada a 950 px; mancha de x=136 a 858): as linhas da citação começam em x=498 (metade da mancha) e terminam entre 786 e 800; a linha da autoria vai de x=636 a 858, encostada à margem direita. No exemplo do manual, na mesma escala, o texto da epígrafe vai de x=335 a 829, com a autoria ao final da citação. Ou seja: o template segue a redação de 2.6 (p. 6, "do meio da mancha gráfica até a margem direita"), mas não o exemplo de 5.2.8 (p. 41), e coloca a autoria em linha própria alinhada à direita.
-- **Divergência a resolver:** o manual tem duas indicações que não coincidem — 2.6 (p. 6) recomenda o meio da mancha até a margem direita; 5.2.8 (p. 41) mostra a citação começando à esquerda e a autoria no fim da citação. Antes de corrigir, decidir qual prevalece (como em D-35, em que a figura prevaleceu sobre o texto) e registrar a decisão.
-- **O que falta:** publicar uma versão nova do template (`tcc-v011.typ`, candidata) com o helper `epigrafe()` ajustado: citação alinhada à esquerda, na posição definida pela decisão, e indicação da autoria acompanhando a citação (no fim do texto, como no manual), sem empurrá-la para a margem direita. Manter a citação gerada pelo template a partir de `chave:`/`pagina:` (D-41) e testar a regressão com citação curta e longa, com chave em texto e em rótulo, e a quebra de página. Alterar o template exige autorização do professor (`AGENTS.md`, seção 9).
-- **Decisão do professor (11/12/2026):** registrar para corrigir futuramente; **não implementar agora**.
-- **Evidência:** PDF da pasta-modelo com a epígrafe ativada, compilado com a `tcc-v009.typ` (13 páginas) e a página 41 do manual (página 46 do PDF), renderizados a 950 px e medidos; arquivos em área temporária, fora do repositório.
+- **Por que importa:** a epígrafe é opcional, mas, quando usada, sua posição e seu alinhamento fazem parte da formatação.
+- **Registro original (11/12/2026):** a P-24 nasceu da comparação do PDF gerado pela v009 com a figura de 5.2.8 (p. 41): o template colocava a autoria em linha própria, encostada na margem direita, e a citação parecia começar mais à direita do que no exemplo do manual.
+- **Correção de leitura (14/12/2026, professor):** a figura de 5.2.8 é um **recorte**, não uma página inteira; medir posições absolutas dentro dela não dá a mancha gráfica. Não há divergência entre 2.6 (p. 6) e 5.2.8 (p. 41): vale a regra de 2.6 — epígrafe do meio da mancha gráfica até a margem direita, na parte inferior da página. Dentro do bloco, o texto é justificado e a indicação da autoria continua a citação, na coluna esquerda do bloco (na figura ela cai na linha seguinte porque não havia espaço), com ponto final depois da citação.
+- **O que foi feito (14/12/2026):** com autorização do professor, publicada a `tcc-v011.typ` (D-42), sem editar a v010. O helper `epigrafe()` manteve a posição do bloco (`block(height: 100%)` com `#v(1fr)` e `inset: (left: 8cm)`, ou seja, do meio da mancha à margem direita, no pé da página) e mudou só o interior: o texto passou a ser justificado (saiu o `justify: false`), a autoria deixou de ser empurrada por `#h(1fr)` e passou a continuar a citação (`#corpo #cite(...)`), quebrando entre palavras como texto corrido, e a citação termina com ponto final. O `~` em `p.~#pagina` mantém "p." e o número juntos.
+- **Medições (render de 1191 px de largura, mancha de x≈171 a 1075, meio em ≈623):** na v010, citação de x=624 a 1068 e autoria de x=797 a 1075 (encostada na margem direita); na v011, citação de x=624 a 1068 (justificada, todas as linhas fechando no mesmo x) e autoria de x=625 a 908, na mesma coluna esquerda. No recorte do manual (render de 950 px): texto de x=335 a 829, com as linhas fechando no mesmo x (justificado), e autoria de x=336 a 519, na mesma coluna do texto.
+- **Comportamento em epígrafe curta:** a autoria pode começar na mesma linha da citação e a citação pode quebrar entre o ano e a página ("...(Moreira, 2018," / "p. 23)."), como no texto corrido; "p." e o número nunca se separam. Se o grupo quiser a citação inteira inquebrável, é preciso voltar a `#box`, que em epígrafe curta estica a linha anterior — o professor optou pela continuação em 14/12/2026.
+- **Evidência:** T-28 (`docs/TESTES.md`) e D-42 (`docs/DECISOES.md`); imagens `%TEMP%\opencode\p24\modelo-epigrafe\png\pag-4.png`, `probe-curta\png\pag-4.png` e `backup-completo\png\pag-7.png`; recorte do manual em `%TEMP%\opencode\p24-manual-img\pag-46.png` (área temporária, fora do repositório).
 - **Responsável:** equipe técnica, com autorização do professor.
-- **Status:** Pendente.
+- **Status:** Concluída com ressalva (validação em documentos sintéticos; falta TCC real e máquina de aluno).
 
 ---
 
@@ -293,7 +294,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ## 7. O que já está pronto (para não repetir)
 
-- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v010.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo; v010 epígrafe obriga a citação do `.bib`), todas compilando sem avisos no Typst 0.15.1.
+- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v011.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo; v010 epígrafe obriga a citação do `.bib`; v011 epígrafe com autoria na coluna do texto e texto justificado), todas compilando sem avisos no Typst 0.15.1.
 - Menu de versões no `gerar-pdf.bat`: escolha por número, Enter mantendo a versão anterior, padrão na versão de número mais alto, versão registrada em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
 - Criação de grupo por `administracao/criar-grupo.bat`, com o nome da pasta definindo o prefixo dos PDFs.
 - Paginação, margens, entrelinha, fonte e posição do número conferidas por medição no PDF v004 (recuperável no commit `5e746e2`); o PDF v005, gerado pelo template v001 com o mesmo conteúdo, manteve 12 páginas, A4 de 595,2756 × 841,8898 pt e as mesmas fontes.
@@ -301,7 +302,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - `grupos/T001-V009` criado a partir da pasta-modelo numerada (D-39) e compilado pelo fluxo novo em 11/12/2026, com `TCC-T001-V009-v001.pdf` (12 páginas) gerado pelo template v009 (D-40, T-26).
 - Acervo de `docs/` com o manual SENAI-SP 2025 e as onze normas (ABNT + IBGE de apresentação tabular).
 - Arquivos dos elementos opcionais na pasta-modelo (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações/tabelas/abreviaturas/símbolos, glossário, apêndice, anexo, índice), com o `#include` comentado no `_include.typ` da pasta e ativação de uma linha só (D-18, D-32).
-- Registro de decisões em `docs/DECISOES.md` (D-01 a D-41) e registro de testes em `docs/TESTES.md` (T-01 a T-27).
+- Registro de decisões em `docs/DECISOES.md` (D-01 a D-42) e registro de testes em `docs/TESTES.md` (T-01 a T-28).
 
 ---
 
@@ -320,3 +321,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 11/12/2026 | Inclusão de P-24 (epígrafe com citação e autoria à direita, divergente do exemplo do manual na p. 41), registrada por decisão do professor; não implementada |
 | 11/12/2026 | P-10, P-14 e P-15 atualizadas e seção 7 revisada após a adoção de `grupos/T001-V009` e a remoção dos grupos antigos (D-40, T-26) |
 | 14/12/2026 | P-23 concluída com ressalva: publicada a v010, em que a epígrafe exige `chave:`/`pagina:` e monta o `#cite` (D-41, T-27); P-24 atualizada para a candidata v011 |
+| 14/12/2026 | P-24 concluída com ressalva: publicada a v011, com a autoria continuando a citação na coluna esquerda do bloco e texto justificado (D-42, T-28); registro corrigido conforme esclarecimento do professor sobre o recorte da figura de 5.2.8 |

@@ -1,7 +1,7 @@
 # Registro de decisões — Projeto Typist
 
 **Criado em:** 12/11/2026
-**Atualizado em:** 11/12/2026
+**Atualizado em:** 14/12/2026
 **Criado por:** autorização do professor, registrada na conversa de 12/11/2026
 **Objetivo:** registrar, de forma verificável, as decisões já tomadas sobre o ambiente Typst do TCC, com a base normativa, a evidência disponível e o status de cada uma.
 
@@ -67,6 +67,7 @@
 | D-39 | 11/12/2026 | Numeração hierárquica aplicada à pasta-modelo e ao guia de teste | Vigente |
 | D-40 | 11/12/2026 | `grupos/T001-V009` como grupo de teste de referência; remoção dos grupos antigos | Vigente |
 | D-41 | 14/12/2026 | Publicação do template v010: epígrafe exige citação do `referencias.bib` | Vigente com ressalva |
+| D-42 | 14/12/2026 | Publicação do template v011: epígrafe com autoria na coluna do texto e texto justificado | Vigente com ressalva |
 
 ---
 
@@ -497,6 +498,19 @@
 
 ---
 
+### D-42 — Publicação do template v011: epígrafe com autoria na coluna do texto e texto justificado
+
+- **Data:** 14/12/2026
+- **Decisão:** publicar `ferramentas/template/tcc-v011.typ` sem editar a v010. O helper `epigrafe()` mantém a posição do bloco (do meio da mancha gráfica até a margem direita, no pé da página, `inset: (left: 8cm)`) e altera só o interior: o texto passa a ser justificado (sai o `justify: false`) e a indicação da autoria deixa de ser empurrada para a direita por `#h(1fr)`; ela continua a citação na mesma frase (`#corpo #cite(...)`), quebrando entre palavras como texto corrido, e a citação fecha com ponto final. O `~` em `p.~#pagina` mantém "p." e o número juntos. O professor escolheu, em 14/12/2026, a continuação em vez da linha nova forçada.
+- **Motivo:** esclarecimento do professor em 14/12/2026: a figura de 5.2.8 (p. 41) é um recorte, não uma página inteira, e as posições absolutas dentro dela não servem para medir a mancha. Não há divergência entre 2.6 e 5.2.8: vale a regra de 2.6 — epígrafe do meio da mancha à margem direita, na parte inferior. No recorte, a autoria aparece logo abaixo da citação, na mesma coluna esquerda do bloco, e as linhas da citação fecham todas no mesmo x (justificado). Na v010, a autoria era empurrada para a margem direita.
+- **Base normativa:** Manual SENAI-SP 2025, 2.6 (p. 6) — posição da epígrafe — e 5.2.8 (p. 41) — citação textual seguida da indicação da autoria, com exemplo terminando em "(Fragoso, 1996, p. 74)."; 2.2/2.3 (texto justificado).
+- **Correção de registro:** a P-24 havia sido aberta em 11/12/2026 como divergência entre 2.6 e 5.2.8, com base na leitura de que a figura mostrava a epígrafe começando à esquerda da mancha. Essa premissa foi afastada pelo professor; a P-24 foi reescrita e concluída com ressalva.
+- **Compatibilidade:** a assinatura do helper não mudou em relação à v010 (`chave:`, `pagina:`, `autor:` recusado); só mudou o desenho do bloco. Grupos na v009 ou anterior precisam converter `autor:` para `chave:`/`pagina:` ao trocar de versão (D-41).
+- **Evidência:** T-28 (`docs/TESTES.md`): pasta-modelo sem epígrafe com 12 páginas (134.546 bytes) e com epígrafe com 13 (136.723 bytes); autoria de x=625 a 908, na coluna esquerda do bloco (citação de x=624 a 1068, justificada); backup completo com 29 páginas (277.445 bytes) e "(Moreira, 2018, p. 23)."; sonda de epígrafe curta em 13 páginas; casos negativos (`autor:`, sem `chave:`, sem `pagina:`) param com a mensagem esperada.
+- **Status:** Vigente com ressalva (validação em documentos sintéticos; falta TCC real e máquina de aluno; em epígrafe curta a citação pode quebrar entre o ano e a página).
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -547,3 +561,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 11/12/2026 | Inclusão de D-39 (numeração hierárquica aplicada à pasta-modelo e ao guia, implementando D-37); correção dos comentários que apontavam o `main.typ` para ativação de elementos | Sessão de trabalho autorizada pelo professor |
 | 11/12/2026 | Inclusão de D-40 (`grupos/T001-V009` como grupo de referência, remoção dos grupos antigos e placeholders em `modelo/dados.typ`); complemento em D-39 sobre a remoção do `Teste-Manual`; atualização de AGENTS.md, PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 14/12/2026 | Inclusão de D-41 (publicação da v010: epígrafe exige `chave:`/`pagina:` e monta o `#cite`; `autor:` recusado) e T-27; complemento em D-36; atualização de `modelo/`, guia de teste, backup e registros | Sessão de trabalho autorizada pelo professor |
+| 14/12/2026 | Inclusão de D-42 (publicação da v011: epígrafe com a autoria continuando a citação na coluna do texto e texto justificado; esclarecimento do professor sobre o recorte da figura de 5.2.8) e T-28; P-24 reescrita e concluída com ressalva | Sessão de trabalho autorizada pelo professor |

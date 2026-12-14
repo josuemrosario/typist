@@ -289,11 +289,11 @@ Acrescente ao `referencias.bib` (é o mesmo arquivo do passo 5.1):
 }
 ```
 
-**Conferir:** mesma posição da dedicatória; indicação da autoria entre parênteses, com ano e página, alinhada à direita, abaixo da citação.
+**Conferir:** bloco do meio da mancha gráfica até a margem direita, na parte inferior da página; texto justificado; indicação da autoria entre parênteses, com ano e página, continuando a citação na coluna esquerda do bloco (na linha seguinte, quando não houver espaço), com ponto final depois do parêntese. A citação pode quebrar entre palavras; "p." e o número não se separam.
 
-**Onde está no manual:** 5.2.8 (p. 41) e 2.6 (p. 6).
+**Onde está no manual:** 2.6 (p. 6) para a posição e 5.2.8 (p. 41) para a citação e a autoria. A figura da p. 41 é um recorte, não uma página inteira: não use as posições absolutas dela para medir a mancha.
 
-> **A epígrafe é uma citação.** O manual (5.2.8, p. 41) pede a indicação da autoria depois da citação e manda a referência completa para a lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". Por isso a v010 recebe `chave:` e `pagina:` e monta o `#cite` internamente: a obra entra obrigatoriamente na lista de referências. O parâmetro `autor:` digitado à mão não é aceito — a compilação para com `error: panicked with: A epigrafe nao aceita mais o parametro autor:...`. A entrada tem de existir no `.bib` — sem ela a compilação para com `error: citation key ... is not present in the bibliography`. No passo 5.1 esse arquivo é substituído, então a entrada da epígrafe precisa continuar nele.
+> **A epígrafe é uma citação.** O manual (5.2.8, p. 41) pede a indicação da autoria depois da citação e manda a referência completa para a lista de referências; o exemplo da p. 41 termina em "(Fragoso, 1996, p. 74)". Por isso, a partir da v010, a epígrafe recebe `chave:` e `pagina:` e monta o `#cite` internamente: a obra entra obrigatoriamente na lista de referências. A v011 manteve essa exigência e ajustou o desenho do bloco (autoria na coluna esquerda, texto justificado). O parâmetro `autor:` digitado à mão não é aceito — a compilação para com `error: panicked with: A epigrafe nao aceita mais o parametro autor:...`. A entrada tem de existir no `.bib` — sem ela a compilação para com `error: citation key ... is not present in the bibliography`. No passo 5.1 esse arquivo é substituído, então a entrada da epígrafe precisa continuar nele.
 
 | Item |
 |---|
