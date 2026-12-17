@@ -1,0 +1,33 @@
+Relatorio do teste automatico do guia v003
+Data: 2026-12-17 15:05:59
+Guia: C:\Users\josue.rosario\Documents\typist\test\TESTE-MANUAL-COMPLETO-v003.md
+Grupo: C:\Users\josue.rosario\Documents\typist\grupos\Teste-Automatico
+Template: v013
+Arquivos gravados: 22
+  dados.typ (linha 121, typst)
+  referencias.bib (linha 159, bibtex)
+  01-pre-textuais\_include.typ (linha 234, typst)
+  01-pre-textuais\01-03-errata.typ (linha 279, typst)
+  01-pre-textuais\01-05-dedicatoria.typ (linha 306, typst)
+  01-pre-textuais\01-06-agradecimentos.typ (linha 325, typst)
+  01-pre-textuais\01-07-epigrafe.typ (linha 348, typst)
+  01-pre-textuais\01-08-resumo.typ (linha 434, typst)
+  01-pre-textuais\01-09-abstract.typ (linha 582, typst)
+  01-pre-textuais\01-12-lista-de-abreviaturas-e-siglas.typ (linha 654, typst)
+  01-pre-textuais\01-13-lista-de-simbolos.typ (linha 673, typst)
+  02-textuais\01-introducao\02-01-01-introducao.typ (linha 739, typst)
+  02-textuais\02-desenvolvimento\02-02-01-referencial-teorico.typ (linha 802, typst)
+  02-textuais\02-desenvolvimento\02-02-02-materiais-e-metodos.typ (linha 936, typst)
+  02-textuais\02-desenvolvimento\02-02-03-resultados-e-discussao.typ (linha 1114, typst)
+  02-textuais\03-conclusao\02-03-01-consideracoes-finais.typ (linha 1150, typst)
+  03-pos-textuais\_include.typ (linha 1214, typst)
+  03-pos-textuais\03-01-referencias.typ (linha 1245, typst)
+  03-pos-textuais\03-02-glossario.typ (linha 1289, typst)
+  03-pos-textuais\03-03-apendice.typ (linha 1315, typst)
+  03-pos-textuais\03-04-anexo.typ (linha 1342, typst)
+  03-pos-textuais\03-05-indice.typ (linha 1369, typst)
+Blocos negativos ignorados: 7
+Blocos de outras linguagens ignorados: 4
+PDF: C:\Users\josue.rosario\Documents\typist\grupos\Teste-Automatico\saida\TCC-Teste-Automatico-v001.pdf
+Bytes: 278209
+Historico: 2026-12-17 15:05  TCC-Teste-Automatico-v001.pdf  template v013  typst 0.15.1 (9dfd3a08)
