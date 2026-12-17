@@ -59,6 +59,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-34 | Guia de teste manual v003 e CSV próprio | Baixa | Equipe técnica | Concluída |
 | P-35 | Notas de rodapé múltiplas na mesma página | Média | Professor | Concluída |
 | P-36 | Demais ajustes do guia v003 e itens descritivos | Baixa | Equipe técnica | Concluída |
+| P-37 | Integração do `modelo-software` ao fluxo oficial de criação de grupos | Média | Professor + equipe | Aguardando decisão |
 
 ---
 
@@ -395,6 +396,15 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Responsável:** equipe técnica, com autorização do professor.
 - **Status:** Concluída.
 
+### P-37 — Integração do `modelo-software/` ao fluxo oficial de criação de grupos
+
+- **Por que importa:** em 17/12/2026 foi criada a pasta-modelo `modelo-software/` com a estrutura de TCC de desenvolvimento de software (introdução, justificativa, objetivos, fundamentação teórica, fase de análise e planejamento, fase de execução com quatro sprints, conclusão e anexos A e B). Ela compila sem avisos com a v013 (25 páginas, 344.562 bytes, `template-v013`), mas `administracao/criar-grupo.bat` continua copiando apenas `modelo/`; nenhum grupo oficial nasce com a estrutura de software.
+- **O que falta:** com autorização explícita do professor, fazer o `criar-grupo.bat` permitir escolher entre `modelo/` e `modelo-software/` (ou criar um fluxo equivalente), ajustar o `administracao/verificar-ambiente.bat` para reconhecer as duas pastas-modelo e atualizar o `LEIA-ME.txt` de `modelo-software/` para o fluxo oficial. Validar criando um grupo novo a partir da estrutura de software e compilando-o pelo `gerar-pdf.bat`.
+- **Decisão (17/12/2026):** o professor decidiu que a integração fica para a próxima versão e depende de autorização explícita; nesta data nenhum script foi alterado.
+- **Evidência:** `modelo-software/` no commit `b420083`; validação técnica em área temporária (exit 0, 25 páginas, 344.562 bytes, `template-v013`); `modelo-software/LEIA-ME.txt` registra a pendência.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Aguardando decisão (autorização do professor).
+
 ---
 
 ## 6. Documentação e registro
@@ -429,6 +439,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - Arquivos dos elementos opcionais na pasta-modelo (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações/tabelas/abreviaturas/símbolos, glossário, apêndice, anexo, índice), com o `#include` comentado no `_include.typ` da pasta e ativação de uma linha só (D-18, D-32).
 - Registro de decisões em `docs/DECISOES.md` (D-01 a D-50) e registro de testes em `docs/TESTES.md` (T-01 a T-32).
 - Guia de teste manual v003 (`test/TESTE-MANUAL-COMPLETO-v003.md`) e CSV próprio (`test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`, 143 itens), com a pasta-modelo atualizada para os helpers da v013 e `anais`/`patente` ativos no `.bib` (D-45, D-50, T-32).
+- Pasta-modelo de software em `modelo-software/` (56 arquivos, 25 páginas e 344.562 bytes na v013), com a estrutura de TCC de desenvolvimento de software e anexos A e B; ainda não integrada ao `criar-grupo.bat` (P-37).
 
 ---
 
@@ -451,3 +462,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 16/12/2026 | P-21 concluída com ressalva: o professor decidiu manter o CSL ABNT para dissertação/tese (D-43, T-29); sem publicação de template novo |
 | 16/12/2026 | Inclusão de P-25 (código formatado no texto, inline e em bloco) e conclusão com ressalva: publicada a v012 (D-44, T-30) |
 | 17/12/2026 | Inclusão de P-26 a P-36 a partir das anotações do professor no teste manual v002 e do fechamento da v013: P-26 a P-30 e P-32 concluídas com ressalva (publicada a v013, D-45 e D-50); P-31 concluída (travessão U+2013 mantido, D-46); P-33 pendente para a v014 (D-47); P-34 e P-36 concluídas (guia e CSV v003); P-35 concluída sem alteração de código (D-48); complementos em P-04 e P-06 |
+| 17/12/2026 | Inclusão de P-37 (integração do `modelo-software/` ao fluxo oficial de criação de grupos), pendente de autorização do professor |
