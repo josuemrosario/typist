@@ -1,6 +1,6 @@
 # Pendências do projeto Typist
 
-**Atualizado em:** 16/12/2026
+**Atualizado em:** 17/12/2026
 **Objetivo:** reunir o que ainda falta para o ambiente do TCC ser considerado viável, com o motivo, o que exatamente falta, quem depende de quem e o status atual.
 
 Este documento é uma lista de trabalho, não uma declaração de conformidade. As decisões já tomadas estão em `docs/DECISOES.md`. A hierarquia das fontes continua sendo a de `AGENTS.md`, seção 2.
@@ -48,6 +48,17 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-23 | Template não obriga o uso de `#cite` na epígrafe | Baixa | Equipe técnica | Concluída com ressalva |
 | P-24 | Epígrafe: autoria empurrada para a margem direita e texto não justificado | Média | Equipe técnica | Concluída com ressalva |
 | P-25 | Código formatado no texto (inline e em bloco) com legenda e fonte | Média | Equipe técnica | Concluída com ressalva |
+| P-26 | Tabela da errata com cabeçalho em negrito | Baixa | Equipe técnica | Concluída com ressalva |
+| P-27 | Espaçamento após o título das listas de ilustrações e de tabelas | Baixa | Equipe técnica | Concluída com ressalva |
+| P-28 | Legenda e fonte da tabela alinhadas ao início da tabela | Média | Equipe técnica | Concluída com ressalva |
+| P-29 | Mínimo de 150 palavras do resumo e do abstract | Média | Equipe técnica | Concluída com ressalva |
+| P-30 | Alias `bloco-abstract` e título opcional no resumo e no abstract | Baixa | Equipe técnica | Concluída com ressalva |
+| P-31 | Travessão usado nas listas | Baixa | Professor | Concluída |
+| P-32 | Helpers de apêndice/anexo e anais/patente no modelo | Média | Equipe técnica | Concluída com ressalva |
+| P-33 | Índice automático a partir do texto | Média | Equipe técnica | Pendente |
+| P-34 | Guia de teste manual v003 e CSV próprio | Baixa | Equipe técnica | Concluída |
+| P-35 | Notas de rodapé múltiplas na mesma página | Média | Professor | Concluída |
+| P-36 | Demais ajustes do guia v003 e itens descritivos | Baixa | Equipe técnica | Concluída |
 
 ---
 
@@ -86,8 +97,9 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - **Por que importa:** o manual (5.2.9 e 5.2.10, pp. 41-42) fixa 150 a 500 palavras, parágrafo único e sem recuo; fora disso o trabalho é corrigido.
 - **O que já existe:** `bloco-resumo` no template, usado por `resumo.typ` e `abstract.typ`, com palavras-chave.
 - **O que foi feito (26/11/2026):** conferência do formato no PDF: parágrafo único, sem recuo de primeira linha, fonte 12, espaçamento 1,5 e "Palavras-chave:" em negrito, conforme 5.2.9. A v005 passou a contar as palavras do resumo e do abstract e a interromper a compilação, com mensagem clara, quando o texto passa de 500 palavras (manual, 5.2.9, item h; 5.2.10 manda aplicar as mesmas características). O mínimo de 150 palavras não é verificado automaticamente. A orientação ficou no `modelo/LEIA-ME.txt` (seção 3) e nos comentários de `resumo.typ` e `abstract.typ`.
-- **O que falta:** validar em TCC real; decidir se o mínimo de 150 palavras também deve ser verificado (hoje não é).
+- **O que falta:** validar em TCC real.
 - **Complemento (01/12/2026):** a v006 passou a citar a seção correta na mensagem de limite: 5.2.9, item h, no resumo e 5.2.10 no abstract (D-29).
+- **Complemento (17/12/2026):** a v013 passou a verificar também o **mínimo de 150 palavras** (manual, 5.2.9, item h, pp. 41-42; 5.2.10, p. 42) e criou os helpers `#resumo`/`#abstract` (com título opcional) e o alias `#bloco-abstract` (D-45; ver P-29 e P-30). A pasta-modelo foi atualizada para usá-los. O mínimo e o máximo são agora interrompidos por `panic` com mensagem que informa a contagem e a seção do manual; os casos negativos de 100, 550 e 130 palavras estão no guia v003 (T-32).
 - **Evidência:** teste T-14 (`docs/TESTES.md`): 499 e 500 palavras compilam; 501 falha com a mensagem do limite. Teste T-17: o abstract de 501 palavras cita 5.2.10 e o resumo cita 5.2.9.
 - **Responsável:** equipe técnica.
 - **Status:** Concluída com ressalva.
@@ -116,6 +128,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
   - legislação: plausível, com ressalva.
   Receitas e limitações documentadas em `modelo/LEIA-ME.txt` (seção 5). A entrada de site do `modelo/referencias.bib` foi corrigida para `url`/`urldate`.
 - **O que falta:** validar os helpers em TCC real (ordem alfabética manual).
+- **Complemento (17/12/2026):** a pasta-modelo passou a trazer `#import "../tcc.typ": referencias, anais, patente` no `03-01-referencias.typ`, com chamadas ativas a `#anais` (CID) e `#patente` (SILVA) depois da lista automática, para que os dois tipos apareçam no teste e no TCC (D-50; P-32). O guia v003 compilou com as duas entradas na página 23 do PDF (T-32). A ressalva da ordem alfabética continua: as entradas manuais saem depois da lista automática e não entram na ordenação; validação em TCC real continua pendente.
 - **Responsável:** equipe técnica.
 - **Status:** Concluída com ressalva.
 
@@ -287,6 +300,103 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ---
 
+### P-26 — Tabela da errata com cabeçalho em negrito
+
+- **Por que importa:** anotação do professor em 17/12/2026: "Na tabela da folha de errada os títulos da tabela devem ser em negrito." A errata é o elemento pré-textual opcional da seção 5.2.4 (p. 38) do manual; o cabeçalho é a primeira linha da tabela.
+- **O que foi feito (17/12/2026):** publicada a `tcc-v013.typ` com a regra `show table.cell.where(y: 0): set text(weight: "bold")` dentro do helper `errata()`, restrita à tabela passada ao helper. A pasta-modelo não precisou mudar a chamada. Validado no guia v003 (errata na página 3 do PDF, com o cabeçalho em negrito; T-32).
+- **O que falta:** validar em TCC real e em máquina de aluno.
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003\png\pag-03.png`.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (validação em documento sintético; TCC real e máquina de aluno pendentes).
+
+### P-27 — Espaçamento após o título das listas de ilustrações e de tabelas
+
+- **Por que importa:** anotação do professor em 17/12/2026: o título da lista de símbolos e o da lista de abreviaturas tinham bom espaçamento depois do título, mas a lista de ilustrações e a lista de tabelas não tinham o mesmo espaçamento (manual, 5.2.11 e 5.2.12, pp. 42-43).
+- **O que foi feito (17/12/2026):** a `tcc-v013.typ` acrescentou `v(1.5em)` depois de `titulo-sem-numero` em `lista-de-ilustracoes()` e `lista-de-tabelas()`, igualando o espaço ao usado no sumário e nas outras listas. Validado nas páginas 10 e 11 do PDF do guia v003 (T-32).
+- **O que falta:** validar em TCC real e em máquina de aluno.
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003\png\pag-10.png` e `pag-11.png`.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (validação em documento sintético; TCC real e máquina de aluno pendentes).
+
+### P-28 — Legenda e fonte da tabela alinhadas ao início da tabela
+
+- **Por que importa:** anotação do professor em 17/12/2026: "A Indicação tabela x - descrição da tabela deve estar alinhada com o inicio da tabela" e "A indicação fonte : loren ipson deve estar alinhada com o inicio da tabela". O manual pede legenda acima e fonte abaixo, acompanhando as margens da ilustração/tabela (2.11, p. 8; 2.12, pp. 9-10).
+- **O que foi feito (17/12/2026):** na `tcc-v013.typ`, o helper `tabela()` passou a envolver o corpo em `align(left, corpo)` e mantém o `Fonte:` em `align(left, text(size: 10pt)[...])`, dentro de um bloco de largura 100%; a legenda já era alinhada à esquerda pela regra global de `figure.caption`. Assim, tabela mais estreita que a mancha, legenda e fonte começam na mesma margem esquerda. Validado no PDF do guia v003 (T-32).
+- **O que falta:** validar em TCC real e em máquina de aluno.
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003\png\pag-10.png`, `pag-11.png` e `pag-17.png`.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (validação em documento sintético; TCC real e máquina de aluno pendentes).
+
+### P-29 — Mínimo de 150 palavras do resumo e do abstract
+
+- **Por que importa:** o manual (5.2.9, item h, pp. 41-42; 5.2.10, p. 42) exige de 150 a 500 palavras. Até a v012, o template interrompia apenas o excesso de 500 palavras; um resumo ou abstract curto passava sem aviso. O professor pediu em 17/12/2026 testes com resumo de 100 e de 550 palavras.
+- **O que foi feito (17/12/2026):** na `tcc-v013.typ`, `bloco-resumo()` passou a verificar também `total < minimo` (padrão 150) e a interromper a compilação com `panic`, informando a contagem, a seção do manual e a orientação ("Acrescente texto ao resumo."). Os helpers `#resumo`, `#abstract` e `#bloco-abstract` usam o novo limite; o abstract cita 5.2.10 e o resumo cita 5.2.9, item h. A pasta-modelo foi atualizada para usar os helpers (D-45) e o guia v003 traz os casos negativos (100 e 550 palavras no resumo; 130 no abstract) e os textos positivos de 165 e 156 palavras (T-32).
+- **O que falta:** validar em TCC real e em máquina de aluno. O mínimo de 150 palavras é verificado no Typst (a contagem usa os espaços em branco; a linha `Edite este texto...` da pasta-modelo não deve permanecer no texto entregue).
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003-negativos\neg05\log.txt` a `neg07\log.txt`; `%TEMP%\opencode\guia-v003\out.pdf` (27 páginas).
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (validação em documento sintético; TCC real e máquina de aluno pendentes).
+
+### P-30 — Alias `bloco-abstract` e título opcional no resumo e no abstract
+
+- **Por que importa:** anotações do professor em 17/12/2026: "No abstract é possível colocar um alias chamado bloco #bloco-abstract" e "O argumento chamado [ABSTRACT] [RESUMO] podem ser opcionais uma vez que o texto é padrão".
+- **O que foi feito (17/12/2026):** na `tcc-v013.typ`, o alias `bloco-abstract(texto, rotulo, palavras, limite: 500, minimo: 150)` imprime o título ABSTRACT padrão e usa a seção 5.2.10; `resumo(..., titulo: [RESUMO], ...)` e `abstract(..., titulo: [ABSTRACT], ...)` aceitam o título como parâmetro opcional, com o padrão do manual. `bloco-resumo` continua disponível para quem precisa de outro título. A pasta-modelo usa `#resumo(...)` e `#abstract(...)` sem passar o título. Validado no guia v003 (T-32).
+- **O que falta:** validar em TCC real e em máquina de aluno.
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003\out.pdf` (páginas 8 e 9, resumo e abstract).
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (validação em documento sintético; TCC real e máquina de aluno pendentes).
+
+### P-31 — Travessão usado nas listas
+
+- **Por que importa:** o professor perguntou em 17/12/2026 se o traço usado nas listas (U+2013, `–`) era o mesmo que deveria aparecer, ou se deveria ser um "traço comum".
+- **Decisão (17/12/2026):** o professor decidiu manter o travessão U+2013 (en dash) nas legendas e nas listas — separador de `figure.caption` e das entradas de `lista-de-ilustracoes()` e `lista-de-tabelas()`. Não houve alteração de código na v013. Os títulos de apêndice e anexo escritos nos arquivos da pasta-modelo usam U+2014 (em dash, `—`) e foram mantidos como estavam (D-46). O caractere é escolha tipográfica do projeto; o teste manual confere o manual (T-32 observou o U+2013 nas páginas 10 e 11).
+- **Evidência:** D-46 (`docs/DECISOES.md`); T-32 (`docs/TESTES.md`).
+- **Responsável:** professor decidiu; equipe técnica registrou.
+- **Status:** Concluída (decisão registrada, sem alteração de código).
+
+### P-32 — Helpers de apêndice/anexo e anais/patente no modelo
+
+- **Por que importa:** anotações do professor em 17/12/2026: "Anais e patentes não apareceram no documento"; para apêndice, reclamou que seria necessário duplicar `#pagebreak()` e `#heading(...)` e pediu algo como `#apendice([APÊNDICE A — TÍTULO DO APÊNDICE])`; "A mesma observação do apêndice serve para o anexo". O manual trata os anais em 4.6 (p. 25), a patente em 4.7 (p. 26), o apêndice em 5.4.3 (p. 47) e o anexo em 5.4.4 (p. 48).
+- **O que foi feito (17/12/2026):** a `tcc-v013.typ` criou os helpers `apendice(titulo)` e `anexo(titulo)`, que chamam `pagebreak()` e `heading(level: 1, numbering: none, titulo)` (título centralizado, em maiúsculas/negrito e incluído no sumário). A pasta-modelo passou a usá-los em `03-03-apendice.typ` e `03-04-anexo.typ`. No `03-01-referencias.typ`, o `#import` passou a ser `referencias, anais, patente` e foram acrescentadas chamadas ativas a `#anais` (entrada CID, fictícia) e `#patente` (entrada SILVA, fictícia) depois de `#referencias("referencias.bib")`, para que os dois tipos apareçam no PDF (D-50). O guia v003 usa os helpers nos itens 5.4 e 5.5 e compilou com as duas entradas manuais depois da lista automática (T-32, página 23; apêndice p. 25; anexo p. 26).
+- **O que falta/ressalva:** validar em TCC real; as entradas feitas com `#anais`/`#patente` continuam saindo depois da lista automática e não entram na ordem alfabética (P-06), o que é registrado como pendência conhecida.
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003\png\pag-23.png`, `pag-25.png` e `pag-26.png`.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (validação em documento sintético; TCC real e máquina de aluno pendentes; ordem alfabética das entradas manuais em P-06).
+
+### P-33 — Índice automático a partir do texto
+
+- **Por que importa:** o professor propôs em 17/12/2026 que o índice fosse construído a partir do próprio texto, com marcações como `#indiceInicial('codigoarduino')` na página 7, `#indiceFinal('codigoarduino')` na página 10, `#indice('massatestes')` na página 15, `#entradaIndice('codigoarduino', 'Código de Arduino gerado para o sistema')` e `#entradaIndice('massatestes', 'Descrição da massa de testes')`, gerando entradas como "Código de Arduino gerado para o sistema, 7-10" e "Descrição da massa de testes, 15". Hoje o índice é uma tabela digitada à mão no `03-05-indice.typ`.
+- **Decisão (17/12/2026):** o professor decidiu tratar o índice automático na **v014**, fora da v013 (D-47). O manual cita "índice(s)" em 2.5 (p. 6), na figura 2 (p. 32), e a NBR 6034:2004 complementa; o teste manual já registra que o índice ainda é manual (item 5.6 do guia v003).
+- **O que falta:** definir a marcação no contrato do template e implementar na v014; validar em documento sintético e em TCC real.
+- **Evidência:** D-47 (`docs/DECISOES.md`); anotação do professor em `grupos/Teste-Manual/anotacoes sobre o teste.txt` (linhas 65-84).
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Pendente (adiada para a v014).
+
+### P-34 — Guia de teste manual v003 e CSV próprio
+
+- **Por que importa:** o guia v002 ainda pedia o `referencias.bib` no fim do roteiro, embora várias citações fossem usadas antes; o professor observou que, do jeito anterior, algumas citações não estavam disponíveis no momento do teste e pediu que o `.bib` fosse preenchido antes de qualquer citação. Também pediu testes negativos de tamanho de resumo/abstract e uma forma mais descritiva de apresentar os itens.
+- **O que foi feito (17/12/2026):** criado `test/TESTE-MANUAL-COMPLETO-v003.md` (substitui a v002, que permanece no repositório) e `test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv` (143 itens + cabeçalho, 144 linhas; colunas `Passo;Item;Conferir;Resultado;Observação`; `Resultado` e `Observação` vazios; UTF-8 com BOM). O item **2.1** passou a preencher o `referencias.bib` com as seis entradas antes de qualquer citação e o item **5.1** virou conferência sem segundo bloco; os testes negativos de epígrafe (4), resumo (2) e abstract (1) estão marcados com `// TESTE NEGATIVO` e não são extraídos pelo validador; o Passo 7 ganhou três colunas (`#`, `Item`, `Onde está no manual`). O CSV foi gerado por script a partir das tabelas do guia e conferido contra ele (0 divergências, 0 linhas fora de 5 colunas). O CSV v002 preenchido pelo professor e o guia v002 foram preservados.
+- **Evidência:** T-32 (`docs/TESTES.md`); `test/TESTE-MANUAL-COMPLETO-v003.md`; `test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída (os itens do guia serão preenchidos pelo professor na execução manual; a validação técnica do documento é T-32).
+
+### P-35 — Notas de rodapé múltiplas na mesma página
+
+- **Por que importa:** o professor anotou em 17/12/2026 que, ao adicionar mais de uma nota na mesma página, elas não saíam corretas: o filete deveria subir e a nota adicionada ficar na mesma página. Em 17/12/2026 ele considerou que provavelmente se enganou e que não se trata de defeito do template.
+- **O que foi feito:** nenhuma alteração de código na v013. O item 4.3 do guia v003 passou a ter três notas de tamanhos diferentes (curta, média e longa) no mesmo parágrafo; T-32 confirmou que as três saem na mesma página (p. 17 do PDF), numeradas 3, 4 e 5, em fonte 10, com filete e alinhamento pela segunda linha, e a nota longa quebra em três linhas (D-48).
+- **Evidência:** T-32 (`docs/TESTES.md`); `%TEMP%\opencode\guia-v003\png\pag-17.png` e `zoom-p17-notas.png`; D-48 (`docs/DECISOES.md`).
+- **Responsável:** professor; equipe técnica registrou.
+- **Status:** Concluída (encerrada sem alteração de código; o teste com três notas fica no guia v003).
+
+### P-36 — Demais ajustes do guia v003 e itens descritivos
+
+- **Por que importa:** as anotações do professor de 17/12/2026 pediam, além dos ajustes já tratados, mudanças no roteiro para testar o que não estava sendo testado e tornar os itens mais descritivos: testar a epígrafe com e sem referência; incluir mais níveis de título no 4.3; incluir citações que entram na bibliografia, `apud` e INMETRO por extenso; testar as figuras na lista de ilustrações copiando um SVG de `test/`; reescrever o 5.3 (glossário) para ficar claro o que conferir; e trocar avisos soltos por frases completas em todas as tabelas.
+- **O que foi feito (17/12/2026):** no guia v003: 3.5 com bloco positivo com `moura2024` e os quatro testes negativos; 4.3 com todos os níveis de título (incluindo o segundo ramo), `@souza2019`, `@inmetro2022`, `@lima2021[p. 34]`, `apud`, INMETRO por extenso e as três notas; 4.7 com `Copy-Item` de `test\bancada.svg` e `test\grafico.svg` e conferência das entradas da lista de ilustrações; 5.3 descritivo; 5.4/5.5 com `#apendice`/`#anexo`; 5.6 com a nota da P-33/v014; Passo 7 com 3 colunas; todas as tabelas de itens e o CSV com frases descritivas. Seção 11 do guia atualizada com a validação real de T-32.
+- **Evidência:** T-32 (`docs/TESTES.md`); `test/TESTE-MANUAL-COMPLETO-v003.md`; `test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`.
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída.
+
+---
+
 ## 6. Documentação e registro
 
 ### P-17 — Registro formal de testes
@@ -309,7 +419,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ## 7. O que já está pronto (para não repetir)
 
-- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v012.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo; v010 epígrafe obriga a citação do `.bib`; v011 epígrafe com autoria na coluna do texto e texto justificado; v012 código inline e em bloco com legenda numerada, fonte, realce colorido, 10 pt e quebra entre páginas), todas compilando sem avisos no Typst 0.15.1.
+- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v013.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo; v010 epígrafe obriga a citação do `.bib`; v011 epígrafe com autoria na coluna do texto e texto justificado; v012 código inline e em bloco com legenda numerada, fonte, realce colorido, 10 pt e quebra entre páginas; v013 errata com cabeçalho em negrito, espaçamento das listas, alinhamento de legenda/fonte/tabela, mínimo de 150 palavras com helpers `resumo`/`abstract` e `bloco-abstract`, helpers `apendice`/`anexo`), todas compilando sem avisos no Typst 0.15.1.
 - Menu de versões no `gerar-pdf.bat`: escolha por número, Enter mantendo a versão anterior, padrão na versão de número mais alto, versão registrada em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
 - Criação de grupo por `administracao/criar-grupo.bat`, com o nome da pasta definindo o prefixo dos PDFs.
 - Paginação, margens, entrelinha, fonte e posição do número conferidas por medição no PDF v004 (recuperável no commit `5e746e2`); o PDF v005, gerado pelo template v001 com o mesmo conteúdo, manteve 12 páginas, A4 de 595,2756 × 841,8898 pt e as mesmas fontes.
@@ -317,7 +427,8 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - `grupos/T001-V009` criado a partir da pasta-modelo numerada (D-39) e compilado pelo fluxo novo em 11/12/2026, com `TCC-T001-V009-v001.pdf` (12 páginas) gerado pelo template v009 (D-40, T-26).
 - Acervo de `docs/` com o manual SENAI-SP 2025 e as onze normas (ABNT + IBGE de apresentação tabular).
 - Arquivos dos elementos opcionais na pasta-modelo (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações/tabelas/abreviaturas/símbolos, glossário, apêndice, anexo, índice), com o `#include` comentado no `_include.typ` da pasta e ativação de uma linha só (D-18, D-32).
-- Registro de decisões em `docs/DECISOES.md` (D-01 a D-44) e registro de testes em `docs/TESTES.md` (T-01 a T-30).
+- Registro de decisões em `docs/DECISOES.md` (D-01 a D-50) e registro de testes em `docs/TESTES.md` (T-01 a T-32).
+- Guia de teste manual v003 (`test/TESTE-MANUAL-COMPLETO-v003.md`) e CSV próprio (`test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`, 143 itens), com a pasta-modelo atualizada para os helpers da v013 e `anais`/`patente` ativos no `.bib` (D-45, D-50, T-32).
 
 ---
 
@@ -339,3 +450,4 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 14/12/2026 | P-24 concluída com ressalva: publicada a v011, com a autoria continuando a citação na coluna esquerda do bloco e texto justificado (D-42, T-28); registro corrigido conforme esclarecimento do professor sobre o recorte da figura de 5.2.8 |
 | 16/12/2026 | P-21 concluída com ressalva: o professor decidiu manter o CSL ABNT para dissertação/tese (D-43, T-29); sem publicação de template novo |
 | 16/12/2026 | Inclusão de P-25 (código formatado no texto, inline e em bloco) e conclusão com ressalva: publicada a v012 (D-44, T-30) |
+| 17/12/2026 | Inclusão de P-26 a P-36 a partir das anotações do professor no teste manual v002 e do fechamento da v013: P-26 a P-30 e P-32 concluídas com ressalva (publicada a v013, D-45 e D-50); P-31 concluída (travessão U+2013 mantido, D-46); P-33 pendente para a v014 (D-47); P-34 e P-36 concluídas (guia e CSV v003); P-35 concluída sem alteração de código (D-48); complementos em P-04 e P-06 |

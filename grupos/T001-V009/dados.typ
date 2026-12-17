@@ -1,36 +1,22 @@
-// Dados de identificação do trabalho.
-// O professor e os alunos editam apenas os textos entre aspas.
-// Para mais de um autor, use uma linha por autor, mantendo as aspas e
-// colocando os nomes em ordem alfabética (manual, 5.2.1).
-// Com um autor só, basta um nome entre aspas: autores: ("ANA SILVA").
-// O template aceita as duas formas.
-// Sem subtítulo ou sem coorientador, troque o texto entre aspas por none.
-//
-// Unidades da capital: use o nome institucional indicado pelo manual
-// (CENTRO UNIVERSITÁRIO SENAI SÃO PAULO — UniSENAI — SP / Campus).
-// Demais unidades: use o nome da escola ou faculdade.
-
 #let dados = (
   instituicao: "SERVIÇO NACIONAL DE APRENDIZAGEM INDUSTRIAL — SENAI-SP",
-  unidade: "ESCOLA SENAI PROF. DR. EURYCLIDES DE JESUS ZERBINI",
-  curso: "DESENVOLVIMENTO DE SISTEMAS",
+  unidade: "ESCOLA SENAI CIDADE MODELO",
+  curso: "CURSO TÉCNICO EM MECÂNICA",
   autores: (
-              "ANGELA MARIA DUARTE",
-              "JOSÉ DA SILVA",
-              "ADRIELLY LIMA PRADO",
-              "JOSENILDO CAMARGO CORREA",
+             "ANA BEATRIZ LIMA",
+             "CARLOS EDUARDO SOUZA"
   ),
-  titulo: "SISTEMA DE CONTROLE DE BIBLIOTECA:",
-  subtitulo: "Inteligência em Gerenciamento de Livros",
-  natureza: "Trabalho de Conclusão de Curso apresentado à Escola SENAI Nome da Unidade como requisito para a obtenção do título de Técnico em Nome do Curso.",
-  orientador: "Profa. Doutora Carla Torres de lima",
-  coorientador: "Prof. Doutor Nélio Silva Lima de Prado",
+  titulo: "BANCADA DIDÁTICA DE ENSAIOS DE TRAÇÃO COM AQUISIÇÃO AUTOMÁTICA DE DADOS",
+  subtitulo: "protótipo de baixo custo para o laboratório de mecânica",
+  natureza: "Trabalho de Conclusão de Curso apresentado à Escola SENAI Cidade Modelo como requisito para a obtenção do título de Técnico em Mecânica.",
+  orientador: "Prof. Dr. João Ferreira da Silva",
+  coorientador: "Profa. Ma. Helena Castro Nunes",
   cidade: "SÃO PAULO",
   ano: "2026",
-  data-aprovacao: "11/12/2026",
+  data-aprovacao: "12/12/2026",
   banca: (
-    (nome: "Joao Torres", titulo: "Prof.", instituicao: "Senai Zerbini"),
-    (nome: "Andreia Lima Torres", titulo: "Profa. Doutora", instituicao: "Senai Jundiai"),
-    (nome: "Carlos de Lima prado", titulo: "Prof. Doutor", instituicao: "Senai Sede"),
+    (nome: "João Ferreira da Silva", titulo: "Prof. Dr.", instituicao: "Escola SENAI Cidade Modelo"),
+    (nome: "Helena Castro Nunes", titulo: "Profa. Ma.", instituicao: "Escola SENAI Cidade Modelo"),
+    (nome: "Ricardo Almeida Prado", titulo: "Prof. Esp.", instituicao: "Escola SENAI Cidade Modelo"),
   ),
 )

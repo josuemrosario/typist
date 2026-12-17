@@ -1,0 +1,84 @@
+- Na tabela da folha de errada os títulos da tabela devem ser em negrito.
+- No teste da epigrafe deve ser solicitado para tentar rodar sem a referencia e com a referencia
+- Adicionar um teste com um resumo de 100 palavras
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec condimentum, nulla in bibendum placerat, velit lectus pulvinar lorem, eu tristique augue dui vel justo. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Etiam nec felis non mauris laoreet eleifend. Morbi vel ipsum sit amet erat dictum consequat. Vivamus tortor orci, suscipit at augue a, imperdiet dignissim mi. Maecenas porta augue non lacus vestibulum, sit amet fringilla magna eleifend. Etiam venenatis ullamcorper nulla aliquam maximus. Fusce tortor ligula, eleifend nec ex ut, tincidunt dapibus odio. Vivamus semper consequat porta. Etiam auctor tincidunt odio non imperdiet. Quisque.
+
+
+- Adicionar um teste com um resumo de 550 palavras
+
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla dapibus eros et feugiat feugiat. Mauris vitae pharetra eros. Nam et augue faucibus, pretium lectus a, hendrerit sem. In et orci a nisi eleifend scelerisque. Aliquam in nisi blandit, hendrerit neque eu, imperdiet nunc. Sed quis dolor eu justo imperdiet bibendum. Morbi porttitor neque at faucibus ornare. Sed nec tincidunt ante, non tempus felis. Aenean bibendum ornare egestas. Cras pulvinar vulputate efficitur. Sed mollis dui turpis, nec molestie risus viverra ac. Donec et purus varius, rhoncus lorem a, auctor ex. Maecenas nibh leo, malesuada in malesuada ac, egestas ut tellus. Nullam vel consectetur nisl, ut ultrices velit.
+
+Curabitur dictum erat ut iaculis scelerisque. Integer quis sapien a enim iaculis varius at at sem. Morbi pellentesque est urna. Nullam non lectus dolor. Aliquam nec ex porttitor, rhoncus dolor vitae, volutpat justo. Nullam rutrum molestie nulla, quis semper nulla. Duis id tincidunt neque. Aliquam auctor ut orci at vestibulum.
+
+Praesent sed bibendum urna, nec elementum odio. Pellentesque ultricies finibus mi, ut ultricies turpis vehicula id. Sed ornare mi viverra tortor rutrum, id feugiat elit aliquam. Curabitur in lacus lobortis mauris bibendum semper nec sed augue. Cras ornare, lectus a hendrerit ultrices, felis elit tincidunt nulla, quis mattis diam augue vel diam. Proin interdum neque lacus, non malesuada diam feugiat sit amet. Suspendisse potenti. Aenean ultricies iaculis nisl a dapibus. Quisque magna nisi, tempor id dui non, cursus sollicitudin velit. Nullam vel eros augue. Nulla dictum finibus elementum. In pulvinar augue at nibh pulvinar, dictum dictum turpis lacinia. Integer molestie diam non enim porta, quis maximus augue mollis.
+
+Aenean tempus vestibulum tortor at eleifend. Aliquam fringilla, elit eget dictum accumsan, dolor est laoreet ipsum, vitae consequat tellus dolor a ligula. Fusce non tortor vulputate, gravida ante non, eleifend dolor. Phasellus vehicula lacinia lacus non semper. Vivamus mi dui, tincidunt at turpis eu, mattis porta dui. Curabitur sagittis dictum convallis. Nunc ultrices arcu ac dictum finibus. Sed a iaculis sem. Duis nibh odio, viverra eu ultricies sit amet, pretium nec ipsum. Suspendisse rutrum mollis erat, convallis consectetur magna finibus sed. Nunc non felis id eros dignissim eleifend. Phasellus lacinia tortor sed risus suscipit eleifend. Phasellus at ligula sem. Nullam sit amet nibh rhoncus, feugiat arcu in, ornare nulla. Aenean ac odio laoreet, laoreet elit non, tristique eros. Praesent viverra sagittis lacinia.
+
+Vivamus ex risus, ornare in erat at, vestibulum molestie ex. Fusce non dictum quam, in sagittis lorem. Cras eget egestas neque. Sed imperdiet eleifend mollis. Morbi mollis turpis eget leo imperdiet eleifend. Nulla facilisi. Morbi convallis odio sed odio accumsan dictum. In pellentesque, purus vitae sagittis facilisis, magna odio pulvinar dui, id iaculis ligula dolor et magna. Curabitur finibus condimentum laoreet. Nam nunc lectus, tempus ac malesuada ac, accumsan congue enim. Praesent ut erat condimentum, gravida metus vitae, congue lacus. Praesent convallis lacus massa, vitae rhoncus risus porta eu. Donec a efficitur risus. Donec feugiat neque arcu, id posuere dui pretium nec.
+
+Praesent nec semper nibh, eget pellentesque ligula. Sed lacinia quam non fringilla iaculis. Praesent rhoncus tellus sed lorem pulvinar malesuada. Aliquam erat volutpat. Aliquam id consectetur lectus. Vestibulum porttitor risus felis, quis aliquam sapien vestibulum in. Donec ullamcorper tempor nulla, et venenatis nisl efficitur in. Donec suscipit orci non odio pharetra, laoreet pharetra ligula egestas. Phasellus suscipit enim dolor, ullamcorper suscipit turpis.
+
+
+
+- No abstract é possível colocar um alias chamado bloco #bloco-abstract
+- O argumento chamado [ABSTRACT] [RESUMO] podem ser opcionais uma vez que o texto é padrão
+
+- O traço que é usado nas listas é esse mesmo? Não deveria ser um traço comum ?
+
+- Acrescentar um teste para saber se a ilustração está aparecendo na lista de ilustração. Solicitar para copiar uma das imagens svg que está dentro de test para o grupo de teste e colocar ela no texto.
+
+- A titulo da lista de simbolos e o titulo da lista de abreviaturas estão com bom espacamento após o titulo mas a lista de ilustrações e na lista de tabelas não tem o mesmo espaçamento após o titulo
+
+- A Indicação tabela x - descrição da tabela deve estar alinhada com o inicio da tabela
+- A indicação fonte : loren ipson  deve estar alinhada com o inicio da tabela
+
+- No teste é preciso colocar títulos no texto com mais níveis para testar se o sumário e títulos estão corretamente sendo formatados
+ 
+- No teste 4.3 é preciso incluir as citações na bibliografia. Atualizar o teste
+
+- Quando se adiciona uma única nota ela sai correta mas ao adicionar mais de uma nota na mesma pagina elas não saem corretas. O filete deveria subir e a nota adicionada na mesma página. (adicionar um teste para isso no teste manual)
+
+- Não foi possível testar aput no teste manual. Necessário colocar uma citação com apud
+
+- Anais e patentes não apareceram no documento
+
+- O teste manual deve ser modificado porque quando vamos testar algumas citações elas não estão disponíveis no momento do teste. Como se observa elas vão ser adicionadas só no final do roteiro de teste
+
+- O que texto do que deve ser testado seria interessante começar com um texto e ser mais descritivo
+exemplo: O titulo REFERÊNCIAS deve estar centralizado e sem número
+
+- O item 5.3 ficou confuso e não consigo verificar o que deve ser testado
+
+- Se fossem adicionados dois apêndices seria necessário duplicas as linhas 
+#pagebreak()
+#heading(level: 1, numbering: none)[APÊNDICE A — TÍTULO DO APÊNDICE]
+
+Não existe maneira de iniciar que o que vem a seguir é um apêndice ? com uma única linha. Algo do tipo
+#apendice([APÊNDICE A — TÍTULO DO APÊNDICE])
+
+- A mesma observação do apêndice serve para o anexo
+
+
+
+- O índice poderia ser construído a partir do documento por exemplo poderia ter em qualquer lugar do texto
+
+Na pagina 7 poderia colocar #indiceInicial('codigoarduino')
+
+Na pagina 10 poderia ser colocado #indiceFinal('codigoarduino')
+
+Na pagina 15 #indice('massatestes')
+
+
+No índice poderia ser colocado
+
+#entradaIndice('codigoarduino','Código de Arduino gerado para o sistema')
+#entradaIndice('massatestes','Descrição da massa de testes')
+
+
+
+O que geraria 
+
+Código de Arduino gerado para o sistema, 7-10 
+Descrição da massa de testes, 15

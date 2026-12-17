@@ -104,6 +104,13 @@ seção do manual que trata do elemento. Para usar um deles, abra o
 linha "#include" daquele arquivo. Cada elemento opcional já começa em
 página nova, e os pós-textuais entram sozinhos no sumário.
 
+O apêndice e o anexo usam um helper do template que já quebra a página
+e formata o título (centralizado, sem número e no sumário). Troque
+apenas o texto entre colchetes:
+
+  #apendice([APÊNDICE A — TÍTULO DO APÊNDICE])
+  #anexo([ANEXO A — TÍTULO DO ANEXO])
+
 A ordem em que os arquivos aparecem no PDF é definida pelos "#include"
 dos arquivos "_include.typ" (e, no topo, pelo "main.typ"). Se criar um
 novo arquivo de conteúdo, coloque-o na pasta adequada e acrescente o
@@ -132,8 +139,9 @@ conteúdo. A formatação vem do template, explicada na seção 6.
 Antes de gerar o PDF, confira o resumo e o abstract: o manual exige
 de 150 a 500 palavras, em parágrafo único e sem recuo (seções 5.2.9
 e 5.2.10). O template conta as palavras e interrompe a compilação
-com uma mensagem quando o texto passa de 500. O mínimo de 150 não é
-verificado automaticamente; confira você mesmo.
+com uma mensagem quando o texto tem menos de 150 ou mais de 500
+palavras. Os helpers "#resumo" e "#abstract" já montam o título e as
+palavras-chave; o título padrão é "RESUMO" / "ABSTRACT".
 
 ----------------------------------------------------------------
 4. IMAGENS
@@ -312,8 +320,10 @@ formas de citação estão na seção 5.2.
 
 O gerador automático (CSL ABNT do Typst) não formata anais de
 evento nem patente no padrão do manual. Para esses casos, use os
-helpers do template, chamados depois de #referencias(...). Coloque
-o sobrenome em negrito, como nas referências do .bib:
+helpers do template, chamados depois de #referencias(...) no arquivo
+"03-pos-textuais\03-01-referencias.typ", que já importa "anais" e
+"patente". Coloque o sobrenome em negrito, como nas referências do
+.bib:
 
   #anais(
     [*CID, Rodrigo*],

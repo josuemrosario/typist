@@ -5,14 +5,20 @@
 // completa em referencias.bib.
 // Para ativar, remova o "//" do #include correspondente em _include.typ.
 //
-// O título é um heading sem numeração para aparecer no sumário, como o
-// manual pede para os elementos pós-textuais; a formatação vem do
-// template.
+// O helper #anexo centraliza o título sem número e o inclui no
+// sumário, como o manual pede para os elementos pós-textuais.
 //
 // Para mais de um anexo, duplique este arquivo (anexo-b.typ, ...) e
 // acrescente um #include por anexo em _include.typ.
 
-#pagebreak()
-#heading(level: 1, numbering: none)[ANEXO A — TÍTULO DO ANEXO]
+#anexo([ANEXO A — TÍTULO DO ANEXO])
+
+Fabricante: Fabricante Modelo Indústria e Comércio.
+
+Modelo: célula de carga tipo S, capacidade de 500 kgf.
+
+Sensibilidade: 2,0 mV/V.
+
+Fonte: Fabricante Modelo Indústria e Comércio (2026).
 
 Edite este texto a partir do arquivo #box[03-pos-textuais\\03-04-anexo.typ]

@@ -58,6 +58,8 @@
 | T-28 | 14/12/2026 | Epígrafe com autoria na coluna do texto e texto justificado na v011 (P-24, D-42) | Aprovado com ressalva |
 | T-29 | 16/12/2026 | Referência manual de tese junto com o CSL ABNT: duplicata ao citar por `@chave` (P-21, D-43) | Aprovado com ressalva |
 | T-30 | 16/12/2026 | Código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas na v012 (P-25, D-44) | Aprovado com ressalva |
+| T-31 | 17/12/2026 | Análise do teste manual v002 e das anotações do professor (P-26 a P-36, D-45 a D-50) | Aprovado com ressalva |
+| T-32 | 17/12/2026 | Validação técnica da v013, da pasta-modelo e do guia v003 (incluindo 7 testes negativos) | Aprovado com ressalva |
 
 ---
 
@@ -510,9 +512,40 @@
 
 ---
 
+### T-31 - Análise do teste manual v002 e das anotações do professor (P-26 a P-36, D-45 a D-50)
+
+- **Data:** 17/12/2026.
+- **Objetivo:** consolidar o resultado do teste manual v002 executado pelo professor no grupo `grupos/Teste-Manual`, transformar as anotações em pendências e decisões e identificar o que precisava mudar na pasta-modelo e no guia.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); grupo `grupos/Teste-Manual` compilado pelo `gerar-pdf.bat` com o template v012 (`template-usado.txt` = `v012`), 29 PDFs de `TCC-Teste-Manual-v001.pdf` a `v029.pdf` em `saida/`, `saida/historico.txt` com 29 linhas.
+- **Entradas:** `test/TESTE-MANUAL-COMPLETO-v002.md`; `test/RESULTADO-TESTE-MANUAL-COMPLETO-v002.csv` (119 itens, preenchido pelo professor); `grupos/Teste-Manual/anotacoes sobre o teste.txt` (84 linhas, 22 itens iniciados com "- "); `grupos/Teste-Manual/saida/`; `grupos/Teste-Manual/template-usado.txt`.
+- **Comando:** leitura e contagem dos arquivos com script Python (CSV lido com `csv.reader` e delimitador `;`; anotações conferidas linha a linha). Não houve compilação nova nesta análise.
+- **Resultado esperado:** obter o panorama dos itens conferidos (C/D/NA/não testados), transformar cada anotação em pendência ou decisão registrada e preservar as evidências.
+- **Resultado observado:** o CSV v002 tem 119 itens, com 111 preenchidos: 89 marcados `C`, 1 `D` (item 3.6, "Entre 150 e 500 palavras (conte)", observação "Não está sendo validado menos do que 150 palavras"), 2 `NA` (item 4.3, "apud" e sigla por extenso na 1ª menção), 19 `Não testado` (todos os 19 itens do Passo 7) e 8 em branco; uma observação preenchida. As anotações (84 linhas) pedem: negrito no cabeçalho da errata; epígrafe testada com e sem referência; resumo de 100 e de 550 palavras; alias `bloco-abstract` e argumento de título opcional; definição do travessão das listas; figura copiada de `test/` para conferir a lista de ilustrações; espaçamento das listas de ilustrações/tabelas; alinhamento da legenda e da fonte da tabela; mais níveis de título no 4.3; citações que entram na bibliografia; notas múltiplas na mesma página; `apud`; anais e patente; `referencias.bib` preenchido antes das citações; itens descritivos; 5.3 mais claro; helpers `#apendice`/`#anexo`; índice automático. Isso foi consolidado em P-26 a P-36 (`docs/PENDENCIAS.md`) e D-45 a D-50 (`docs/DECISOES.md`), levando à publicação da v013 e ao guia v003.
+- **Evidência:** `test/RESULTADO-TESTE-MANUAL-COMPLETO-v002.csv`; `grupos/Teste-Manual/anotacoes sobre o teste.txt`; `grupos/Teste-Manual/saida/TCC-Teste-Manual-v001.pdf` a `v029.pdf`; `grupos/Teste-Manual/saida/historico.txt`; `grupos/Teste-Manual/template-usado.txt`. Registros em `docs/PENDENCIAS.md` e `docs/DECISOES.md`.
+- **Limitações:** é a análise do teste manual do professor, não uma nova validação de conformidade; o Passo 7 ficou não testado no teste v002; o CSV v002 foi preservado como evidência; a execução do guia v003 pelo professor continua pendente.
+- **Status:** Aprovado com ressalva.
+
+---
+
+### T-32 - Validação técnica da v013, da pasta-modelo e do guia v003 (incluindo 7 testes negativos)
+
+- **Data:** 17/12/2026.
+- **Objetivo:** validar tecnicamente a `tcc-v013.typ`, a pasta-modelo atualizada e os artefatos do guia v003 (extração dos blocos de código, compilação, metadados, fontes, páginas e conteúdo de errata/listas/sumário/notas/referências/glossário/apêndice/anexo/índice, sete testes negativos, CSV gerado etc.).
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); cópias de `modelo/` em `%TEMP%\opencode\guia-v003\` (extração do guia + compilação) e em `%TEMP%\opencode\guia-v003-negativos\neg01\` a `neg07\` (um caso negativo por pasta); modelo compilado em `%TEMP%\opencode\teste-v013\modelo-v013.pdf`.
+- **Entradas:** `ferramentas/template/tcc-v013.typ`; `test/TESTE-MANUAL-COMPLETO-v003.md`; `test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`; `modelo/` com os arquivos alterados (resumo, abstract, referências, apêndice, anexo, LEIA-ME); `test/bancada.svg` e `test/grafico.svg` (copiados para `imagens/` na cópia temporária); `modelo/referencias.bib` preenchido pelo item 2.1 do guia.
+- **Comando:** `python %TEMP%\opencode\valida-guia-v003.py` (extração dos blocos `typst`/`bibtex` não marcados como `// TESTE NEGATIVO`, cópia de `tcc-v013.typ` como `tcc.typ`, cópia dos SVG e compilação com `ferramentas\typst.exe compile <main.typ> <out.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v013`); `python %TEMP%\opencode\testa-negativos-v003.py` (sete cópias da pasta e substituição do arquivo indicado de cada bloco negativo, repetindo o comando de compilação); `python %TEMP%\opencode\csv-v003.py` e `confere-v003.py` (geração e conferência do CSV).
+- **Resultado esperado:** 22 arquivos escritos na extração (22 destinos únicos), 7 blocos negativos e 4 blocos ignorados de propósito, nenhum bloco órfão; compilação exit 0 sem avisos, 27 páginas, metadado `template-v013`; conteúdo esperado em errata, listas, sumário, notas, referências, glossário, apêndice, anexo e índice; os 7 casos negativos com exit 1, sem PDF e com mensagem clara; CSV com 143 itens + cabeçalho e 0 divergências; modelo compilando com a v013.
+- **Resultado observado:** extração com 22 arquivos (22 destinos únicos; `referencias.bib` uma vez, item 2.1), 7 blocos negativos ignorados (`// TESTE NEGATIVO`) e 4 blocos ignorados de propósito (3 comandos PowerShell — linhas 75, 1177 e 1230 — e 1 bloco sem linguagem — linha 95), 0 órfãos. Compilação: exit 0, log vazio, 27 páginas, 278.209 bytes, metadados `/Keywords` = `template-v013, typist`, `/Creator` = `Typst 0.15.1`, `/Title` = `BANCADA DIDÁTICA DE ENSAIOS DE TRAÇÃO COM AQUISIÇÃO AUTOMÁTICA DE DADOS`; fontes embutidas: Arial (normal, negrito, itálico e negrito-itálico), DejaVuSansMono e NewCMMath-Book. Extração de texto (páginas do PDF, contagem sequencial): ERRATA p. 3; LISTA DE ILUSTRAÇÕES p. 10 (Quadro 1 – … 17, Figura 1 – … 17, Figura 2 – … 20); LISTA DE TABELAS p. 11 (Tabela 1 – … 18); SUMÁRIO p. 14 (níveis até `2.1.1.1.1` e `2.2.1.1.1`, `2.4 Notas de rodapé` e pós-textuais); notas 3, 4 e 5 na p. 17; REFERÊNCIAS p. 23 (incluindo as entradas manuais CID e SILVA depois da lista automática); GLOSSÁRIO p. 24; APÊNDICE A p. 25; ANEXO A p. 26; ÍNDICE p. 27. Conferência visual das páginas 3 (errata com cabeçalho em negrito), 10, 14, 17 (com zoom das notas: as três na mesma página, fonte 10, filete e alinhamento pela segunda linha; a nota longa em três linhas), 23, 24, 25 e 27. Sete testes negativos: todos exit 1 e sem PDF — neg01 `error: panicked with: A epigrafe nao aceita mais o parametro autor:. ...`; neg02 `... A epigrafe exige o parametro chave:, ...`; neg03 `... A epigrafe exige o parametro pagina:, ...`; neg04 ``error: citation key `naoexiste2026` is not present in the bibliography``; neg05 `... O texto tem 100 palavras e o manual (5.2.9, item h) exige pelo menos 150. Acrescente texto ao resumo.`; neg06 `... O texto tem 550 palavras e o manual (5.2.9, item h) limita o resumo a 500. Reduza o texto.`; neg07 `... O texto tem 130 palavras e o manual (5.2.10) exige pelo menos 150. Acrescente texto ao resumo.`. Modelo compilado com a v013: 12 páginas, 138.053 bytes, `template-v013`. CSV v003: 143 itens + cabeçalho (144 linhas), 5 colunas em todas as linhas, 0 divergências contra o guia, `Resultado` e `Observação` vazios.
+- **Evidência:** `%TEMP%\opencode\guia-v003\out.pdf`, `log.txt` (vazio), `png\pag-03.png`, `pag-10.png`, `pag-11.png`, `pag-14.png`, `pag-15.png`, `pag-16.png`, `pag-17.png`, `zoom-p17-notas.png` e `pag-23.png` a `pag-27.png`; `%TEMP%\opencode\guia-v003-negativos\neg01\log.txt` a `neg07\log.txt`; `%TEMP%\opencode\teste-v013\modelo-v013.pdf`; `test/TESTE-MANUAL-COMPLETO-v003.md`; `test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`. Áreas temporárias, fora do repositório; sem SHA-256 fixo porque o PDF do Typst não é reproduzível byte a byte.
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; conteúdo sintético, não é TCC real; o teste não cobre medições de margem/fonte/entrelinha (Passo 7), comparação com as figuras do manual, execução do guia pelo professor (CSV preenchido) nem máquina de aluno; o índice do guia é digitado à mão (o índice automático está adiado para a v014, P-33); as entradas manuais `#anais`/`#patente` saem depois da lista automática (P-06); o CSV v003 foi gerado por script e tem campos com `;` entre aspas (o guia alerta para não digitar `;` nas células).
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
+- Execução manual do guia v003 pelo professor (CSV v003), validação em TCC real e teste do índice automático quando a v014 for publicada (P-33).
 
 ## 6. Histórico deste documento
 
@@ -535,3 +568,4 @@
 | 14/12/2026 | Inclusão de T-28 (epígrafe com autoria na coluna do texto e texto justificado na v011, P-24/D-42) | Sessão de trabalho autorizada pelo professor |
 | 16/12/2026 | Inclusão de T-29 (referência manual de tese junto com o CSL ABNT: duplicata ao citar por `@chave`, P-21/D-43) | Sessão de trabalho autorizada pelo professor |
 | 16/12/2026 | Inclusão de T-30 (código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas na v012, P-25/D-44) | Sessão de trabalho autorizada pelo professor |
+| 17/12/2026 | Inclusão de T-31 (análise do teste manual v002 e das anotações do professor, P-26 a P-36/D-45 a D-50) e T-32 (validação técnica da v013, da pasta-modelo e do guia v003, incluindo 7 testes negativos) | Sessão de trabalho autorizada pelo professor |

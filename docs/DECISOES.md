@@ -1,7 +1,7 @@
 # Registro de decisões — Projeto Typist
 
 **Criado em:** 12/11/2026
-**Atualizado em:** 16/12/2026
+**Atualizado em:** 17/12/2026
 **Criado por:** autorização do professor, registrada na conversa de 12/11/2026
 **Objetivo:** registrar, de forma verificável, as decisões já tomadas sobre o ambiente Typst do TCC, com a base normativa, a evidência disponível e o status de cada uma.
 
@@ -70,6 +70,12 @@
 | D-42 | 14/12/2026 | Publicação do template v011: epígrafe com autoria na coluna do texto e texto justificado | Vigente com ressalva |
 | D-43 | 16/12/2026 | Referências de dissertação/tese continuam pelo CSL ABNT (opção a da P-21) | Vigente com ressalva |
 | D-44 | 16/12/2026 | Publicação do template v012: código inline e em bloco com legenda numerada, fonte, realce colorido, 10 pt e quebra entre páginas | Vigente com ressalva |
+| D-45 | 17/12/2026 | Publicação do template v013: errata em negrito, espaçamento das listas, alinhamento de tabela/legenda/fonte, mínimo de 150 palavras, título opcional e alias `bloco-abstract`, helpers `apendice`/`anexo` | Vigente com ressalva |
+| D-46 | 17/12/2026 | Travessão U+2013 mantido nas legendas e listas | Vigente |
+| D-47 | 17/12/2026 | Índice automático adiado para a v014 | Vigente |
+| D-48 | 17/12/2026 | P-35 encerrada sem defeito; teste com três notas na mesma página no guia v003 | Vigente |
+| D-49 | 17/12/2026 | Guia de teste manual v003 e CSV próprio (`-v003`) | Vigente |
+| D-50 | 17/12/2026 | Pasta-modelo atualizada para os helpers da v013 e para anais/patente ativos | Vigente |
 
 ---
 
@@ -543,6 +549,77 @@
 
 ---
 
+### D-45 — Publicação do template v013: errata em negrito, listas, alinhamento de tabela, mínimo de palavras, helpers de resumo/abstract e de apêndice/anexo
+
+- **Data:** 17/12/2026.
+- **Decisão:** publicar `ferramentas/template/tcc-v013.typ`, sem editar a v012, para incorporar as anotações do professor no teste manual v002 e a revisão de 17/12/2026:
+  - `errata()`: a primeira linha da tabela (cabeçalho) sai em negrito, com `show table.cell.where(y: 0): set text(weight: "bold")` restrito ao escopo do helper (P-26);
+  - `lista-de-ilustracoes()` e `lista-de-tabelas()`: `v(1.5em)` após o título, igualando o espaço das outras listas (P-27);
+  - `tabela()`: o corpo sai em `align(left, corpo)` e o `Fonte:` em `align(left, ...)` dentro de bloco de largura 100%, de modo que legenda (já alinhada à esquerda pela regra global de `figure.caption`), tabela e fonte comecem na mesma margem esquerda (P-28);
+  - `bloco-resumo()`: passa a verificar também `minimo` (150) e interrompe com `panic` quando o texto tem menos que o mínimo, citando a seção do manual; `resumo()` e `abstract()` recebem `titulo:` opcional com padrão `[RESUMO]` e `[ABSTRACT]`; o alias `bloco-abstract()` usa título ABSTRACT e a seção 5.2.10 (P-29 e P-30);
+  - `apendice(titulo)` e `anexo(titulo)`: helpers que executam `pagebreak()` e `heading(level: 1, numbering: none, titulo)` (P-32).
+- **Motivo:** anotações do professor no teste manual v002 (17/12/2026) e decisão dele na revisão de 17/12/2026 (P-26 a P-32).
+- **Base normativa:** Manual SENAI-SP 2025 — 5.2.9, item h (pp. 41-42) e 5.2.10 (p. 42) para os limites de 150 a 500 palavras do resumo e do abstract; 2.11 (p. 8) e 2.12 (pp. 9-10) para legenda e fonte de ilustrações e tabelas; 5.2.4 (p. 38) para a errata; 5.2.11 e 5.2.12 (pp. 42-43) para as listas; 5.4.3 (p. 47) e 5.4.4 (p. 48) para apêndice e anexo. O negrito do cabeçalho da errata e o espaçamento das listas vêm das anotações do professor e dos exemplos do manual, não de um texto normativo literal.
+- **Evidência:** T-32 (`docs/TESTES.md`): guia v003 compilado com a v013 em `%TEMP%\opencode\guia-v003\out.pdf` (exit 0, log vazio, 27 páginas, 278.209 bytes, metadado `template-v013`, fontes Arial, DejaVuSansMono e NewCMMath-Book); 22 arquivos extraídos do guia, 7 testes negativos com exit 1 e sem PDF; errata na p. 3 com cabeçalho em negrito, listas nas pp. 10-11, notas na p. 17; modelo compilado em `%TEMP%\opencode\teste-v013\modelo-v013.pdf` (12 páginas, 138.053 bytes, `template-v013`). Áreas temporárias, fora do repositório; sem SHA-256 fixo porque o PDF do Typst não é reproduzível byte a byte.
+- **Limitações e ressalvas:** validação em documento sintético; TCC real e máquina de aluno continuam pendentes (P-10). O índice automático (P-33) e a decisão do travessão (D-46) ficaram fora da v013. As três notas de rodapé são apenas teste de regressão (D-48).
+- **Status:** Vigente com ressalva.
+
+### D-46 — Travessão U+2013 mantido nas legendas e listas
+
+- **Data:** 17/12/2026.
+- **Decisão:** manter o travessão U+2013 (`–`, en dash) como separador das legendas e das entradas das listas de ilustrações e de tabelas — já usado em `figure.caption(separator: [ – ])` e em `lista-de-ilustracoes()`/`lista-de-tabelas()`. Nenhuma alteração de código foi feita na v013. Os títulos de apêndice e anexo escritos nos arquivos da pasta-modelo usam U+2014 (`—`, em dash) e foram mantidos como estavam. Anotação do professor: "O traço que é usado nas listas é esse mesmo? Não deveria ser um traço comum?".
+- **Motivo:** decisão do professor em 17/12/2026, após a pergunta registrada nas anotações do teste manual v002.
+- **Base normativa:** escolha tipográfica do projeto; o manual não prescreve o código do travessão (a conferência do exemplos do manual permanece no teste manual).
+- **Evidência:** T-32 (`docs/TESTES.md`) observou o U+2013 nas entradas das listas (pp. 10-11 do PDF do guia v003); código nos helpers da v013.
+- **Status:** Vigente.
+
+### D-47 — Índice automático adiado para a v014
+
+- **Data:** 17/12/2026.
+- **Decisão:** não implementar o índice automático na v013; o professor decidiu tratá-lo na v014 (P-33). A ideia registrada nas anotações é marcar o texto com comandos como `#indiceInicial('codigoarduino')`, `#indiceFinal('codigoarduino')`, `#indice('massatestes')` e `#entradaIndice('codigoarduino', 'Código de Arduino gerado para o sistema')`, gerando entradas com título e intervalo/lista de páginas. Até a v014, o índice continua sendo a tabela digitada à mão em `modelo/03-pos-textuais/03-05-indice.typ`.
+- **Motivo:** decisão do professor em 17/12/2026, registrada nas anotações do teste manual v002 (linhas 65-84).
+- **Base normativa:** Manual SENAI-SP 2025, 2.5 (p. 6) e figura 2 (p. 32), que preveem o índice como elemento pós-textual opcional; NBR 6034:2004 para índice.
+- **Evidência:** anotações em `grupos/Teste-Manual/anotacoes sobre o teste.txt` (linhas 65-84); item 5.6 do guia v003 registra que o índice ainda é manual e aponta a v014.
+- **Status:** Vigente (P-33 pendente).
+
+### D-48 — P-35 encerrada sem defeito; teste com três notas na mesma página
+
+- **Data:** 17/12/2026.
+- **Decisão:** não alterar o template por causa da anotação sobre notas de rodapé múltiplas na mesma página. O professor considerou em 17/12/2026 que provavelmente se enganou e que o comportamento não é defeito. O item 4.3 do guia v003 passou a ter três notas de tamanhos diferentes no mesmo parágrafo (curta, média e longa), para servir de teste de regressão (P-35).
+- **Motivo:** anotação do professor no teste manual v002 ("Quando se adiciona uma única nota ela sai correta mas ao adicionar mais de uma nota na mesma pagina elas não saem corretas. O filete deveria subir e a nota adicionada na mesma página.") e esclarecimento posterior em 17/12/2026.
+- **Base normativa:** Manual SENAI-SP 2025, 2.7 (pp. 6-7) — notas de rodapé em fonte 10, espaço simples, filete e numeração sequencial.
+- **Evidência:** T-32 (`docs/TESTES.md`): no PDF do guia v003, as notas 3, 4 e 5 saem na mesma página (p. 17), em fonte 10, com filete e alinhamento pela segunda linha; a nota longa quebra em três linhas; `%TEMP%\opencode\guia-v003\png\pag-17.png` e `zoom-p17-notas.png`.
+- **Status:** Vigente (P-35 concluída sem alteração de código).
+
+### D-49 — Guia de teste manual v003 e CSV próprio
+
+- **Data:** 17/12/2026.
+- **Decisão:** publicar `test/TESTE-MANUAL-COMPLETO-v003.md` e `test/RESULTADO-TESTE-MANUAL-COMPLETO-v003.csv`, preservando `TESTE-MANUAL-COMPLETO-v002.md` e o `RESULTADO-TESTE-MANUAL-COMPLETO-v002.csv` preenchido pelo professor. A v003:
+  - preenche o `referencias.bib` no item 2.1, antes de qualquer citação (seis entradas), e transforma o 5.1 em conferência sem segundo bloco;
+  - marca os blocos negativos com `// TESTE NEGATIVO` (4 de epígrafe, 2 de resumo, 1 de abstract), com os textos dos testes de 100/550 palavras do resumo e 130 do abstract;
+  - amplia o 4.3 (todos os níveis, `@souza2019`, `@inmetro2022`, `@lima2021[p. 34]`, `apud`, INMETRO por extenso, três notas), copia as imagens no 4.7 com `Copy-Item` e confere as figuras na lista de ilustrações, reescreve o 5.3 e usa `#apendice`/`#anexo` no 5.4/5.5;
+  - atualiza o Passo 6 para a v013, o Passo 7 para três colunas e os itens de todas as tabelas para frases descritivas; o CSV tem 143 itens (144 linhas com o cabeçalho), colunas `Passo;Item;Conferir;Resultado;Observação`, UTF-8 com BOM, com `Resultado` e `Observação` vazios.
+- **Motivo:** anotações do professor no teste manual v002 (referências antes das citações, testes negativos, itens descritivos, 5.3 mais claro) e necessidade de acompanhar a v013.
+- **Base normativa:** o guia segue o Manual SENAI-SP 2025; cada item cita a seção/página quando aplicável.
+- **Evidência:** T-32 (`docs/TESTES.md`): 22 arquivos escritos na extração (22 destinos únicos), 7 blocos negativos e 4 blocos ignorados de propósito, 0 órfãos; CSV com 143 itens conferidos contra o guia (0 divergências, 0 linhas fora de 5 colunas); 27 páginas, 278.209 bytes, `template-v013`.
+- **Status:** Vigente.
+
+### D-50 — Pasta-modelo atualizada para os helpers da v013 e para anais/patente ativos
+
+- **Data:** 17/12/2026.
+- **Decisão:** atualizar a pasta-modelo `modelo/` para usar os recursos da v013:
+  - `01-pre-textuais/01-08-resumo.typ` e `01-09-abstract.typ` passam a usar `#resumo(...)` e `#abstract(...)` com textos de exemplo expandidos (165 e 156 palavras; com a linha de orientação D-34, o Typst conta 174 e 165) e comentários sobre os limites de 150 a 500 palavras;
+  - `03-pos-textuais/03-01-referencias.typ` passa a importar `referencias, anais, patente` e traz chamadas ativas a `#anais` (CID) e `#patente` (SILVA), depois de `#referencias("referencias.bib")`, para os dois tipos aparecerem no PDF;
+  - `03-pos-textuais/03-03-apendice.typ` e `03-04-anexo.typ` passam a usar `#apendice(...)` e `#anexo(...)`;
+  - `modelo/LEIA-ME.txt` documenta os helpers, os limites e o import.
+- **Motivo:** alinhar a pasta-modelo à v013 (P-26 a P-32) e atender à anotação "Anais e patentes não apareceram no documento", sem deixar os grupos novos expostos a chamadas manuais com `#pagebreak()`/`#heading`.
+- **Base normativa:** Manual SENAI-SP 2025, 4.6 (p. 25) e 4.7 (p. 26) para anais e patente; 5.2.9 (pp. 41-42) e 5.2.10 (p. 42) para resumo e abstract; 5.4.3 (p. 47) e 5.4.4 (p. 48) para apêndice e anexo.
+- **Evidência:** `modelo/` compilado com a v013 em `%TEMP%\opencode\teste-v013\modelo-v013.pdf` (12 páginas, 138.053 bytes, `template-v013`); a extração do guia v003 (T-32) grava as versões dos arquivos de modelo e compila sem avisos; as entradas CID e SILVA saem na p. 23 do PDF do guia.
+- **Limitações e ressalvas:** a ordem alfabética das entradas manuais (`#anais`/`#patente`) continua pendente de validação em TCC real (P-06); os grupos já criados continuam na versão que escolheram (não são migrados automaticamente).
+- **Status:** Vigente.
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -563,7 +640,7 @@
 Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 
 - Acervo de `docs/` completo: manual SENAI-SP 2025 e as onze normas (ABNT + IBGE de apresentação tabular). A formatação de tabelas (2.12) deve ser conferida contra a norma IBGE recém-incluída.
-- O template não tem funções próprias para os elementos opcionais: errata, glossário e as listas de ilustrações e de tabelas ainda têm ressalvas de formatação (D-18 e P-20).
+- O índice automático a partir do texto está adiado para a v014 (P-33, D-47); até lá o índice é digitado à mão. A validação em TCC real e em máquina de aluno continua pendente (P-10), assim como a ordem alfabética das entradas manuais de anais/patente (P-06).
 - O template não foi comparado visualmente com todas as figuras do manual (figuras 2 e 4 ainda pendentes; figuras 1, 3, 5 e 6 comparadas em D-23).
 - O ambiente só foi testado nesta máquina.
 
@@ -596,3 +673,4 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 14/12/2026 | Inclusão de D-42 (publicação da v011: epígrafe com a autoria continuando a citação na coluna do texto e texto justificado; esclarecimento do professor sobre o recorte da figura de 5.2.8) e T-28; P-24 reescrita e concluída com ressalva | Sessão de trabalho autorizada pelo professor |
 | 16/12/2026 | Inclusão de D-43 (referências de dissertação/tese continuam pelo CSL ABNT, opção a da P-21) e T-29; P-21 concluída com ressalva | Sessão de trabalho autorizada pelo professor |
 | 16/12/2026 | Inclusão de D-44 (publicação da v012: código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas) e T-30; P-25 acrescentada e concluída com ressalva; atualização de AGENTS.md, `modelo/LEIA-ME.txt` e registros | Sessão de trabalho autorizada pelo professor |
+| 17/12/2026 | Inclusão de D-45 (publicação da v013: errata em negrito, espaçamento das listas, alinhamento de legenda/fonte/tabela, mínimo de 150 palavras, título opcional e `bloco-abstract`, helpers `apendice`/`anexo`), D-46 (travessão U+2013 mantido), D-47 (índice automático adiado para a v014), D-48 (P-35 encerrada sem defeito), D-49 (guia e CSV v003) e D-50 (pasta-modelo atualizada); inclusão de P-26 a P-36 e T-31/T-32; atualização de PENDENCIAS.md, TESTES.md e AGENTS.md | Sessão de trabalho autorizada pelo professor |
