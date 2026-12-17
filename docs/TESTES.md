@@ -56,6 +56,8 @@
 | T-26 | 11/12/2026 | Grupo de referência `T001-V009` criado a partir da pasta-modelo numerada e compilado na v009 (D-40) | Aprovado com ressalva |
 | T-27 | 14/12/2026 | Epígrafe exige citação do `referencias.bib` na v010 (P-23, D-41) | Aprovado com ressalva |
 | T-28 | 14/12/2026 | Epígrafe com autoria na coluna do texto e texto justificado na v011 (P-24, D-42) | Aprovado com ressalva |
+| T-29 | 16/12/2026 | Referência manual de tese junto com o CSL ABNT: duplicata ao citar por `@chave` (P-21, D-43) | Aprovado com ressalva |
+| T-30 | 16/12/2026 | Código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas na v012 (P-25, D-44) | Aprovado com ressalva |
 
 ---
 
@@ -478,6 +480,36 @@
 
 ---
 
+### T-29 - Referência manual de tese junto com o CSL ABNT: duplicata ao citar por `@chave` (P-21, D-43)
+
+- **Data:** 16/12/2026.
+- **Objetivo:** verificar se o helper manual `referencia-manual()` mantém as citações ABNT e como se comporta a lista de referências quando a mesma dissertação é citada no texto: comprovar a duplicata ao citar por `@chave` e a entrada única quando a citação é digitada à mão e só o helper imprime a referência.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); cópias de `modelo/` em `%TEMP%\opencode\p21-dup\` (citação por `@coelho2009` e `referencia-manual()`) e `%TEMP%\opencode\p21-dup-var\` (citação digitada no texto como "Segundo Coelho (2009)" e `referencia-manual()`, sem `@chave`), ambas com `tcc-v011.typ` como `tcc.typ`.
+- **Entradas:** `ferramentas/template/tcc-v011.typ`; `referencias.bib` com `@book{exemplo2025}`, `@misc{exemplo2026}` e `@mastersthesis{coelho2009}` (`author`, `title`, `year`, `type`, `school`, `address`, `publisher`); `02-textuais/01-introducao/02-01-01-introducao.typ` citando `@exemplo2025` e a tese; `03-pos-textuais/03-01-referencias.typ` chamando `#referencias("referencias.bib")` e, em seguida, `#referencia-manual[...]` com a referência de COELHO no formato do manual (4.4, p. 23).
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <saida.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v011`; imagens com `--format png` (render de 1191 × 1684 px).
+- **Resultado esperado:** nas duas pastas, as citações de outras obras continuam automáticas e a referência sai na lista; na pasta com `@coelho2009`, a tese aparece duas vezes (CSL e manual); na pasta com citação digitada à mão, aparece só a manual; nas duas, a entrada manual fica depois da lista automática.
+- **Resultado observado:** as duas compilações retornaram código 0, sem avisos. Em `p21-dup` (12 páginas, 137.396 bytes), a página 6 imprime "Segundo (Coelho, 2009)" e "Segundo (Sobrenome, 2025)"; a página 11 (REFERÊNCIAS) traz COELHO no formato do CSL (sem o ano após o título, `)—Porto Alegre: ...` e local/instituição invertidos), depois SOBRENOME e, em terceiro, a COELHO manual no formato do manual — **duplicata** e fora da ordem alfabética. Em `p21-dup-var` (12 páginas, 132.331 bytes), a página 6 imprime "Segundo Coelho (2009)" digitado no texto e a página 11 traz SOBRENOME e a COELHO manual uma única vez; a entrada `@mastersthesis{coelho2009}` permaneceu no `.bib` sem ser citada por `@chave` e não foi listada, confirmando que o gerador só lista obra citada. O helper manual não alterou as citações das demais obras.
+- **Evidência:** `%TEMP%\opencode\p21-dup\out.pdf`, `log.txt`, `png\pag-7.png` e `png\pag-12.png`; `%TEMP%\opencode\p21-dup-var\out.pdf`, `log.txt`, `png\pag-7.png` e `png\pag-12.png`; área temporária, fora do repositório. Sem SHA-256 fixo: o PDF não é reproduzível byte a byte.
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; conteúdo sintético (uma dissertação formatada à mão); o teste demonstra a duplicata e o custo da opção manual, mas não altera a divergência de formatação do CSL em relação ao exemplo 4.4 do manual (aceita em D-43); validação em TCC real e em máquina de aluno (P-10) pendentes.
+- **Status:** Aprovado com ressalva.
+
+---
+
+### T-30 - Código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas na v012 (P-25, D-44)
+
+- **Data:** 16/12/2026.
+- **Objetivo:** verificar na v012 o código inline entre crases e o bloco pelo helper `#codigo(...)`: legenda numerada e fonte obrigatórias, realce colorido, fonte monoespaçada embutida em 10 pt, alinhamento à esquerda, quebra entre páginas sem perda de linhas, citação `@cod-...`, casos negativos de legenda/fonte ausentes e ausência de regressão na pasta-modelo sem código.
+- **Ambiente:** Windows 11; typst 0.15.1 (9dfd3a08); cópia de `modelo/` em `%TEMP%\opencode\codigo-v012\` com `ferramentas/template/tcc-v012.typ` como `tcc.typ`; negativos em `%TEMP%\opencode\codigo-neg-legenda\` e `codigo-neg-fonte\`; regressão em `%TEMP%\opencode\codigo-modelo-reg\` (v012) e `codigo-modelo-v011\` (v011); borda em `%TEMP%\opencode\codigo-borda\`.
+- **Entradas:** `ferramentas/template/tcc-v012.typ`; `codigo-v012\02-textuais\01-introducao\02-01-01-introducao.typ` com código inline (incluindo `total % 2 & 0xFF`), três blocos `#codigo(...)` — Python curto com `rotulo: "cod-media"`, C++ longo com caracteres especiais (`#include`, `#define`, `<`, `>`, `%`, `&`, acentos e comentários) com `rotulo: "cod-sensor"`, JavaScript com crase interna no template literal e `rotulo: "cod-simples"` — e citações `@cod-media`, `@cod-sensor`, `@cod-simples`; em `codigo-neg-legenda\` e `codigo-neg-fonte\`, chamada sem `legenda:` ou sem `fonte:`; em `codigo-borda\`, seis parágrafos `#lorem(45)` antes de uma listagem curta para testar legenda perto do fim da página.
+- **Comando:** `ferramentas\typst.exe compile <main.typ> <out.pdf> --root <pasta> --font-path ferramentas\fontes --ignore-system-fonts --input versao-template=v012`; imagens com `--format png` (1191 × 1684 px) na mesma pasta.
+- **Resultado esperado:** `codigo-v012` com exit 0 e sem avisos; inline em monoespaçada 10 pt na linha do texto; cada bloco com legenda `Código N – ...` no topo, fonte `Fonte: ...` em 10 pt após a última linha, realce colorido e alinhamento à esquerda; o bloco longo continua na página seguinte com todas as linhas (sem sobrepor a fonte); `@cod-...` imprime `Código N`; o PDF contém `template-v012` e as fontes Arial e DejaVuSansMono embutidas; os negativos saem com código 1 e mensagem clara; a pasta-modelo sem código mantém 12 páginas e o mesmo tamanho da v011; na borda, a legenda não fica órfã no pé da página.
+- **Resultado observado:** `codigo-v012`: exit 0, 13 páginas, 161.064 bytes; `png\pag-7.png` (página impressa 6) traz o código inline em monoespaçada, `Código 1 – Função de média em Python` com a fonte logo abaixo, a referência "O Código 1 mostra..." e o início do `Código 2 – Leitura de sensor e envio pela serial` com as primeiras linhas C++ (incluindo `#include <Arduino.h>`, `#define PINO_SENSOR A0`, `#define LIMITE 512`, `%` e `&`) até a linha `// Linha 1`; `png\pag-8.png` (página impressa 7) continua o mesmo bloco na linha `// Linha 2` até `// Linha 30`, sem repetir a legenda, seguido de `Fonte: Adaptado de Souza (2025).`, da referência "Depois do bloco longo, o Código 2 foi citado e o Código 3 também.", do `Código 3 – Exemplo simples em JavaScript` com a crase interna e de sua fonte. As fontes no PDF aparecem como `Arial-BoldItalicMT`, `ArialMT`, `Arial-BoldMT` e `DejaVuSansMono` (todas com prefixo de subconjunto), e o texto do PDF contém `template-v012`, `DejaVu` e `Arial`. `codigo-neg-legenda` e `codigo-neg-fonte`: exit 1, sem PDF, com `panicked with: O codigo exige o parametro legenda:` e `panicked with: O codigo exige o parametro fonte:`, respectivamente. `codigo-modelo-reg` (v012) e `codigo-modelo-v011` (v011): ambas exit 0, 12 páginas e 134.546 bytes. `codigo-borda`: exit 0, 13 páginas, 136.698 bytes; a listagem curta saiu inteira na página impressa 7 (legenda, código e fonte juntos), com a página 6 apenas com os parágrafos de preenchimento.
+- **Evidência:** `%TEMP%\opencode\codigo-v012\out.pdf`, `log.txt` e `png\pag-7.png` a `pag-13.png`; `codigo-neg-legenda\log.txt`, `codigo-neg-fonte\log.txt`; `codigo-modelo-reg\out.pdf` e `log.txt`; `codigo-modelo-v011\out.pdf` e `log.txt`; `codigo-borda\out.pdf`, `log.txt` e `png\pag-7.png`/`pag-8.png`; área temporária, fora do repositório. Sem SHA-256 fixo: o PDF do Typst não é reproduzível byte a byte.
+- **Limitações:** compilação direta pelo `typst.exe`, não pelo `gerar-pdf.bat`; conteúdo sintético, não é TCC real; o Manual SENAI-SP 2025 não tem seção específica para código (D-44 registra a decisão e a ressalva); o rótulo usa `rotulo: "..."` e não `<cod-...>` após a chamada; a legenda não se repete nas páginas de continuação; o código inline não foi testado com realce de sintaxe; o helper exige acrescentar `codigo` à linha `#import` do arquivo de conteúdo; validação em máquina de aluno (P-10) pendente.
+- **Status:** Aprovado com ressalva.
+
+---
+
 ## 5. Testes que faltam (não são testes aprovados)
 
 - Compilação em máquina de aluno (P-10) e em rede/UNC (P-11).
@@ -501,3 +533,5 @@
 | 11/12/2026 | Inclusão de T-26 (grupo de referência `T001-V009` a partir da pasta-modelo numerada, na v009, D-40); anotação em T-02, T-20 e T-23 sobre a remoção dos grupos citados em 11/12/2026 | Sessão de trabalho autorizada pelo professor |
 | 14/12/2026 | Inclusão de T-27 (epígrafe exige `chave:`/`pagina:` e monta o `#cite` na v010, P-23/D-41) | Sessão de trabalho autorizada pelo professor |
 | 14/12/2026 | Inclusão de T-28 (epígrafe com autoria na coluna do texto e texto justificado na v011, P-24/D-42) | Sessão de trabalho autorizada pelo professor |
+| 16/12/2026 | Inclusão de T-29 (referência manual de tese junto com o CSL ABNT: duplicata ao citar por `@chave`, P-21/D-43) | Sessão de trabalho autorizada pelo professor |
+| 16/12/2026 | Inclusão de T-30 (código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas na v012, P-25/D-44) | Sessão de trabalho autorizada pelo professor |

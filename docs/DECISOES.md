@@ -1,7 +1,7 @@
 # Registro de decisões — Projeto Typist
 
 **Criado em:** 12/11/2026
-**Atualizado em:** 14/12/2026
+**Atualizado em:** 16/12/2026
 **Criado por:** autorização do professor, registrada na conversa de 12/11/2026
 **Objetivo:** registrar, de forma verificável, as decisões já tomadas sobre o ambiente Typst do TCC, com a base normativa, a evidência disponível e o status de cada uma.
 
@@ -68,6 +68,8 @@
 | D-40 | 11/12/2026 | `grupos/T001-V009` como grupo de teste de referência; remoção dos grupos antigos | Vigente |
 | D-41 | 14/12/2026 | Publicação do template v010: epígrafe exige citação do `referencias.bib` | Vigente com ressalva |
 | D-42 | 14/12/2026 | Publicação do template v011: epígrafe com autoria na coluna do texto e texto justificado | Vigente com ressalva |
+| D-43 | 16/12/2026 | Referências de dissertação/tese continuam pelo CSL ABNT (opção a da P-21) | Vigente com ressalva |
+| D-44 | 16/12/2026 | Publicação do template v012: código inline e em bloco com legenda numerada, fonte, realce colorido, 10 pt e quebra entre páginas | Vigente com ressalva |
 
 ---
 
@@ -511,6 +513,36 @@
 
 ---
 
+### D-43 — Referências de dissertação/tese continuam pelo CSL ABNT (opção a da P-21)
+
+- **Data:** 16/12/2026
+- **Decisão:** manter o estilo CSL `associacao-brasileira-de-normas-tecnicas` em `#referencias()` para **todos** os tipos de referência, inclusive dissertação e tese — opção (a) da P-21. Não será criado CSL próprio do projeto (opção b) nem orientado o uso de `referencia-manual()` para dissertação/tese (opção c). Nenhuma versão nova do template é publicada: a `tcc-v011.typ` permanece a vigente, e o `.bib` continua sendo a única fonte das referências e das citações. O contorno já registrado em P-21 (preencher `type` e `publisher` na entrada do `.bib`) continua recomendado, porque resolve parte do texto da referência, mas não altera o estilo.
+- **Motivo:** o professor decidiu em 16/12/2026 preservar o estilo ABNT em vez de usar o helper manual, após saber que a opção (c) não elimina o problema por si só: se a obra for citada por `@chave`, o CSL a lista automaticamente e a referência manual gera duplicata; para não duplicar, a citação daquela obra também teria de ser digitada à mão, perdendo o vínculo automático entre citação e referência. Com a opção (a), citação e referência de cada obra saem de uma única fonte (a entrada do `.bib`), sem duplicata, em ordem alfabética e com verificação de chave pelo Typst.
+- **Base normativa:** Manual SENAI-SP 2025, seção 4 (pp. 21-30), em especial o exemplo 4.4 (p. 23) para trabalhos acadêmicos (dissertação/tese), e 5.4.1 (p. 47); NBR 6023:2025. Este registro mantém a divergência do CSL em relação ao exemplo 4.4 como **ressalva conhecida e aceita** pela decisão, sem declarar conformidade.
+- **Divergências que permanecem na saída do CSL para tese/dissertação (aceitas):** falta o ano imediatamente após o título; o travessão entre o tipo e o local sai sem os espaços (`)—Porto Alegre` em vez de `) – Faculdade...`); a ordem local/instituição fica invertida em relação ao exemplo do manual. Evidência na entrada COELHO do teste T-29 (página 11 de `%TEMP%\opencode\p21-dup\png\pag-12.png`), comparada ao exemplo 4.4 (p. 23) do manual.
+- **Efeito nos helpers manuais:** `anais()`, `patente()` e `referencia-manual()` continuam existindo (D-25) para os casos em que o gerador não formata o tipo; a decisão apenas não os usa para dissertação/tese. Para obra que use um desses helpers, a citação no texto continua sendo digitada manualmente e a entrada não deve ser citada por `@chave`, sob pena de duplicata.
+- **Evidência:** T-29 (`docs/TESTES.md`): sonda com tese citada por `@coelho2009` e também impressa com `referencia-manual()` gerou duas entradas na lista (a do CSL e a manual) em 12 páginas; sonda com a citação digitada à mão e sem `@chave`, mantendo só `referencia-manual()`, gerou uma única entrada, mas sem vínculo automático. T-09 (`docs/TESTES.md`) registra a divergência de tese no CSL. Evidência em `%TEMP%\opencode\p21-dup\` e `p21-dup-var\`, área temporária, fora do repositório.
+- **Status:** Vigente com ressalva (divergência de formatação de tese/dissertação em relação ao exemplo 4.4 do manual, aceita pelo professor; citações e demais tipos sem alteração).
+
+---
+
+### D-44 — Publicação do template v012: código inline e em bloco com legenda numerada, fonte, realce colorido, 10 pt e quebra entre páginas
+
+- **Data:** 16/12/2026
+- **Decisão:** publicar `ferramentas/template/tcc-v012.typ`, sem editar a v011, para atender ao pedido do professor de 16/12/2026 sobre código formatado no meio do texto. O template passa a oferecer:
+  - **código inline** entre crases (`` `...` ``), na mesma linha do parágrafo, em fonte monoespaçada embutida do Typst (`DejaVu Sans Mono`) e 10 pt;
+  - **bloco de código** pelo helper `#codigo(corpo, legenda: none, fonte: none, rotulo: none)`, com legenda numerada acima (`Código 1 – ...`) e fonte abaixo (`Fonte: ...`), ambas obrigatórias (a ausência de qualquer uma aborta a compilação com mensagem clara); o bloco é montado em `block(breakable: true)` com largura da mancha, alinhado à esquerda, sem recuo, em espaço simples e com permissão para continuar na página seguinte, sem repetir a legenda e com a fonte ao final; o `rotulo:` opcional recebe uma string (por exemplo `"cod-sensor"`) e permite citar o código no texto com `@cod-sensor`, imprimindo "Código N";
+  - **realce de sintaxe colorido** do próprio Typst (linguagem informada depois das três crases, como `python`, `cpp` ou `javascript`);
+  - **numeração independente** de códigos por `figure(kind: "codigo", supplement: [Código], numbering: "1", outlined: false)`, usada apenas para legenda, contagem e referência; a regra `show figure.where(kind: "codigo")` renderiza só a legenda, e o corpo fica fora do `figure` porque o `figure` nativo não quebra entre páginas e centraliza o corpo. O código não entra na lista de ilustrações (`outlined: false`).
+  - O helper e as regras de formatação ficam no template, conforme D-02; o arquivo de conteúdo só recebe o texto e a chamada `#codigo(...)`. O uso foi documentado em `modelo/LEIA-ME.txt` (seção 4).
+- **Motivo:** o professor definiu em 16/12/2026 os requisitos: (1) suportar inline e bloco; (2) legenda numerada e fonte obrigatórias; (3) realce colorido; (4) manter fonte monoespaçada embutida do Typst (sem arquivo novo); (5) tamanho 10 pt; (6) permitir que o bloco parta entre duas páginas.
+- **Base normativa:** o Manual SENAI-SP 2025 não tem seção específica para código. Os parâmetros foram adotados por analogia com o manual: 10 pt nas exceções do texto (2.1, p. 3); legenda acima e fonte abaixo em 10 pt no padrão de ilustrações (2.11, pp. 8-9); numeração independente e referência no texto no padrão de ilustrações (2.11) e NBR 14724:2024; o código em si não é ilustração e não entra na lista de ilustrações. A decisão de usar monoespaçada embutida (DejaVu Sans Mono) em vez de Arial e de usar realce colorido é decisão do professor, registrada aqui como exceção deliberada, não como conformidade comprovada com o manual.
+- **Evidência:** T-30 (`docs/TESTES.md`): compilação da v012 em `%TEMP%\opencode\codigo-v012\` (exit 0, 13 páginas, 161.064 bytes, fontes Arial e DejaVuSansMono embutidas, metadado `template-v012`, blocos com legenda e fonte, bloco longo quebrado entre as páginas 7 e 8, referências `@cod-...` e realce colorido); testes negativos em `codigo-neg-legenda\` e `codigo-neg-fonte\` (exit 1 com panic); regressão da pasta-modelo sem código em `codigo-modelo-reg\` e `codigo-modelo-v011\` (ambas 12 páginas, 134.546 bytes); teste de listagem curta em `%TEMP%\opencode\codigo-borda\` (exit 0, 13 páginas, 136.698 bytes; legenda e código movidos juntos para a página seguinte, sem legenda órfã). Áreas temporárias, fora do repositório; sem SHA-256 fixo porque o PDF do Typst não é reproduzível byte a byte.
+- **Limitações e ressalvas:** o manual não tem seção de código, então a formatação adotada é decisão do projeto sujeita a confirmação institucional; a validação em TCC real e em máquina de aluno (P-10) continua pendente; o helper exige acrescentar `codigo` à linha `#import` do arquivo de conteúdo; o rótulo usa o parâmetro `rotulo: "..."` (sem `<...>` depois da chamada, porque o helper retorna um `block` quebrável e não um `figure` referenciável); o código inline entre crases não informa linguagem e, por isso, sai sem realce de sintaxe; a legenda não é repetida nas páginas de continuação.
+- **Status:** Vigente com ressalva (manual sem seção específica para código; validação em TCC real e máquina de aluno pendentes; parâmetros definidos pelo professor em 16/12/2026).
+
+---
+
 ## 4. Divergências e interpretações registradas
 
 | # | Origem | Divergência | Interpretação adotada | Status |
@@ -562,3 +594,5 @@ Não são decisões: são assuntos abertos, detalhados em `docs/PENDENCIAS.md`.
 | 11/12/2026 | Inclusão de D-40 (`grupos/T001-V009` como grupo de referência, remoção dos grupos antigos e placeholders em `modelo/dados.typ`); complemento em D-39 sobre a remoção do `Teste-Manual`; atualização de AGENTS.md, PENDENCIAS.md e TESTES.md | Sessão de trabalho autorizada pelo professor |
 | 14/12/2026 | Inclusão de D-41 (publicação da v010: epígrafe exige `chave:`/`pagina:` e monta o `#cite`; `autor:` recusado) e T-27; complemento em D-36; atualização de `modelo/`, guia de teste, backup e registros | Sessão de trabalho autorizada pelo professor |
 | 14/12/2026 | Inclusão de D-42 (publicação da v011: epígrafe com a autoria continuando a citação na coluna do texto e texto justificado; esclarecimento do professor sobre o recorte da figura de 5.2.8) e T-28; P-24 reescrita e concluída com ressalva | Sessão de trabalho autorizada pelo professor |
+| 16/12/2026 | Inclusão de D-43 (referências de dissertação/tese continuam pelo CSL ABNT, opção a da P-21) e T-29; P-21 concluída com ressalva | Sessão de trabalho autorizada pelo professor |
+| 16/12/2026 | Inclusão de D-44 (publicação da v012: código inline e em bloco com legenda, fonte, realce colorido, 10 pt e quebra entre páginas) e T-30; P-25 acrescentada e concluída com ressalva; atualização de AGENTS.md, `modelo/LEIA-ME.txt` e registros | Sessão de trabalho autorizada pelo professor |

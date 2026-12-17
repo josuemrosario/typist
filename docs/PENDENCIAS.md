@@ -1,6 +1,6 @@
 # Pendências do projeto Typist
 
-**Atualizado em:** 14/12/2026
+**Atualizado em:** 16/12/2026
 **Objetivo:** reunir o que ainda falta para o ambiente do TCC ser considerado viável, com o motivo, o que exatamente falta, quem depende de quem e o status atual.
 
 Este documento é uma lista de trabalho, não uma declaração de conformidade. As decisões já tomadas estão em `docs/DECISOES.md`. A hierarquia das fontes continua sendo a de `AGENTS.md`, seção 2.
@@ -43,10 +43,11 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | P-18 | Licença das fontes por escrito | Média | Professor | Concluída |
 | P-19 | Segunda versão real do template e troca de versão em grupo real | Média | Equipe técnica | Concluída |
 | P-20 | Funções do template para os elementos opcionais | Média | Equipe técnica | Concluída com ressalva |
-| P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Pendente |
+| P-21 | Referência de dissertação/tese diverge do manual no CSL ABNT | Média | Professor + equipe | Concluída com ressalva |
 | P-22 | Rótulo de figura não é referenciável no template | Média | Equipe técnica | Concluída com ressalva |
 | P-23 | Template não obriga o uso de `#cite` na epígrafe | Baixa | Equipe técnica | Concluída com ressalva |
 | P-24 | Epígrafe: autoria empurrada para a margem direita e texto não justificado | Média | Equipe técnica | Concluída com ressalva |
+| P-25 | Código formatado no texto (inline e em bloco) com legenda e fonte | Média | Equipe técnica | Concluída com ressalva |
 
 ---
 
@@ -231,12 +232,14 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ### P-21 — Referência de dissertação/tese diverge do manual no CSL ABNT
 
-- **Por que importa:** o template usa o estilo CSL `associacao-brasileira-de-normas-tecnicas` para gerar as referências do `.bib`. Para dissertação e tese, a saída não reproduz o formato do manual: falta o ano após o título, o travessão entre o tipo e o local sai sem os espaços (")—Bauru") e a ordem local/instituição está invertida.
-- **Exemplo observado (01/12/2026, grupo `Grupo-Teste-Completo`):** o CSL gera `LIMA, Mariana Alves. Aquisição automática de dados em ensaios de tração. Dissertação (Mestrado em Engenharia Mecânica)—Bauru: Universidade Estadual Paulista, 2021.` O manual (4.6) mostra `COELHO, Ana Cláudia. Fatores determinantes ...: uma análise multifatorial. 2009. Dissertação (Mestrado em Ciências Médicas) – Faculdade de Medicina, Universidade Federal do Rio Grande do Sul, Porto Alegre, 2009.`
+- **Por que importa:** o template usa o estilo CSL `associacao-brasileira-de-normas-tecnicas` para gerar as referências do `.bib`. Para dissertação e tese, a saída não reproduz o formato do exemplo 4.4 do manual (p. 23): falta o ano após o título, o travessão entre o tipo e o local sai sem os espaços (")—Bauru") e a ordem local/instituição está invertida.
+- **Exemplo observado (01/12/2026, grupo `Grupo-Teste-Completo`):** o CSL gera `LIMA, Mariana Alves. Aquisição automática de dados em ensaios de tração. Dissertação (Mestrado em Engenharia Mecânica)—Bauru: Universidade Estadual Paulista, 2021.` O manual (4.4, p. 23) mostra `COELHO, Ana Cláudia. Fatores determinantes ...: uma análise multifatorial. 2009. Dissertação (Mestrado em Ciências Médicas) – Faculdade de Medicina, Universidade Federal do Rio Grande do Sul, Porto Alegre, 2009.`
 - **Contorno usado no teste:** a entrada do `.bib` passou a usar `type` (Dissertação (Mestrado em ...)) e `publisher` (a universidade); o ano, o travessão e a ordem continuam como o CSL produz.
-- **O que falta:** decidir entre (a) aceitar a saída do CSL como suficiente, (b) criar um CSL próprio do projeto ou (c) orientar o aluno a montar dissertação/tese com o helper manual, como já se faz com anais e patente (D-25). A decisão depende de comparação com os demais tipos de referência do manual (4.1 a 4.10).
-- **Responsável:** professor decide; equipe técnica implementa.
-- **Status:** Pendente.
+- **Opções consideradas:** (a) manter a saída do CSL ABNT; (b) criar um CSL próprio do projeto; (c) orientar o aluno a montar dissertação/tese com o helper manual, como já se faz com anais e patente (D-25). Um teste em 16/12/2026 mostrou que a opção (c) não elimina o problema por si só: se a obra for citada por `@chave`, o CSL também a lista e a referência manual gera **duplicata**; para não duplicar, a citação daquela obra também teria de ser digitada à mão, perdendo o vínculo automático (T-29).
+- **Decisão do professor (16/12/2026):** manter o estilo CSL ABNT (opção a), registrada em D-43 (`docs/DECISOES.md`). Nenhuma versão nova do template é publicada: a v011 continua vigente, a citação e a referência de cada obra continuam saindo da mesma entrada do `.bib` (sem duplicata nem digitação manual) e a divergência de formatação de dissertação/tese em relação ao exemplo 4.4 do manual fica como ressalva conhecida e aceita.
+- **Evidência:** D-43 (`docs/DECISOES.md`), T-29 (`docs/TESTES.md`) e T-09 (`docs/TESTES.md`); sondas em `%TEMP%\opencode\p21-dup\` e `p21-dup-var\` (área temporária, fora do repositório).
+- **Responsável:** professor decidiu; equipe técnica registrou.
+- **Status:** Concluída com ressalva (divergência de formatação de dissertação/tese em relação ao exemplo 4.4 do manual, aceita pelo professor).
 
 ### P-22 — Rótulo de figura não é referenciável no template
 
@@ -272,6 +275,18 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ---
 
+### P-25 — Código formatado no texto (inline e em bloco) com legenda e fonte
+
+- **Por que importa:** o professor pediu em 16/12/2026 que o TCC aceite trechos de código no meio do texto, com apresentação própria e legível, sem os alunos terem de escrever formatação no arquivo de conteúdo (D-02).
+- **Requisitos definidos pelo professor (16/12/2026):** suportar código inline e em bloco; legenda numerada e fonte obrigatórias; realce de sintaxe colorido; manter a fonte monoespaçada embutida do Typst (sem arquivo novo); 10 pt; permitir que o bloco possa partir entre duas páginas.
+- **O que foi feito (16/12/2026):** publicada a `ferramentas/template/tcc-v012.typ` (D-44), sem editar a v011. Código inline sai entre crases; bloco usa o helper `#codigo(corpo, legenda: none, fonte: none, rotulo: none)`, com legenda numerada obrigatória (`Código N – ...`) e fonte obrigatória (`Fonte: ...`) em 10 pt, corpo em `block(breakable: true)` alinhado à esquerda, espaço simples, realce colorido e quebra entre páginas (a legenda não se repete na continuação; a fonte fica após a última linha). O rótulo opcional usa `rotulo: "cod-..."` e permite `@cod-...` com saída "Código N"; o código não entra na lista de ilustrações (`outlined: false`). A formatação fica no template; o uso foi documentado em `modelo/LEIA-ME.txt` (seção 4).
+- **Evidência:** T-30 (`docs/TESTES.md`), em `%TEMP%\opencode\codigo-v012\` (compilação com exit 0, 13 páginas, 161.064 bytes, fontes Arial e DejaVuSansMono embutidas, metadado `template-v012`, referências `@cod-...` corretas, bloco longo quebrado entre as páginas 7 e 8); negativos `codigo-neg-legenda\` e `codigo-neg-fonte\` (exit 1 com panic); regressão `codigo-modelo-reg\` × `codigo-modelo-v011\` (ambas 12 páginas, 134.546 bytes); borda `codigo-borda\` (exit 0, 13 páginas, 136.698 bytes, legenda e código juntos na página 7). Áreas temporárias, fora do repositório.
+- **O que falta/ressalva:** o manual não tem seção específica para código; a adoção da monoespaçada DejaVu Sans Mono e do realce colorido é decisão registrada em D-44 e precisa ser confirmada na revisão institucional; validação em TCC real e em máquina de aluno (P-10) pendentes; o bloco quebrado entre páginas não repete a legenda na continuação (a legenda aparece só no início).
+- **Responsável:** equipe técnica, com autorização do professor.
+- **Status:** Concluída com ressalva (manual sem seção específica para código; validação em TCC real e máquina de aluno pendentes).
+
+---
+
 ## 6. Documentação e registro
 
 ### P-17 — Registro formal de testes
@@ -294,7 +309,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 
 ## 7. O que já está pronto (para não repetir)
 
-- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v011.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo; v010 epígrafe obriga a citação do `.bib`; v011 epígrafe com autoria na coluna do texto e texto justificado), todas compilando sem avisos no Typst 0.15.1.
+- Template versionado em `ferramentas/template/tcc-v001.typ` a `tcc-v012.typ` (v001 inicial; v002 correções de P-01 e P-03; v003 helpers `anais`, `patente` e `referencia-manual` para P-06; v004 helpers dos elementos opcionais; v005 sumário, contagem de palavras, recuo, citação e nota; v006 fonte de figuras/tabelas na margem; v007 listas em ordem e folha de aprovação adaptável; v008 linha de assinatura em toda a largura; v009 figura referenciável por rótulo; v010 epígrafe obriga a citação do `.bib`; v011 epígrafe com autoria na coluna do texto e texto justificado; v012 código inline e em bloco com legenda numerada, fonte, realce colorido, 10 pt e quebra entre páginas), todas compilando sem avisos no Typst 0.15.1.
 - Menu de versões no `gerar-pdf.bat`: escolha por número, Enter mantendo a versão anterior, padrão na versão de número mais alto, versão registrada em `template-usado.txt`, `saida/historico.txt` e nos metadados do PDF.
 - Criação de grupo por `administracao/criar-grupo.bat`, com o nome da pasta definindo o prefixo dos PDFs.
 - Paginação, margens, entrelinha, fonte e posição do número conferidas por medição no PDF v004 (recuperável no commit `5e746e2`); o PDF v005, gerado pelo template v001 com o mesmo conteúdo, manteve 12 páginas, A4 de 595,2756 × 841,8898 pt e as mesmas fontes.
@@ -302,7 +317,7 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 - `grupos/T001-V009` criado a partir da pasta-modelo numerada (D-39) e compilado pelo fluxo novo em 11/12/2026, com `TCC-T001-V009-v001.pdf` (12 páginas) gerado pelo template v009 (D-40, T-26).
 - Acervo de `docs/` com o manual SENAI-SP 2025 e as onze normas (ABNT + IBGE de apresentação tabular).
 - Arquivos dos elementos opcionais na pasta-modelo (errata, dedicatória, agradecimentos, epígrafe, listas de ilustrações/tabelas/abreviaturas/símbolos, glossário, apêndice, anexo, índice), com o `#include` comentado no `_include.typ` da pasta e ativação de uma linha só (D-18, D-32).
-- Registro de decisões em `docs/DECISOES.md` (D-01 a D-42) e registro de testes em `docs/TESTES.md` (T-01 a T-28).
+- Registro de decisões em `docs/DECISOES.md` (D-01 a D-44) e registro de testes em `docs/TESTES.md` (T-01 a T-30).
 
 ---
 
@@ -322,3 +337,5 @@ Este documento é uma lista de trabalho, não uma declaração de conformidade. 
 | 11/12/2026 | P-10, P-14 e P-15 atualizadas e seção 7 revisada após a adoção de `grupos/T001-V009` e a remoção dos grupos antigos (D-40, T-26) |
 | 14/12/2026 | P-23 concluída com ressalva: publicada a v010, em que a epígrafe exige `chave:`/`pagina:` e monta o `#cite` (D-41, T-27); P-24 atualizada para a candidata v011 |
 | 14/12/2026 | P-24 concluída com ressalva: publicada a v011, com a autoria continuando a citação na coluna esquerda do bloco e texto justificado (D-42, T-28); registro corrigido conforme esclarecimento do professor sobre o recorte da figura de 5.2.8 |
+| 16/12/2026 | P-21 concluída com ressalva: o professor decidiu manter o CSL ABNT para dissertação/tese (D-43, T-29); sem publicação de template novo |
+| 16/12/2026 | Inclusão de P-25 (código formatado no texto, inline e em bloco) e conclusão com ressalva: publicada a v012 (D-44, T-30) |

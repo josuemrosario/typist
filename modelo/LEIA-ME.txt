@@ -188,6 +188,37 @@ Na tabela, não use traços verticais nas laterais esquerda e direita
 (manual, 2.12.1). O quadro, ao contrário, é fechado e pode ter todas
 as bordas.
 
+Código no texto: trechos curtos podem ficar na mesma linha do
+parágrafo, entre crases, como `digitalWrite(pino, HIGH);`. Blocos de
+código usam #codigo, com legenda e fonte obrigatórias e numeração
+própria (Código 1, Código 2...), no mesmo padrão visual das
+ilustrações (legenda acima e fonte abaixo, em fonte 10):
+
+  #import "../../tcc.typ": citacao-longa, figura, tabela, nota, codigo
+
+  #codigo(
+    legenda: [Leitura do sensor],
+    fonte: [Elaborado pelo autor, 2026.],
+    rotulo: "cod-sensor",        // opcional
+  )[
+    ```python
+    def media(valores):
+        return sum(valores) / len(valores)
+    ```
+  ]
+
+A linguagem depois das três crases (python, cpp, javascript...)
+ativa o realce colorido. O template usa fonte monoespaçada
+(DejaVu Sans Mono), 10 pt, alinhada à esquerda, e permite que o bloco
+continue na página seguinte; a legenda fica no início e a fonte
+depois da última linha.
+
+O rótulo "cod-..." (só o texto, sem < >) permite citar o código no
+texto com @cod-sensor, como nas figuras; o PDF imprime "Código 1".
+Sem legenda ou sem fonte, a compilação para com uma mensagem de erro.
+Acrescente "codigo" à linha #import do arquivo em que o código for
+usado (mantenha o caminho que já está no início do arquivo).
+
 ----------------------------------------------------------------
 5. CITAÇÕES E REFERÊNCIAS
 ----------------------------------------------------------------
